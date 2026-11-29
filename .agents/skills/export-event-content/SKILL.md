@@ -22,7 +22,7 @@ Read `docs/publish-content.md` before starting. Export reads only the local
 From the repository root, list the related posts:
 
 ```sh
-.codex/skills/track-event-content/related-posts.sh <site-id> <event-date-id>
+.agents/skills/track-event-content/related-posts.sh <site-id> <event-date-id>
 ```
 
 Match each row to an item in `sites/<site-id>/content-publish.json` with the

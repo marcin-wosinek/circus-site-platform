@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Ticket"
+  short_description: "Draft, confirm, and file behaviour-focused GitHub issues"
+  default_prompt: "Use $write-ticket to draft a GitHub issue about the requested behavior."

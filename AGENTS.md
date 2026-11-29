@@ -93,6 +93,18 @@ preserve its Git history and verify the imported tree.
 - Update the README and this file when architectural decisions or standard
   developer commands are introduced.
 
+## Agent workflows
+
+Workflows live in `.agents/skills/<name>/SKILL.md`, which Codex reads
+directly. Files in `.claude/commands/` are thin adapters for Claude Code that
+point at the matching `SKILL.md` and hold no policy; add one for every new
+skill and keep them in sync.
+
+The ticket workflow is `write-ticket` → `plan-ticket` → `make-pr`, each
+consuming the previous one's output. Do not rename the stable headings
+(`## Implementation plan`, `## Decisions`, `## Read first`): later skills find
+their input by them.
+
 ## Working in this repository
 
 Before changing code, inspect the repository for existing conventions and use

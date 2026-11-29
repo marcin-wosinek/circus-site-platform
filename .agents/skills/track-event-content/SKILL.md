@@ -25,7 +25,7 @@ configuration, then export a first artifact for each new key. Read
 From the repository root, run:
 
 ```sh
-.codex/skills/track-event-content/related-posts.sh <site-id> <event-date-id>
+.agents/skills/track-event-content/related-posts.sh <site-id> <event-date-id>
 ```
 
 It lists the date's primary event post and every post linked through

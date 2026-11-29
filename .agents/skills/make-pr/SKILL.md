@@ -39,13 +39,16 @@ Read every document identified by the specification's Read first section. Apply 
 
 Keep the change narrow and JavaScript-first unless code must run inside WordPress. Keep site-specific values in configuration, validate external data at boundaries, and preserve deterministic and idempotent operation. Treat production as read-only unless the issue explicitly authorizes a production write. Never commit credentials, production exports, ignored environment files, generated local overrides, or other secrets.
 
+Do not write, translate, or rewrite site copy unless the specification supplies the text or explicitly asks for a placeholder; place supplied text exactly and report problems instead of fixing them. Do not add to or extend the deprecated brand kits in `sites/<site-id>/brand/`. When a theme changes, bump its version following recent theme commits and list the post-merge packaging and installation steps. Document new commands, configuration keys, environment variables, and operational risks in the README, `AGENTS.md`, or the relevant `docs/` page.
+
 Do not assume an unrecorded registry shape, authentication mechanism, hosting provider, directory layout, framework, package manager, monorepo tool, or build system.
 
 ## Verify
 
 Use the repository's documented commands and report every result honestly:
 
-- Run the root `npm test` suite for shared tooling changes.
+- Run the root `npm test` suite for shared tooling changes, and `git diff --check`.
+- For managed content, run `content:export` and the read-only `content:plan` as described in `docs/publish-content.md`.
 - Run relevant site-local tests, formatters, linters, and builds when that site defines them.
 - Exercise WordPress behavior in the affected local environment using the root `npm run start -- <site-id>` workflow when practical.
 - Check user-facing changes at representative desktop and mobile sizes, including keyboard and visible-focus behavior for interactive UI.
@@ -67,5 +70,8 @@ Push the topic branch and open the PR with `gh pr create`. Write the PR body to 
 - Verification performed and its results.
 - Each acceptance criterion and how it is met, or why it is explicitly deferred.
 - Risks, limitations, and screenshots when applicable.
+- A post-merge deployment order when production steps are needed, stating that no production writes were made.
 
-Verify the resulting PR. Open the final chat report with the issue number and link, title, and its Summary section or a one-to-two-sentence restatement. Keep that context header out of the PR body. Then report the PR URL, branch, tests, and any deferred checks, and suggest an appropriate code review; suggest security review when the issue identifies security-sensitive behavior.
+Verify the resulting PR. Then post a testing handoff as a comment on the source issue, using a temporary body file: the PR URL, what was verified, what remains unverified with its reason and owner, and any post-merge deployment or acceptance steps. Keep the handoff out of the PR description and PR comments.
+
+Open the final chat report with the issue number and link, title, and its Summary section or a one-to-two-sentence restatement. Keep that context header out of the PR body. Then report the PR URL, branch, tests, any deferred checks, and the handoff comment link, and suggest an appropriate code review; suggest security review when the issue identifies security-sensitive behavior.
