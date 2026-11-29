@@ -108,6 +108,7 @@ test('local wp-env overrides mount the email-blocking must-use plugin', () => {
 		),
 		{
 			plugins: ['./plugin'],
+			config: { CIRCUS_SITE_PLATFORM_TEST_ENVIRONMENT: true },
 			mappings: {
 				'wp-content/uploads': './import/uploads',
 				'wp-content/mu-plugins': '../../wp-env/mu-plugins',
@@ -126,11 +127,47 @@ test('bootstrap wp-env overrides can defer plugin mounting', () => {
 		),
 		{
 			plugins: [],
+			config: { CIRCUS_SITE_PLATFORM_TEST_ENVIRONMENT: true },
 			mappings: {
 				'wp-content/mu-plugins': '../../wp-env/mu-plugins',
 			},
 		},
 	);
+});
+
+test('local wp-env overrides mark the test environment and keep site constants', () => {
+	const override = createWpEnvOverride(
+		{
+			config: { WP_DEBUG: true, WP_DEVELOPMENT_MODE: 'theme' },
+			mappings: { 'wp-content/uploads': './import/uploads', 'wp-content/import': './import/db' },
+		},
+		resolve(platformDir, 'sites/example.test'),
+		platformDir,
+		[],
+	);
+
+	assert.deepEqual(override.config, {
+		WP_DEBUG: true,
+		WP_DEVELOPMENT_MODE: 'theme',
+		CIRCUS_SITE_PLATFORM_TEST_ENVIRONMENT: true,
+	});
+	assert.deepEqual(override.mappings, {
+		'wp-content/uploads': './import/uploads',
+		'wp-content/import': './import/db',
+		'wp-content/mu-plugins': '../../wp-env/mu-plugins',
+	});
+	assert.deepEqual(override.plugins, []);
+});
+
+test('the test environment marker cannot be disabled by site configuration', () => {
+	const override = createWpEnvOverride(
+		{ config: { CIRCUS_SITE_PLATFORM_TEST_ENVIRONMENT: false } },
+		resolve(platformDir, 'sites/example.test'),
+		platformDir,
+		[],
+	);
+
+	assert.equal(override.config.CIRCUS_SITE_PLATFORM_TEST_ENVIRONMENT, true);
 });
 
 test('plugin downloads use one fair release and WordPress.org for other plugins', async () => {

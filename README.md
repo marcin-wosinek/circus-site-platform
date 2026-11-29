@@ -53,6 +53,16 @@ canonical environment configuration, and production is unaffected. Because
 the safeguard is mounted from the filesystem rather than stored in WordPress's
 database, importing production data cannot disable it.
 
+The override also sets the `CIRCUS_SITE_PLATFORM_TEST_ENVIRONMENT` constant,
+which a second platform-owned must-use plugin uses to show a fixed
+**Test environment** badge at the bottom centre of every WordPress admin
+screen, including the post and page editors in fullscreen mode. The badge is
+text, so it does not rely on colour, and it ignores pointer input so it never
+blocks the controls beneath it. Production admin and public pages never show
+it because neither the constant nor the must-use plugin exists there. To add
+the badge to an existing local environment, run `npm run update -- <site-id>`;
+no database refresh or re-import is needed.
+
 The import command is destructive only to the selected local wp-env instance
 and requires `--apply`. Production is read-only. Put each site's SSH settings
 in the ignored `.env.import-local/<site-id>` file; a site-local
