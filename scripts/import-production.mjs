@@ -164,8 +164,23 @@ await runCli(async () => {
 	runWpCli(projectDir, ['db', 'reset', '--yes']);
 	runWpCli(projectDir, ['db', 'import', `wp-content/import/${databaseFile.slice(dbDir.length + 1)}`]);
 	runWpCli(projectDir, ['search-replace', productionUrl, localUrl, '--all-tables-with-prefix', '--precise', '--report-changed-only']);
-	runWpCli(projectDir, ['option', 'update', 'home', localUrl]);
-	runWpCli(projectDir, ['option', 'update', 'siteurl', localUrl]);
+	// wp-env can override these options at runtime. Normalize the stored URLs
+	// independently, including when search-replace already set them.
+	runWpCli(projectDir, ['eval', `
+		global $wpdb;
+		$url = untrailingslashit(base64_decode('${Buffer.from(localUrl).toString('base64')}'));
+		foreach (['home', 'siteurl'] as $option) {
+			$where = ['option_name' => $option];
+			$updated = $wpdb->update($wpdb->options, ['option_value' => $url], $where);
+			$stored = $wpdb->get_var($wpdb->prepare(
+				"SELECT option_value FROM $wpdb->options WHERE option_name = %s", $option
+			));
+			if (false === $updated || $stored !== $url) {
+				WP_CLI::error("Could not store the local URL in '$option'.");
+			}
+			WP_CLI::success("Verified stored '$option' URL.");
+		}
+	`, '--skip-plugins', '--skip-themes']);
 	await syncWpEnvPlugins(projectDir, wpEnvFile);
 
 	runWpCli(projectDir, ['theme', 'activate', themeSlug]);
