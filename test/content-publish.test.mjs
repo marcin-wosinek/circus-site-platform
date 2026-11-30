@@ -16,7 +16,7 @@ import {
 	writeArtifact,
 	mimeTypeForExtension,
 } from '../scripts/lib/content-artifact.mjs';
-import { canonicalizePageState, hashPageState, materializeSiteUrl, tokenizeSiteUrl } from '../scripts/lib/page-normalization.mjs';
+import { canonicalizePageState, hashPageState, materializeSiteUrl, tokenizeSiteUrl, tokenizeSiteUrls } from '../scripts/lib/page-normalization.mjs';
 import { classifyByHash, computePlanHash, resolveProductionMatch, validatePlanRecord } from '../scripts/lib/content-plan.mjs';
 import { assertPathsCommittedAndClean, getCurrentCommit } from '../scripts/lib/git-status.mjs';
 import { validateSqlDump } from '../scripts/lib/content-production-backup.mjs';
@@ -389,6 +389,13 @@ test('mimeTypeForExtension maps supported image extensions', () => {
 });
 
 // --- page-normalization ---
+
+test('an HTTPS local hostname is tokenized before its production hostname prefix', () => {
+	const production = 'https://example.test/';
+	const local = 'https://example.test.localhost';
+	assert.equal(tokenizeSiteUrls(`${local}/image.png ${production}workshops/`, [production, local]),
+		'{{SITE_URL}}/image.png {{SITE_URL}}/workshops/');
+});
 
 test('tokenizeSiteUrl and materializeSiteUrl round-trip, ignoring a trailing slash', () => {
 	const html = '<a href="https://acro-agenda.es/festivales">link</a> and https://acro-agenda.es/';

@@ -14,6 +14,11 @@ export function tokenizeSiteUrl(text, siteUrl) {
 	return text.split(`${bare}/`).join(`${SITE_URL_TOKEN}/`).split(bare).join(SITE_URL_TOKEN);
 }
 
+export function tokenizeSiteUrls(text, siteUrls) {
+	const longestFirst = siteUrls.map(withoutTrailingSlash).sort((a, b) => b.length - a.length);
+	return longestFirst.reduce(tokenizeSiteUrl, text);
+}
+
 // Inverse of `tokenizeSiteUrl`, used when materializing an artifact against a
 // concrete destination URL.
 export function materializeSiteUrl(text, siteUrl) {

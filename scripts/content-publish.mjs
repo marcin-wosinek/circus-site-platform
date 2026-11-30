@@ -21,7 +21,7 @@ import {
 	writeArtifact,
 	ARTIFACT_SCHEMA_VERSION,
 } from './lib/content-artifact.mjs';
-import { canonicalizePageState, hashPageState, tokenizeSiteUrl, materializeSiteUrl } from './lib/page-normalization.mjs';
+import { canonicalizePageState, hashPageState, tokenizeSiteUrls, materializeSiteUrl } from './lib/page-normalization.mjs';
 import { runWpCliJson, runWpCliText, runWpCliTextOptional } from './lib/wp-cli.mjs';
 import { runRemoteWpCliJson, runRemoteWpCliText, runRemoteWpCliTextOptional, readRemoteFileBytes } from './lib/remote-wp-cli.mjs';
 import { buildSshArgs, loadProductionSshConfig, validateUrl } from './lib/ssh-config.mjs';
@@ -153,7 +153,7 @@ async function exportItem({ siteId, projectDir, wpEnvFile, item, contentKey, sit
 	const featuredImage = exportFeaturedImage({ projectDir, wpEnvFile, pageId });
 
 	let content = post.post_content;
-	for (const url of siteUrls) content = tokenizeSiteUrl(content, url);
+	content = tokenizeSiteUrls(content, siteUrls);
 
 	assertUrlsTokenized(content, siteUrls, 'Exported content');
 	assertUrlsTokenized(post.post_title, siteUrls, 'Exported title');
@@ -307,7 +307,7 @@ function fetchProductionHash({ sshArgs, remotePath, postId, item, contentKey, si
 	const featuredImage = fetchProductionFeaturedImage({ sshArgs, remotePath, postId });
 
 	let content = post.post_content;
-	for (const url of siteUrls) content = tokenizeSiteUrl(content, url);
+	content = tokenizeSiteUrls(content, siteUrls);
 
 	const canonicalState = canonicalizePageState({
 		contentKey,
