@@ -20,14 +20,25 @@ export LOCAL_HTTPS=1
 ## Daily use
 
 ```sh
-npm run https:proxy                 # foreground; serves https://<site-id>.localhost
 npm run start -- acro-agenda.es     # with LOCAL_HTTPS=1 in the environment
 ```
 
 Each registered site is available at `https://<site-id>.localhost`, for example
-`https://acro-agenda.es.localhost`. The proxy configuration is generated from
-`sites.json` into the ignored `.caddy/Caddyfile` on every run, so new sites
-and port changes need only a proxy restart.
+`https://acro-agenda.es.localhost`.
+
+With `LOCAL_HTTPS=1`, `start`, `update`, and `pull` manage the proxy: they
+regenerate the ignored `.caddy/Caddyfile` from `sites.json`, then reload the
+running Caddy or start it in the background (`caddy start`). One Caddy serves
+every site and keeps running after `stop`; a stopped site answers with a 502
+until it starts again. After a reboot, the first site start brings it back.
+The background Caddy logs to the ignored `.caddy/caddy.log`.
+
+Manual control, rarely needed:
+
+```sh
+npm run https:proxy    # foreground Caddy with logs, for debugging (stop the background one first)
+npm run https:stop     # stop the background Caddy
+```
 
 ## What `LOCAL_HTTPS=1` changes
 

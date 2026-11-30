@@ -131,8 +131,9 @@ operations run from the repository root with `npm run start -- <site-id>`,
 `npm run stop -- <site-id>`, `npm run update -- <site-id>`, and
 `npm run pull -- <site-id> --apply`. Pull runs the production preflight, local
 start, import, plugin update, and final verification; `bootstrap` is an alias.
-With `LOCAL_HTTPS=1`, every command uses `https://<site-id>.localhost`, served
-by `npm run https:proxy` (Caddy); see [Local HTTPS](docs/local-https.md).
+With `LOCAL_HTTPS=1`, every command uses `https://<site-id>.localhost`, and
+`start`/`update` keep a shared background Caddy proxy running (`npm run
+https:stop` stops it); see [Local HTTPS](docs/local-https.md).
 `npm run import -- <site-id> --apply` remains available for an already running
 local site. The import requires Docker, Node.js, SSH
 access, remote WP-CLI, and a gitignored `.env.import-local/<site-id>` file. It

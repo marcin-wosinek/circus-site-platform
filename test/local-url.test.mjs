@@ -38,3 +38,32 @@ test('wp-env overrides pass the HTTPS URL only when a site URL is given', () => 
 	assert.equal(config.WP_CONTENT_URL, 'https://example.test.localhost/wp-content');
 	assert.equal(config.WP_HOME, undefined);
 });
+
+test('the HTTPS proxy reloads a running Caddy and starts one otherwise', async () => {
+	const { mkdtempSync, readFileSync, rmSync } = await import('node:fs');
+	const { tmpdir } = await import('node:os');
+	const { ensureHttpsProxy, stopHttpsProxy } = await import('../scripts/lib/https-proxy.mjs');
+	const dir = mkdtempSync(resolve(tmpdir(), 'https-proxy-'));
+	try {
+		const registry = { sites: { 'a.es': { port: 9001 } } };
+		const calls = [];
+		const running = (args) => (calls.push(args[0]), { status: 0 });
+		assert.equal(ensureHttpsProxy(dir, registry, { run: running }), 'reloaded');
+		assert.deepEqual(calls, ['reload']);
+		assert.match(readFileSync(resolve(dir, '.caddy/Caddyfile'), 'utf8'), /a\.es\.localhost/);
+
+		calls.length = 0;
+		const stopped = (args) => (calls.push(args[0]), { status: args[0] === 'reload' ? 1 : 0 });
+		assert.equal(ensureHttpsProxy(dir, registry, { run: stopped }), 'started');
+		assert.deepEqual(calls, ['reload', 'start']);
+
+		assert.throws(
+			() => ensureHttpsProxy(dir, registry, { run: () => ({ status: 1, stderr: 'bind: permission denied' }) }),
+			/Could not start the HTTPS proxy[\s\S]*permission denied/,
+		);
+		assert.throws(() => ensureHttpsProxy(dir, registry, { run: () => ({ error: new Error('ENOENT') }) }), /brew install caddy/);
+		assert.equal(stopHttpsProxy({ run: () => ({ status: 1 }) }), 'not-running');
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+});

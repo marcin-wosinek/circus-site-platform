@@ -10,6 +10,7 @@ import { writeJsonFile } from './lib/json-file.mjs';
 import { stageWpEnvPluginSources } from './lib/wp-env-plugin-sources.mjs';
 import { createWpEnvOverride } from './lib/wp-env-override.mjs';
 import { localHttpsEnabled, resolveLocalUrl } from './lib/local-url.mjs';
+import { ensureHttpsProxy } from './lib/https-proxy.mjs';
 import { loadSiteRegistry, requireWpEnvJson, resolveRegisteredSite } from './lib/site-registry.mjs';
 
 const platformDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -40,6 +41,10 @@ await runCli(async () => {
 				siteUrl: localHttpsEnabled() ? resolveLocalUrl(siteId, site) : undefined,
 			}),
 		);
+	}
+	if (command !== 'stop' && localHttpsEnabled()) {
+		const state = ensureHttpsProxy(platformDir, registry);
+		console.log(`HTTPS proxy ${state}: ${resolveLocalUrl(siteId, site)}`);
 	}
 	console.log(`Site: ${siteId} (${site.folder})`);
 	console.log(`+ npx @wordpress/env ${wpEnvArgs.join(' ')}`);
