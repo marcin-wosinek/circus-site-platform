@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { resolvePostId } from './lib/content-local-selector.mjs';
+import { resolveTranslatedFrontPage } from './lib/content-front-page.mjs';
 import { productionPermalinkPath } from './lib/content-production-path.mjs';
 
 import { existsSync, mkdirSync, readFileSync, chmodSync } from 'node:fs';
@@ -338,8 +339,14 @@ function planPageItem({ sshArgs, remotePath, contentKey, item, manifest, siteUrl
 
 	let frontPage = null;
 	let pathMatches = [];
-	if (item.selector.type === 'page_on_front' && markerMatches.length === 0) {
-		const frontPageId = runRemoteWpCliText(sshArgs, remotePath, ['option', 'get', 'page_on_front']);
+	if (item.selector.type === 'page_on_front' && (item.selector.language || markerMatches.length === 0)) {
+		const readText = (args) => runRemoteWpCliText(sshArgs, remotePath, args);
+		const frontPageId = item.selector.language
+			? resolveTranslatedFrontPage(readText, item.selector.language, 'Production')
+			: readText(['option', 'get', 'page_on_front']);
+		if (item.selector.language && markerMatches.length === 1 && markerMatches[0].id !== frontPageId) {
+			return { contentKey, classification: 'conflict', reason: 'Identity marker is on a different post than the linked translated front page.', postId: null, productionHash: null, artifact };
+		}
 		if (frontPageId && frontPageId !== '0') {
 			const frontPageKey = runRemoteWpCliTextOptional(sshArgs, remotePath, ['post', 'meta', 'get', frontPageId, PRODUCTION_MARKER_META_KEY]);
 			frontPage = { id: frontPageId, contentKey: frontPageKey || null };

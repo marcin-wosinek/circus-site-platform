@@ -39,7 +39,7 @@ function validateItem(key, item, siteDir) {
 	if (!item.selector || typeof item.selector !== 'object' || Array.isArray(item.selector)) {
 		throw new CliError(`${label} must declare a selector object.`);
 	}
-	assertOnlyKeys(item.selector, ['type', 'path'], `${label} selector`);
+	assertOnlyKeys(item.selector, ['type', 'path', 'language'], `${label} selector`);
 	if (!SUPPORTED_SELECTOR_TYPES.has(item.selector.type)) {
 		throw new CliError(`${label} has an unsupported selector type "${item.selector.type}". Supported selectors: ${[...SUPPORTED_SELECTOR_TYPES].join(', ')}.`);
 	}
@@ -52,6 +52,10 @@ function validateItem(key, item, siteDir) {
 	}
 	if (item.selector.type === 'page_on_front' && item.type !== 'page') {
 		throw new CliError(`${label} selector type "page_on_front" requires content type "page".`);
+	}
+	if ('language' in item.selector && (item.selector.type !== 'page_on_front' ||
+		typeof item.selector.language !== 'string' || !/^[a-z][a-z0-9_-]*$/.test(item.selector.language))) {
+		throw new CliError(`${label} selector language must be a Polylang language slug and requires "page_on_front".`);
 	}
 	if (item.selector.type === 'page_path' && item.type !== 'page') {
 		throw new CliError(`${label} selector type "page_path" requires content type "page".`);

@@ -78,6 +78,26 @@ restore this committed homepage after a pull, materialize `{{SITE_URL}}` in
 `content.html` as `http://localhost:9794` and update the local static front page
 with WP-CLI or paste the markup into its code editor.
 
+## French and Polish homepages
+
+Polylang links the French and Polish homepages to the English static front
+page. Edit them locally at
+[French editor](https://brussels.fusion-circus.com.localhost/wp-admin/post.php?post=713&action=edit)
+and [Polish editor](https://brussels.fusion-circus.com.localhost/wp-admin/post.php?post=711&action=edit).
+The managed artifacts start from the empty production pages. After applying
+the approved copy, preview each page and review its links and image alt text.
+Export the finished pages, review and commit the artifact changes, then plan:
+
+```sh
+LOCAL_HTTPS=1 npm run content:export -- brussels.fusion-circus.com --key homepage-fr
+LOCAL_HTTPS=1 npm run content:export -- brussels.fusion-circus.com --key homepage-pl
+LOCAL_HTTPS=1 npm run content:plan -- brussels.fusion-circus.com --key homepage-fr
+LOCAL_HTTPS=1 npm run content:plan -- brussels.fusion-circus.com --key homepage-pl
+```
+
+Keep the recorded baseline hashes and follow the
+[guarded apply workflow](../../docs/publish-content.md) after reviewing the plans.
+
 ## Photo hero sections
 
 The first, photographic Cover on the homepage and the service pages uses the

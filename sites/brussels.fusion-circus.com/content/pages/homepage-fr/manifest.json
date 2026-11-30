@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "homepage-fr",
+  "type": "page",
+  "title": "Home page BE",
+  "slug": "home-page-be",
+  "status": "publish",
+  "template": "page-no-title",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [],
+  "metadata": {},
+  "baselineHash": "7b2b4a6ae896225e591811cc88acab37596da9b3792b93c6682322e3b8b9dfc2"
+}

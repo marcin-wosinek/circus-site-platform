@@ -46,6 +46,11 @@
               "type": "string",
               "pattern": "^/[a-z0-9-]+(?:/[a-z0-9-]+)*/$",
               "description": "Absolute trailing-slash path required by the `page_path` and `post_path` selectors."
+            },
+            "language": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]*$",
+              "description": "Polylang language slug for an existing translation selected by `page_on_front`."
             }
           }
         },

@@ -13,6 +13,26 @@
       ],
       "metadata": []
     },
+    "homepage-fr": {
+      "type": "page",
+      "selector": {
+        "type": "page_on_front",
+        "language": "fr"
+      },
+      "artifactDir": "content/pages/homepage-fr",
+      "allowedStatuses": ["publish"],
+      "metadata": []
+    },
+    "homepage-pl": {
+      "type": "page",
+      "selector": {
+        "type": "page_on_front",
+        "language": "pl"
+      },
+      "artifactDir": "content/pages/homepage-pl",
+      "allowedStatuses": ["publish"],
+      "metadata": []
+    },
     "events-calendar": {
       "type": "page",
       "selector": {

@@ -2,6 +2,20 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { resolvePostId } from '../scripts/lib/content-local-selector.mjs';
 
+test('translated front page lookup requires a linked Polylang page', () => {
+	const item = { type: 'page', selector: { type: 'page_on_front', language: 'pl' } };
+	assert.equal(resolvePostId('/local', item, 'example.test', {
+		readText: (directory, [command, php]) => {
+			assert.equal(directory, '/local');
+			assert.equal(command, 'eval');
+			assert.match(php, /pll_get_post_translations/);
+			assert.match(php, /'pl'/);
+			return '711';
+		},
+	}), '711');
+	assert.throws(() => resolvePostId('/local', item, 'example.test', { readText: () => '' }), /no linked Polylang front page/);
+});
+
 for (const [type, selector, filter] of [
 	['fair_event', { type: 'post_path', path: '/fair-events/festival-de-conexion/' }, '--name=festival-de-conexion'],
 	['page', { type: 'page_path', path: '/parent/draft-page/' }, '--pagename=parent/draft-page'],

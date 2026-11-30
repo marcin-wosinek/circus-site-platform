@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "homepage-pl",
+  "type": "page",
+  "title": "Strona domowa",
+  "slug": "strona-domowa",
+  "status": "publish",
+  "template": "page-no-title",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [],
+  "metadata": {},
+  "baselineHash": "ae3de42fba8b5823d72d91e6ff5f8af7d2d26a3f2038fa24dae981e11559467b"
+}

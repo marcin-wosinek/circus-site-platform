@@ -1,9 +1,13 @@
 import { CliError } from './cli-error.mjs';
+import { resolveTranslatedFrontPage } from './content-front-page.mjs';
 import { runWpCliJson, runWpCliText } from './wp-cli.mjs';
 
 // Explicit statuses also resolve drafts in singular slug/path queries.
 export function resolvePostId(projectDir, item, siteId, { readJson = runWpCliJson, readText = runWpCliText } = {}) {
 	if (item.selector.type === 'page_on_front') {
+		if (item.selector.language) {
+			return resolveTranslatedFrontPage((args) => readText(projectDir, args), item.selector.language, `Local site "${siteId}"`);
+		}
 		const pageId = readText(projectDir, ['option', 'get', 'page_on_front']);
 		if (!pageId || pageId === '0') {
 			throw new CliError(`Site "${siteId}" has no static front page configured (page_on_front is unset).`);

@@ -134,6 +134,12 @@ target. A path claimed by another key, ambiguous path, or marker on a post at
 a different path is a conflict. This prevents a duplicate post from receiving
 a suffixed WordPress slug while the intended URL stays unchanged.
 
+A `page_on_front` selector can specify a Polylang `language` slug.
+Export and plan require an existing linked front page in that language in
+their respective environments. A production marker on a different post
+conflicts. This selector updates existing translations and preserves their
+Polylang links.
+
 ### Classification
 
 Once a production match is resolved (or definitively absent), plan reports
