@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { CliError } from './lib/cli-error.mjs';
 import { runCli } from './lib/run-cli.mjs';
 import { loadSiteRegistry, requireProjectDir, requireWpEnvJson, resolveRegisteredSite } from './lib/site-registry.mjs';
+import { resolveLocalUrl } from './lib/local-url.mjs';
 
 const platformDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const siteId = process.argv.slice(2).find((argument) => !argument.startsWith('-'));
@@ -75,5 +76,5 @@ await runCli(async () => {
 	runNodeScript('scripts/import-production.mjs', [siteId, '--apply']);
 	runNodeScript('scripts/site-command.mjs', ['update', siteId]);
 	runNodeScript('scripts/import-production.mjs', [siteId, '--verify']);
-	console.log(`Pull complete and verified: http://localhost:${site.port}`);
+	console.log(`Pull complete and verified: ${resolveLocalUrl(siteId, site)}`);
 });

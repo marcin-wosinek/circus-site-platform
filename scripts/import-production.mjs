@@ -16,6 +16,7 @@ import { loadSiteRegistry, requireProjectDir, requireWpEnvJson, resolveRegistere
 import { writeJsonFile } from './lib/json-file.mjs';
 import { resolvePluginDownloads } from './lib/plugin-downloads.mjs';
 import { themeSlugFromSource } from './lib/theme-source.mjs';
+import { resolveLocalUrl } from './lib/local-url.mjs';
 import {
 	parseSiteFingerprint,
 	siteFingerprintPhp,
@@ -102,7 +103,7 @@ await runCli(async () => {
 
 	const { sshTarget, sshPort, sshKey, remotePath } = loadProductionSshConfig();
 	const productionUrl = process.env.PRODUCTION_URL ?? site.productionUrl;
-	const localUrl = process.env.LOCAL_URL ?? `http://localhost:${site.port}`;
+	const localUrl = resolveLocalUrl(siteId, site);
 	const adminUser = process.env.LOCAL_ADMIN_USER ?? 'admin';
 	const adminEmail = process.env.LOCAL_ADMIN_EMAIL ?? 'admin@localhost.test';
 	const adminPassword = process.env.LOCAL_ADMIN_PASSWORD ?? 'password';

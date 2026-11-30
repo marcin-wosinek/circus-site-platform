@@ -3,3 +3,4 @@
 .wp-env.override.json
 .content-publish/
 .playwright-mcp
+.caddy/

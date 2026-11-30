@@ -24,6 +24,9 @@ npm run import -- circus-it.eu --apply
 `start`, `stop`, and `update` run `wp-env` in the folder registered for the
 site. `update` is shorthand for `wp-env start --update`.
 
+For HTTPS at `https://<site-id>.localhost`, run `npm run https:proxy` and set
+`LOCAL_HTTPS=1`; see [Local HTTPS](docs/local-https.md).
+
 `pull` runs the complete production-to-local workflow for a registered site,
 whether the local environment is new or already exists. It preflights the
 production connection and theme, starts local WordPress without production

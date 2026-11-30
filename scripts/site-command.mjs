@@ -9,6 +9,7 @@ import { runCli } from './lib/run-cli.mjs';
 import { writeJsonFile } from './lib/json-file.mjs';
 import { stageWpEnvPluginSources } from './lib/wp-env-plugin-sources.mjs';
 import { createWpEnvOverride } from './lib/wp-env-override.mjs';
+import { localHttpsEnabled, resolveLocalUrl } from './lib/local-url.mjs';
 import { loadSiteRegistry, requireWpEnvJson, resolveRegisteredSite } from './lib/site-registry.mjs';
 
 const platformDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,7 +36,9 @@ await runCli(async () => {
 			: await stageWpEnvPluginSources(config.plugins ?? [], projectDir, { refresh: command === 'update' });
 		writeJsonFile(
 			resolve(projectDir, '.wp-env.override.json'),
-			createWpEnvOverride(config, projectDir, platformDir, plugins),
+			createWpEnvOverride(config, projectDir, platformDir, plugins, {
+				siteUrl: localHttpsEnabled() ? resolveLocalUrl(siteId, site) : undefined,
+			}),
 		);
 	}
 	console.log(`Site: ${siteId} (${site.folder})`);

@@ -9,6 +9,7 @@
     "update": "node scripts/site-command.mjs update",
     "bootstrap": "node scripts/bootstrap-site.mjs",
     "pull": "node scripts/bootstrap-site.mjs",
+    "https:proxy": "node scripts/https-proxy.mjs",
     "import": "node scripts/import-production.mjs",
     "content:export": "node scripts/content-publish.mjs export",
     "content:plan": "node scripts/content-publish.mjs plan",

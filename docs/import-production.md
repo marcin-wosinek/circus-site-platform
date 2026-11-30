@@ -38,6 +38,8 @@ Optional values:
 - `PRODUCTION_SSH_KEY`: absolute path to a private key not selected by SSH
   configuration
 - `PRODUCTION_URL`: overrides the production URL in `sites.json`
+- `LOCAL_HTTPS`: set to `1` to import with `https://<site-id>.localhost` as the
+  local URL; see [Local HTTPS](local-https.md)
 - `LOCAL_URL`: overrides the local URL derived from the registered port
 - `LOCAL_ADMIN_USER`: local administrator username; defaults to `admin`
 - `LOCAL_ADMIN_EMAIL`: local administrator email; defaults to

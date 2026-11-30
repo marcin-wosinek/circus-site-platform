@@ -31,6 +31,7 @@ import { parseJsonNoDuplicateKeys } from './lib/strict-json.mjs';
 import { createProductionBackup } from './lib/content-production-backup.mjs';
 import { ensureProductionMedia, writeProductionPost } from './lib/content-production-write.mjs';
 import { verifiedUploadReferences } from './lib/upload-provenance.mjs';
+import { resolveLocalUrl } from './lib/local-url.mjs';
 import { isUploadReference, regularUploadFile } from './lib/upload-path.mjs';
 import { inspectProductionUploadReference, referenceConflict } from './lib/content-upload-references.mjs';
 import { collectInlineImages, referencedUploadPaths, assertUploadCoverage } from './lib/content-inline-images.mjs';
@@ -229,7 +230,7 @@ async function runExport({ siteId, key, refreshBaseline }) {
 	const wpEnvFile = requireWpEnvJson(projectDir, siteId);
 	const config = loadContentPublishConfig(projectDir, siteId);
 	const contentKeys = selectedContentKeys(config, key);
-	const localUrl = process.env.LOCAL_URL ?? `http://localhost:${site.port}`;
+	const localUrl = resolveLocalUrl(siteId, site);
 	const siteUrls = [site.productionUrl, localUrl];
 
 	console.log(`Export source: ${projectDir} (${localUrl}, local wp-env)`);
@@ -461,7 +462,7 @@ async function runPlan({ siteId, key }) {
 	// never an env override) so the production and artifact hashes are
 	// comparable.
 	const productionUrl = site.productionUrl;
-	const localUrl = process.env.LOCAL_URL ?? `http://localhost:${site.port}`;
+	const localUrl = resolveLocalUrl(siteId, site);
 	validateUrl(productionUrl, 'productionUrl');
 	validateUrl(localUrl, 'localUrl');
 	const siteUrls = [productionUrl, localUrl];
@@ -520,7 +521,7 @@ async function runApply({ siteId, planPath }) {
 		if (saved.classification === 'conflict' || saved.artifact.baselineHash !== manifest.baselineHash || saved.artifact.targetHash !== recomputeTargetHash(manifest, item.artifactDirAbsolute)) throw new CliError(`Saved plan is conflicted or artifact changed for ${contentKey}.`);
 	}
 	const sshArgs = buildSshArgs({ sshTarget, sshPort, sshKey });
-	const localUrl = process.env.LOCAL_URL ?? `http://localhost:${site.port}`;
+	const localUrl = resolveLocalUrl(siteId, site);
 	validateUrl(localUrl, 'localUrl');
 	const siteUrls = [productionUrl, localUrl];
 	console.log(`Apply source: committed artifacts at ${commit}`);
