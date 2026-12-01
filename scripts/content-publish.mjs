@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { resolvePostId } from './lib/content-local-selector.mjs';
 import { resolveTranslatedFrontPage } from './lib/content-front-page.mjs';
+import { postLanguage } from './lib/content-translated-page.mjs';
 import { productionPermalinkPath } from './lib/content-production-path.mjs';
 
 import { existsSync, mkdirSync, readFileSync, chmodSync } from 'node:fs';
@@ -371,7 +372,8 @@ function planPageItem({ sshArgs, remotePath, contentKey, item, manifest, siteUrl
 		if (markerMatches.length === 1) markerAtPath = permalinkPath(markerMatches[0].id) === expectedPath;
 	}
 
-	const resolution = resolveProductionMatch({ markerMatches, contentKey, selectorType: item.selector.type, frontPage, pathMatches, markerAtPath });
+	const translationLanguage = item.selector.type === 'page_path' ? item.selector.language ?? null : null;
+	const resolution = resolveProductionMatch({ markerMatches, contentKey, selectorType: item.selector.type, frontPage, pathMatches, markerAtPath, translationLanguage });
 
 	if (resolution.outcome === 'create') {
 		return { contentKey, classification: 'create', reason: null, postId: null, productionHash: null, artifact };
@@ -381,6 +383,12 @@ function planPageItem({ sshArgs, remotePath, contentKey, item, manifest, siteUrl
 	}
 
 	const postId = resolution.postId;
+	if (translationLanguage) {
+		const language = postLanguage((args) => runRemoteWpCliText(sshArgs, remotePath, args), postId);
+		if (language !== translationLanguage) {
+			return { contentKey, classification: 'conflict', reason: `Production page (ID ${postId}) has Polylang language "${language}", not "${translationLanguage}".`, postId: null, productionHash: null, artifact };
+		}
+	}
 	const productionHash = fetchProductionHash({ sshArgs, remotePath, postId, item, contentKey, siteUrls });
 	const { classification, reason } = classifyByHash({ baselineHash: manifest.baselineHash, targetHash, productionHash });
 	return { contentKey, classification, reason: reason ?? null, postId, productionHash, artifact };

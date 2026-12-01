@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "relax-together-fr",
+  "type": "page",
+  "title": "Se détendre ensemble",
+  "slug": "se-detendre-ensemble",
+  "status": "publish",
+  "template": "page-no-title",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [],
+  "metadata": {},
+  "baselineHash": "49b433e51323d1e9ec5e9fbe47297b280ef0434c2cac9b797ca66a500acf8d24"
+}

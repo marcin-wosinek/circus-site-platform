@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "massage-gift-vouchers-fr",
+  "type": "page",
+  "title": "Bons cadeaux",
+  "slug": "bons-cadeaux",
+  "status": "publish",
+  "template": "page-no-title",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [],
+  "metadata": {},
+  "baselineHash": "8045dd59b57352d8f15362817684c5a78a1c73abc680cfbee8086461bad548fe"
+}

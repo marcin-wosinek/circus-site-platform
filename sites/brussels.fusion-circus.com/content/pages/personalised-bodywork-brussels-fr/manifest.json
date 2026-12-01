@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "personalised-bodywork-brussels-fr",
+  "type": "page",
+  "title": "Travail corporel personnalisé à Bruxelles",
+  "slug": "travail-corporel-personnalise-a-bruxelles",
+  "status": "publish",
+  "template": "page-no-title",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [],
+  "metadata": {},
+  "baselineHash": "346e665b25d6de6f1d5e21e5f7e621d79cc477ee59d6c29d818adc2afe973939"
+}

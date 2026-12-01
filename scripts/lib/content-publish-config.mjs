@@ -53,9 +53,14 @@ function validateItem(key, item, siteDir) {
 	if (item.selector.type === 'page_on_front' && item.type !== 'page') {
 		throw new CliError(`${label} selector type "page_on_front" requires content type "page".`);
 	}
-	if ('language' in item.selector && (item.selector.type !== 'page_on_front' ||
+	if ('language' in item.selector && (!['page_on_front', 'page_path'].includes(item.selector.type) ||
 		typeof item.selector.language !== 'string' || !/^[a-z][a-z0-9_-]*$/.test(item.selector.language))) {
-		throw new CliError(`${label} selector language must be a Polylang language slug and requires "page_on_front".`);
+		throw new CliError(`${label} selector language must be a Polylang language slug and requires "page_on_front" or "page_path".`);
+	}
+	// Translated page paths are public permalinks, including the language directory.
+	if (item.selector.type === 'page_path' && item.selector.language &&
+		(!item.selector.path.startsWith(`/${item.selector.language}/`) || item.selector.path === `/${item.selector.language}/`)) {
+		throw new CliError(`${label} selector path must start with "/${item.selector.language}/" and name a page for language "${item.selector.language}".`);
 	}
 	if (item.selector.type === 'page_path' && item.type !== 'page') {
 		throw new CliError(`${label} selector type "page_path" requires content type "page".`);

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "kobido-massage-brussels-fr",
+  "type": "page",
+  "title": "Massage Kobido",
+  "slug": "massage-kobido",
+  "status": "publish",
+  "template": "page-no-title",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [],
+  "metadata": {},
+  "baselineHash": "81192929faa8eb2cb1e01282ed2b71775b2f3c248a92e3b33405a70475cbfe27"
+}

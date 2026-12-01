@@ -140,6 +140,15 @@ their respective environments. A production marker on a different post
 conflicts. This selector updates existing translations and preserves their
 Polylang links.
 
+A `page_path` selector can also specify a Polylang `language`. Its `path` is
+then the public permalink including the language directory, such as
+`/fr/bons-cadeaux/`. Export matches the page hierarchy below that directory and
+the page's Polylang language, because Polylang ignores `lang` in pagename
+queries. Plan requires the production page at that path to exist and to carry
+the same language; it reports a `conflict` instead of `create`, so apply never
+creates an unlinked translation. Create and link new translations in Polylang
+first.
+
 ### Classification
 
 Once a production match is resolved (or definitively absent), plan reports
@@ -235,6 +244,8 @@ the next deployment.
 - `selector.path`: required for `page_path` and `post_path`; an absolute path
   with a trailing slash, such as `/valencia/` or
   `/fair-events/festival-de-conexion/`.
+- `selector.language`: optional Polylang language slug for `page_on_front` and
+  `page_path`. A translated `page_path` must start with `/<language>/`.
 - `artifactDir`: site-relative directory for this item's artifact. Must stay
   inside the site directory and must not be shared with another item.
 - `allowedStatuses`: subset of `draft` and `publish`.

@@ -50,7 +50,7 @@
             "language": {
               "type": "string",
               "pattern": "^[a-z][a-z0-9_-]*$",
-              "description": "Polylang language slug for an existing translation selected by `page_on_front`."
+              "description": "Polylang language slug for an existing translation selected by `page_on_front` or `page_path`. A `page_path` must then start with `/<language>/`."
             }
           }
         },

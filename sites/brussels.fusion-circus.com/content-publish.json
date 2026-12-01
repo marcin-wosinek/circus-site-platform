@@ -110,6 +110,84 @@
         "publish"
       ],
       "metadata": []
+    },
+    "personalised-bodywork-brussels-fr": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/fr/travail-corporel-personnalise-a-bruxelles/",
+        "language": "fr"
+      },
+      "artifactDir": "content/pages/personalised-bodywork-brussels-fr",
+      "allowedStatuses": [
+        "publish"
+      ],
+      "metadata": []
+    },
+    "thai-yoga-massage-brussels-fr": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/fr/massage-thai-yoga/",
+        "language": "fr"
+      },
+      "artifactDir": "content/pages/thai-yoga-massage-brussels-fr",
+      "allowedStatuses": [
+        "publish"
+      ],
+      "metadata": []
+    },
+    "kobido-massage-brussels-fr": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/fr/massage-kobido/",
+        "language": "fr"
+      },
+      "artifactDir": "content/pages/kobido-massage-brussels-fr",
+      "allowedStatuses": [
+        "publish"
+      ],
+      "metadata": []
+    },
+    "massage-gift-vouchers-fr": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/fr/bons-cadeaux/",
+        "language": "fr"
+      },
+      "artifactDir": "content/pages/massage-gift-vouchers-fr",
+      "allowedStatuses": [
+        "publish"
+      ],
+      "metadata": []
+    },
+    "relax-together-fr": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/fr/se-detendre-ensemble/",
+        "language": "fr"
+      },
+      "artifactDir": "content/pages/relax-together-fr",
+      "allowedStatuses": [
+        "publish"
+      ],
+      "metadata": []
+    },
+    "about-agnieszka-fr": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/fr/a-propos-dagnieszka/",
+        "language": "fr"
+      },
+      "artifactDir": "content/pages/about-agnieszka-fr",
+      "allowedStatuses": [
+        "publish"
+      ],
+      "metadata": []
     }
   }
 }

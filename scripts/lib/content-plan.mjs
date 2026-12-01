@@ -30,7 +30,7 @@ export function validatePlanRecord(record, { siteId, destination, commit, conten
 // first-adoption fallback. Never touches a hash; classification against the
 // artifact's baseline/target hashes happens separately in `classifyByHash`
 // once the caller has fetched the matched post's current state.
-export function resolveProductionMatch({ markerMatches, contentKey, selectorType, frontPage, pathMatches = [], markerAtPath = true }) {
+export function resolveProductionMatch({ markerMatches, contentKey, selectorType, frontPage, pathMatches = [], markerAtPath = true, translationLanguage = null }) {
 	if (markerMatches.length > 1) {
 		return {
 			outcome: 'conflict',
@@ -69,6 +69,10 @@ export function resolveProductionMatch({ markerMatches, contentKey, selectorType
 			if (match.status === 'trash') return { outcome: 'conflict', reason: `Configured path belongs to a trashed production post (ID ${match.id}).` };
 			if (match.contentKey && match.contentKey !== contentKey) return { outcome: 'conflict', reason: `Configured path belongs to content key "${match.contentKey}" (ID ${match.id}).` };
 			return { outcome: 'matched', postId: match.id };
+		}
+		// Creating would leave the page without a Polylang language or links.
+		if (translationLanguage) {
+			return { outcome: 'conflict', reason: `No production "${translationLanguage}" page exists at the configured path; create and link the translation in Polylang first.` };
 		}
 	}
 

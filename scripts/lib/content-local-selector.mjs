@@ -1,5 +1,6 @@
 import { CliError } from './cli-error.mjs';
 import { resolveTranslatedFrontPage } from './content-front-page.mjs';
+import { resolveTranslatedPagePath } from './content-translated-page.mjs';
 import { runWpCliJson, runWpCliText } from './wp-cli.mjs';
 
 // Explicit statuses also resolve drafts in singular slug/path queries.
@@ -16,6 +17,11 @@ export function resolvePostId(projectDir, item, siteId, { readJson = runWpCliJso
 	}
 
 	if (item.selector.type === 'page_path') {
+		if (item.selector.language) {
+			return resolveTranslatedPagePath((args) => readText(projectDir, args), {
+				path: item.selector.path, language: item.selector.language, statuses: item.allowedStatuses,
+			}, `Local site "${siteId}"`);
+		}
 		const pagePath = item.selector.path.replace(/^\//, '').replace(/\/$/, '');
 		const matches = readJson(projectDir, [
 			'post', 'list', '--post_type=page', `--post_status=${item.allowedStatuses.join(',')}`, `--pagename=${pagePath}`, '--fields=ID', '--format=json',

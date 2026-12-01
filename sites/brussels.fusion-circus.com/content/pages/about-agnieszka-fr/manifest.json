@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "about-agnieszka-fr",
+  "type": "page",
+  "title": "À propos d'Agnieszka",
+  "slug": "a-propos-dagnieszka",
+  "status": "publish",
+  "template": "",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [],
+  "metadata": {},
+  "baselineHash": "17f4860a0ed37ea0a83c7f76c6965c81c469ec3eddc1d239cdc75e1ae61aab28"
+}

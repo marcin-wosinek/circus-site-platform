@@ -186,6 +186,19 @@ test('loadContentPublishConfig keeps page-only selectors from targeting custom p
 	assert.throws(() => loadContentPublishConfig(siteDir, 'test-site'), /requires content type "page"/);
 });
 
+test('loadContentPublishConfig accepts translated page paths under their language directory', (context) => {
+	const siteDir = tempDir(context);
+	const item = (path, language) => ({ type: 'page', selector: { type: 'page_path', path, language }, artifactDir: 'content/page', allowedStatuses: ['publish'], metadata: [] });
+	writeConfig(siteDir, { items: { page: item('/fr/bons-cadeaux/', 'fr') } });
+	assert.deepEqual(resolveContentPublishItem(loadContentPublishConfig(siteDir, 'test-site'), 'page').selector, { type: 'page_path', path: '/fr/bons-cadeaux/', language: 'fr' });
+	for (const path of ['/bons-cadeaux/', '/fr/', '/fra/page/']) {
+		writeConfig(siteDir, { items: { page: item(path, 'fr') } });
+		assert.throws(() => loadContentPublishConfig(siteDir, 'test-site'), /must start with "\/fr\/"/);
+	}
+	writeConfig(siteDir, { items: { page: { ...item('/fr/event/', 'fr'), type: 'fair_event', selector: { type: 'post_path', path: '/fr/event/', language: 'fr' } } } });
+	assert.throws(() => loadContentPublishConfig(siteDir, 'test-site'), /requires "page_on_front" or "page_path"/);
+});
+
 test('loadContentPublishConfig rejects an artifactDir outside the site directory', (context) => {
 	const siteDir = tempDir(context);
 	writeConfig(siteDir, {
@@ -477,6 +490,13 @@ test('resolveProductionMatch rejects a marked duplicate at a different path', ()
 test('resolveProductionMatch rejects a path claimed by another key', () => {
 	const match = resolveProductionMatch({ markerMatches: [], contentKey: 'festival', selectorType: 'post_path', pathMatches: [{ id: '1087', status: 'publish', contentKey: 'other' }] });
 	assert.equal(match.outcome, 'conflict');
+});
+
+test('resolveProductionMatch never creates a translated page path', () => {
+	const match = resolveProductionMatch({ markerMatches: [], contentKey: 'vouchers-fr', selectorType: 'page_path', pathMatches: [], translationLanguage: 'fr' });
+	assert.equal(match.outcome, 'conflict');
+	assert.match(match.reason, /No production "fr" page exists/);
+	assert.deepEqual(resolveProductionMatch({ markerMatches: [], contentKey: 'vouchers-fr', selectorType: 'page_path', pathMatches: [{ id: '726', status: 'publish', contentKey: null }], translationLanguage: 'fr' }), { outcome: 'matched', postId: '726' });
 });
 
 test('resolveProductionMatch does not fall back for non-front-page selectors', () => {
