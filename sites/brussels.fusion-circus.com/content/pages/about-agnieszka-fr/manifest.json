@@ -10,7 +10,18 @@
     "file": "content.html"
   },
   "featuredImage": null,
-  "inlineImages": [],
+  "inlineImages": [
+    {
+      "path": "2026/09/coy_muse-instagram-7411557_1920-1-150x150.png",
+      "file": "inline-image-1.png",
+      "sha256": "d060f7cf0d1900c1729e4f098527efb613e287bb5db26b414a496c4c79344313"
+    },
+    {
+      "path": "2026/09/me-for-the-web-854x1024.png",
+      "file": "inline-image-2.png",
+      "sha256": "8ea6804e33364ba1ab59a6c9e50bd04ad18b80bcc9f3d853b1fdb1b84b8f01ae"
+    }
+  ],
   "metadata": {},
   "baselineHash": "17f4860a0ed37ea0a83c7f76c6965c81c469ec3eddc1d239cdc75e1ae61aab28"
 }
