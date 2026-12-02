@@ -94,6 +94,22 @@ source of truth. Apply writes only a reviewed saved plan after verifying the
 destination, current production state, and a fresh full database backup. See
 [`docs/publish-content.md`](docs/publish-content.md).
 
+## Client review demos
+
+Add each static demo in its own folder under `demos/`, with an `index.html`
+and any CSS, JavaScript, and assets it needs. Use relative asset paths so the
+demo works under the GitHub Pages project URL.
+
+Merging changes to `demos/` into `main` deploys that folder to public GitHub
+Pages. For example, `demos/brussels-mobile-hero/index.html` would be available
+at <https://marcin-wosinek.github.io/circus-site-platform/brussels-mobile-hero/>.
+Include only files approved for public review. Record the live URL and a
+GitHub permalink to the approved revision in the implementation issue.
+
+The repository's **Settings → Pages → Source** must be set to **GitHub
+Actions**. Use **Actions → Publish demos → Run workflow** to redeploy from
+`main` manually.
+
 ## Theme artifacts
 
 The root [theme packaging workflow](.github/workflows/build-themes.yml) builds
