@@ -1,29 +1,129 @@
 /*
 Theme Name: Ahora que hacemos
-Description: An open, earthy block theme based on the Ahora que hacemos draft brand kit 0.1.0.
-Version: 0.1.0
+Description: A warm, handmade-feeling block theme based on the Ahora que hacemos content brand kit 0.1.0 (draft) from event-content-studio.
+Version: 0.2.0
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: ahoraquehacemos
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
+
+/* Ochre brushstroke echoing the divider in the logo lockup. */
+:root {
+	--aqh-brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath fill='%23D7A25C' d='M3 9.5C48 5 128 3.2 237 5.6c-30 2.6-74 4.4-121 5.8C77 12.4 37 12.5 3 9.5Z'/%3E%3Cpath fill='%23D7A25C' opacity='.55' d='M22 12c52-2.4 120-3.6 196-3.4-48 3-118 4.8-196 3.4Z'/%3E%3C/svg%3E");
+}
+
 :where(.wp-site-blocks) { padding-inline: clamp(1.25rem, 4vw, 4rem); }
-.site-header { padding-block: 1.75rem; border-bottom: 1px solid var(--wp--preset--color--sand); }
-.site-header a, .site-footer a { text-underline-offset: .25em; }
-.site-header nav { font-size: .95rem; }
-.site-hero { padding-block: var(--wp--preset--spacing--x-large); }
-.site-hero h1 { max-width: 17ch; text-wrap: balance; margin-block: 0 2rem; }
-.site-hero p { max-width: 40rem; }
-.site-introduction { padding-block: var(--wp--preset--spacing--large); border-top: 1px solid var(--wp--preset--color--sand); }
-.site-encounters { padding: clamp(2rem, 5vw, 5rem); border-radius: 5rem 0 5rem 0; margin-block: var(--wp--preset--spacing--large); }
-.site-footer { padding-block: 2rem; border-top: 1px solid var(--wp--preset--color--sand); font-size: .9rem; }
-.site-main { padding-block: var(--wp--preset--spacing--large); }
-:where(a, button, input, textarea, select):focus-visible { outline: 3px solid var(--wp--preset--color--olive); outline-offset: 5px; }
-.wp-block-button__link:hover { text-decoration: underline; text-underline-offset: .2em; }
 :where(img) { max-width: 100%; height: auto; }
+
+/* Header and footer */
+.site-header { padding-block: 1.5rem; }
+.site-header nav { letter-spacing: .04em; }
+.site-header a, .site-footer a { text-underline-offset: .25em; }
+.site-footer { padding-block: 2.5rem; margin-top: var(--wp--preset--spacing--large); border-top: 1px solid var(--wp--preset--color--sand); }
+.site-footer .is-style-label { margin: 0; }
+
+/* Small widely spaced labels, like the lines under the wordmark. */
+.is-style-label {
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--label);
+	letter-spacing: .22em;
+	text-transform: uppercase;
+	line-height: 1.5;
+}
+
+/* Brushstroke under headings and as a separator. */
+.is-style-brush.wp-block-heading::after {
+	content: "";
+	display: block;
+	width: 7rem;
+	height: .6rem;
+	margin-top: .9rem;
+	background: var(--aqh-brush) no-repeat center / 100% 100%;
+}
+.is-style-brush.wp-block-heading.has-text-align-center::after { margin-inline: auto; }
+hr.wp-block-separator.is-style-brush {
+	width: 9rem;
+	height: .7rem;
+	border: 0;
+	background: var(--aqh-brush) no-repeat center / 100% 100%;
+	opacity: 1;
+}
+
+/* Front page */
+.site-hero { padding-block: var(--wp--preset--spacing--medium) var(--wp--preset--spacing--large); text-align: center; }
+.site-hero__logo { margin-bottom: 0; }
+.site-hero__logo img { width: min(26rem, 80vw) !important; }
+.site-hero h1 { text-wrap: balance; margin-block: .25rem 0; }
+.site-hero h1::after {
+	content: "";
+	display: block;
+	width: 8rem;
+	height: .65rem;
+	margin: 1.4rem auto 0;
+	background: var(--aqh-brush) no-repeat center / 100% 100%;
+}
+.site-hero p { text-wrap: pretty; }
+
+.site-introduction { padding-block: var(--wp--preset--spacing--medium) var(--wp--preset--spacing--large); }
+.site-introduction h2 { text-wrap: balance; }
+
+.site-encounters {
+	position: relative;
+	overflow: hidden;
+	padding: clamp(2.25rem, 6vw, 5.5rem);
+	border-radius: 4rem 1rem 4rem 1rem;
+	margin-block: var(--wp--preset--spacing--large);
+}
+/* Open arc echoing the circle around the figures; decorative only. */
+.site-encounters::before,
+.site-encounters::after {
+	content: "";
+	position: absolute;
+	border-radius: 50%;
+	pointer-events: none;
+}
+.site-encounters::before {
+	width: clamp(14rem, 32vw, 26rem);
+	aspect-ratio: 1;
+	right: clamp(-7rem, -7vw, -4rem);
+	top: clamp(-7rem, -7vw, -4rem);
+	border: 5px solid var(--wp--preset--color--light-olive);
+	border-top-color: transparent;
+	border-right-color: transparent;
+	transform: rotate(-12deg);
+	opacity: .7;
+}
+.site-encounters::after {
+	width: clamp(10rem, 22vw, 18rem);
+	aspect-ratio: 1;
+	right: clamp(-6rem, -6vw, -3rem);
+	bottom: clamp(-8rem, -9vw, -4rem);
+	border: 4px solid var(--wp--preset--color--terracotta);
+	border-right-color: transparent;
+	border-bottom-color: transparent;
+	transform: rotate(18deg);
+	opacity: .45;
+}
+.site-encounters > * { position: relative; z-index: 1; }
+/* Olive links fall below 4.5:1 on the sand tint; use ink there. */
+.site-encounters a:where(:not(.wp-element-button)) { color: var(--wp--preset--color--ink); }
+
+/* Inner pages */
+.site-main { padding-block: var(--wp--preset--spacing--large); }
+
+/* Interaction */
+:where(a, button, input, textarea, select):focus-visible { outline: 3px solid var(--wp--preset--color--ink); outline-offset: 4px; }
+.wp-block-button__link { transition: background-color .15s ease; }
+@media (prefers-reduced-motion: reduce) { .wp-block-button__link { transition: none; } }
+
+@media (max-width: 781px) { .site-encounters::before { display: none; } }
+
 @media (max-width: 600px) {
- .site-header > .wp-block-group { align-items: flex-start; gap: 1rem; }
- .site-header .wp-block-navigation { width: 100%; }
- .site-encounters { border-radius: 3rem 0 3rem 0; }
+	.site-header > .wp-block-group { align-items: flex-start; gap: 1rem; }
+	.site-header .wp-block-navigation { width: 100%; }
+	.site-footer > .wp-block-group > .wp-block-group { align-items: flex-start; }
+	.site-encounters { border-radius: 2.5rem .75rem 2.5rem .75rem; padding-bottom: 6rem; }
+	.site-encounters::after { width: 8rem; right: -3rem; bottom: -5rem; }
 }
