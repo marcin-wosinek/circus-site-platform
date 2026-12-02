@@ -10,7 +10,13 @@
     "file": "content.html"
   },
   "featuredImage": null,
-  "inlineImages": [],
+  "inlineImages": [
+    {
+      "path": "2026/12/movimiento-1024x683.jpg",
+      "file": "inline-image-1.jpg",
+      "sha256": "77403b09cc15a330e38a589a62c15352e5b18388c92ff19bcca4040b9f9bc44a"
+    }
+  ],
   "metadata": {},
   "baselineHash": "a9e3a0b70ab5737ffeba8a7e55aa12ccacfd48be2de16f26263aa69d17bccab8"
 }

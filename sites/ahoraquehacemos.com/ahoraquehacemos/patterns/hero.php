@@ -1,20 +1,33 @@
 <?php
 /**
- * Title: Portada con logotipo
+ * Title: Portada con imagen en arco
  * Slug: ahoraquehacemos/hero
- * Categories: banner
- * Inserter: no
- * Description: Logo lockup, headline, supporting line and link to upcoming encounters.
+ * Categories: ahoraquehacemos, banner
+ * Keywords: portada, hero, arco
+ * Viewport Width: 1280
+ * Description: Two columns: large heading, introduction and button beside an arched photo with a caption.
  */
-$ahoraquehacemos_logo = esc_url( get_theme_file_uri( 'assets/images/logo-lockup.jpg' ) );
 ?>
-<!-- wp:group {"align":"wide","className":"site-hero","layout":{"type":"constrained","contentSize":"40rem"}} -->
-<div class="wp-block-group alignwide site-hero">
-<!-- wp:image {"width":"26rem","sizeSlug":"full","linkDestination":"none","align":"center","className":"site-hero__logo"} -->
-<figure class="wp-block-image aligncenter size-full is-resized site-hero__logo"><img src="<?php echo $ahoraquehacemos_logo; ?>" alt="Ahora que hacemos. Encuentros que sanan. Eventos para volver a sentirte parte." width="1254" height="1254" style="width:26rem" fetchpriority="high"/></figure>
-<!-- /wp:image -->
-<!-- wp:heading {"level":1,"textAlign":"center"} --><h1 class="wp-block-heading has-text-align-center">Un rato para compartir</h1><!-- /wp:heading -->
-<!-- wp:paragraph {"align":"center","fontSize":"lead"} --><p class="has-text-align-center has-lead-font-size">Ven a hacer algo en común y a conocer a quienes se suman. Puedes venir por tu cuenta.</p><!-- /wp:paragraph -->
-<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#encuentros">Ver próximos encuentros</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
-</div>
-<!-- /wp:group -->
+<!-- wp:columns {"verticalAlignment":"center","align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|x-large","bottom":"var:preset|spacing|x-large"},"blockGap":{"left":"var:preset|spacing|medium"},"margin":{"top":"0","bottom":"0"}}}} -->
+<div class="wp-block-columns alignwide are-vertically-aligned-center" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--x-large);padding-bottom:var(--wp--preset--spacing--x-large)"><!-- wp:column {"verticalAlignment":"center"} -->
+<div class="wp-block-column is-vertically-aligned-center"><!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">Encontrarnos en movimiento.</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"fontSize":"lead"} -->
+<p class="has-lead-font-size">En Ahora que hacemos conectamos personas a través del yoga, la danza y el movimiento, en contacto con la naturaleza. Creamos espacios para compartir y acompañar procesos de cambio y bienestar.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#contacto">Contacto</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center"} -->
+<div class="wp-block-column is-vertically-aligned-center"><!-- wp:image {"aspectRatio":"1.1","scale":"cover","sizeSlug":"full","linkDestination":"none","className":"is-style-arch"} -->
+<figure class="wp-block-image size-full is-style-arch"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/movimiento.jpg' ) ); ?>" alt="Un grupo comparte una práctica de movimiento al aire libre" style="aspect-ratio:1.1;object-fit:cover"/><figcaption class="wp-element-caption">Imagen ilustrativa</figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->

@@ -23,12 +23,12 @@ npm run update -- ahoraquehacemos.com
 `start` creates the local installation on first use. The shared local email
 safeguard is mounted automatically. Local uploads and import data are ignored.
 
-The homepage is managed in `content-publish.json`. Its three-paragraph Spanish
-introduction is exported to `content/pages/homepage/`. After editing the local
+The homepage is managed in `content-publish.json`. Its hero and "Sobre nosotros"
+sections are exported to `content/pages/homepage/`. After editing the local
 page, refresh the tracked artifact from the platform root:
 
 ```sh
-npm run content:export -- ahoraquehacemos.com --key homepage
+LOCAL_HTTPS=1 npm run content:export -- ahoraquehacemos.com --key homepage
 ```
 
 The shared `bootstrap` / `pull` commands import an existing production site;
@@ -40,23 +40,43 @@ theme matches the local configuration, and fill the ignored
 
 ## Theme
 
-The `ahoraquehacemos/` theme (0.2.0) requires WordPress 6.7+ and PHP 7.4+ and
-has no build step, external fonts, JavaScript, or plugin dependencies.
+The `ahoraquehacemos/` theme (0.3.0) requires WordPress 6.7+ and PHP 7.4+ and
+has no build step, external fonts, JavaScript, or plugin dependencies. It
+reproduces the "1 · Presentación" stage of the client review prototype in
+[`demos/ahoraquehacemos-website/`](../../demos/ahoraquehacemos-website/) using
+core blocks; stages 2 and 3 (encounters, activities) are not built yet.
 
-- `theme.json` exposes the brand kit's `visual.json` palette (paper, ink, olive,
-  light olive, ochre, sand, terracotta) plus a derived `sand-light` tint
-  (`#F5ECE2`) for text sections: ink on full sand is only 3.8:1. Georgia is the
-  heading serif and the system sans-serif the body, as the kit proposes.
-- Ink (6.4:1 on paper) carries headings, body text, buttons, and focus
-  outlines; olive (4.65:1) is used for links on paper only. Ochre, terracotta,
-  and light olive are decorative and never carry text.
-- Block styles: **Pincelada** (heading, separator) draws the ochre brushstroke
-  from the lockup; **Etiqueta** (paragraph) gives widely spaced uppercase labels.
-- `assets/images/logo-lockup.jpg` is a copy of the kit's
-  `assets/logos/logo-reference.jpg`, shown unmodified on the paper background
-  in the `ahoraquehacemos/hero` pattern. Replace it when the transparent and
-  small-size lockups are delivered. The header and footer use the site title as
-  text because the lockup's small lines are not legible at header size.
+- `theme.json` carries the prototype's palette (paper, ink `#383C28`, olive
+  `#4A5034`, sand, ochre, mist, line), Georgia headings over a system
+  sans-serif body, heading sizes, the olive pill button, and a 76rem wide
+  width. `style.css` only holds what theme.json cannot express.
+- Block style **Arco** (image) gives the arched hero photo; the round logo uses
+  the core **Redondeado** image style.
+- Patterns (category *Ahora que hacemos*), all built from core blocks:
+  - `ahoraquehacemos/hero` — heading, introduction and button beside an
+    arched photo with a caption.
+  - `ahoraquehacemos/side-heading` — section under a thin rule with a large
+    heading on the left and text on the right.
+  - `ahoraquehacemos/contact` — full-width sand band anchored at `#contacto`.
+    It is rendered by the footer part, so it closes every page, as in the
+    prototype.
+  - `ahoraquehacemos/header` (not in the inserter) — logo and navigation; used
+    by the header part because the logo URL comes from the theme.
+- `assets/images/logo-lockup.jpg` is the kit's logo reference;
+  `assets/images/movimiento.jpg` is a reduced copy of the prototype photo used
+  as the hero pattern's default image.
+
+The front page template renders only the Post Content block between the
+header and footer. The homepage page itself (managed by `content-publish.json`)
+holds the hero and "Sobre nosotros" sections, inserted from the patterns; its
+hero photo is the media-library upload `2026/12/movimiento.jpg`, packaged with
+the export. The site runs locally over HTTPS, so export with
+`LOCAL_HTTPS=1 npm run content:export -- ahoraquehacemos.com --key homepage`;
+without it the `{{SITE_URL}}` substitution and image packaging fail.
+
+All copy comes from the prototype. "Correo de contacto pendiente de confirmar"
+is the prototype's placeholder, and the hero caption marks the photo as
+illustrative; replace both when the client supplies the address and photos.
 
 After starting the environment, activate the theme locally if needed:
 
@@ -65,20 +85,11 @@ cd sites/ahoraquehacemos.com
 npx @wordpress/env run cli wp theme activate ahoraquehacemos
 ```
 
-The front page renders the hero pattern (lockup, headline, supporting line, and
-an anchor to upcoming encounters), the introduction with the homepage body via
-the Post Content block (managed by `content-publish.json`), and the empty
-encounters state. Hero wording comes from the brand kit's `visual.json`
-style-sheet copy; the footer repeats the two lines of the lockup
-(`terminology.json`). The introduction heading, navigation labels, and empty
-state are carried over from the earlier draft and await confirmation.
-
 Edit theme sections in Appearance → Editor and page copy in Pages. Site Editor
 overrides are stored in the local database and can mask later file changes;
 clear the relevant template customization to return to the version in Git.
 Theme templates are separate from content export.
 
-Page, single, archive/index, and 404 templates share the header and footer.
-There are no invented event details, booking links, or contact addresses. Add
-verified encounters and contact details when supplied. Production has not been
-changed.
+Page, single, archive/index, and 404 templates share the header and footer
+(including the contact band). There are no invented event details, booking
+links, or contact addresses. Production has not been changed.
