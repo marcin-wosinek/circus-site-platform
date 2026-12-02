@@ -27,8 +27,8 @@ environments. Run and preview it through a site with the platform commands
 
 - `settings.*` = what the editor UI offers; `styles.*` = default appearance
   (element and per-block styles) without user action.
-- Fonts are self-hosted latin-subset variable woff2 in `assets/fonts/`,
-  registered via `fontFace` in `theme.json` — no runtime Google Fonts request.
+- Fonts are self-hosted variable WOFF2 in `assets/fonts/` and registered via
+  `fontFace` in `theme.json`. Both Jost faces cover Latin and Latin Extended.
 - Use only the steps of the spacing and font-size scales.
 
 **Hard rule: no raw hex or px values in templates, patterns, or hand-written

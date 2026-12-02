@@ -161,10 +161,11 @@ theme.json is now canonical for the exact numbers.
   (75 % alpha).
 - Gradient preset `flood` (90°, violet→magenta) — header scrim + footer only.
 - Duotone preset `night-flood` (`#330e3c` → `#d7068e`) for photo scrims.
-- Fonts self-hosted in `assets/fonts/` (latin-subset variable woff2 from the
-  Google Fonts CDN, registered via `fontFace`): Playfair Display 400–900
-  roman (`display`), Jost 100–900 roman + italic (`body`). Candidates from
-  the Provenance section confirmed as the pick.
+- Variable WOFF2 fonts are self-hosted in `assets/fonts/` and registered via
+  `fontFace`. Playfair Display 400–900 roman (`display`) uses the Latin subset.
+  Jost 100–900 roman and italic (`body`) cover Latin and Latin Extended,
+  including Polish. The Jost files were subset from the
+  [Google Fonts variable sources](https://github.com/google/fonts/tree/2aa2768a1ab6a957bc7a6623038282a862777038/ofl/jost).
 - Type scale · `sm 0.875rem` → `5xl 3rem`; default palette/font-sizes/
   spacing disabled so the editor offers only ours.
 - Heading hierarchy (relocked 2026-08-05) · H1 `5xl` (3rem) → H2 `4xl`

@@ -112,14 +112,14 @@
 							"fontStyle": "normal",
 							"fontWeight": "100 900",
 							"fontDisplay": "swap",
-							"src": [ "file:./assets/fonts/jost-latin-var.woff2" ]
+							"src": [ "file:./assets/fonts/jost-latin-ext-var.woff2" ]
 						},
 						{
 							"fontFamily": "Jost",
 							"fontStyle": "italic",
 							"fontWeight": "100 900",
 							"fontDisplay": "swap",
-							"src": [ "file:./assets/fonts/jost-latin-italic-var.woff2" ]
+							"src": [ "file:./assets/fonts/jost-latin-ext-italic-var.woff2" ]
 						}
 					]
 				}
