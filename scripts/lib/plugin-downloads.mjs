@@ -2,6 +2,14 @@ const wordpressPluginDownloads = 'https://downloads.wordpress.org/plugin';
 const fairPluginRepository = 'marcin-wosinek/fair-event-plugins';
 const githubApi = 'https://api.github.com';
 
+// Hosting-provider plugins that production sites report as active but that
+// have no public download (WordPress.org returns HTTP 404). They are left out
+// of the local environment; WordPress deactivates them locally on load.
+export const unavailablePluginSlugs = new Set([
+	'hostinger-ai-assistant',
+	'hostinger-easy-onboarding',
+]);
+
 function pluginSlug(entry) {
 	const [directory, entryFile, ...extraParts] = entry.split('/');
 	if (extraParts.length) throw new Error(`Cannot derive a plugin slug from active plugin entry: ${entry}`);
@@ -69,7 +77,7 @@ export async function resolvePluginDownloads(activePlugins, {
 	if (!Array.isArray(activePlugins) || activePlugins.some((plugin) => typeof plugin !== 'string')) {
 		throw new Error('The imported active_plugins option is not a list of plugin entry files.');
 	}
-	const slugs = activePlugins.map(pluginSlug);
+	const slugs = activePlugins.map(pluginSlug).filter((slug) => !unavailablePluginSlugs.has(slug));
 	const fairSlugs = [...new Set(slugs.filter((slug) => slug.startsWith('fair-')))];
 	const fairDownloads = fairSlugs.length
 		? await fairPluginDownloads(fairSlugs, { fetchImpl, githubToken, fairRelease })

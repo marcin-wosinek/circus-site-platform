@@ -19,11 +19,9 @@ npm run update -- las-musas.es
 
 Bootstrap reads production and replaces the local database and uploads.
 
-The database and uploads import succeeds. Bootstrap currently stops during
-plugin mounting because the generated WordPress.org download URLs for
-`hostinger-ai-assistant` and `hostinger-easy-onboarding` return HTTP 404.
-Completing bootstrap requires valid local sources for those plugins or a
-site-specific decision to omit them from the local environment.
+Production also has the `hostinger-ai-assistant` and
+`hostinger-easy-onboarding` plugins active. They have no public download, so
+the importer leaves them out of the local environment.
 
 ## Managed content
 

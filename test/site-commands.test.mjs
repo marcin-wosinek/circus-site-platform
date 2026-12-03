@@ -212,6 +212,21 @@ test('plugin downloads accept PHP arrays encoded as objects with numeric keys', 
 	assert.deepEqual(await resolvePluginDownloads({}), []);
 });
 
+test('plugin downloads skip hosting plugins without a public download', async () => {
+	assert.deepEqual(
+		await resolvePluginDownloads([
+			'hostinger-ai-assistant/hostinger-ai-assistant.php',
+			'hostinger/hostinger.php',
+			'hostinger-easy-onboarding/hostinger-easy-onboarding.php',
+			'hostinger-reach/hostinger-reach.php',
+		]),
+		[
+			'https://downloads.wordpress.org/plugin/hostinger.zip',
+			'https://downloads.wordpress.org/plugin/hostinger-reach.zip',
+		],
+	);
+});
+
 test('plugin downloads reject malformed active plugin options', async () => {
 	for (const value of [null, false, 'akismet/akismet.php', { plugin: 'akismet/akismet.php' }, { 2: false }, [42]]) {
 		await assert.rejects(resolvePluginDownloads(value), /not a list of plugin entry files/);

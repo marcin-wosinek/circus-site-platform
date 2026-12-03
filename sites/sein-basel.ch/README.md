@@ -17,7 +17,6 @@ npm run update -- sein-basel.ch
 ```
 
 Bootstrap reads production and replaces the local database and uploads.
-Production also has the `hostinger-ai-assistant`, `hostinger-easy-onboarding`,
-and `hostinger-reach` plugins active; las-musas.es found that the generated
-WordPress.org URLs for the first two return HTTP 404, so plugin mounting may
-need the same site-specific decision here.
+Production also has the `hostinger-ai-assistant` and
+`hostinger-easy-onboarding` plugins active. They have no public download, so
+the importer leaves them out of the local environment.

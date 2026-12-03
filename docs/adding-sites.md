@@ -34,7 +34,10 @@ an explicit starter theme and document it as a local choice. Do not run
 
    Follow existing debug configuration conventions. The importer refreshes
    plugin sources from production; do not copy another site's plugin list
-   without checking it. Bootstrap initially defers plugin mounting so plugins
+   without checking it. Hosting plugins without a public download
+   (`hostinger-ai-assistant`, `hostinger-easy-onboarding`) are skipped; extend
+   `unavailablePluginSlugs` in `scripts/lib/plugin-downloads.mjs` when another
+   one 404s. Bootstrap initially defers plugin mounting so plugins
    do not run migrations against an empty database.
 4. Add a site `.gitignore` covering `import/`, `.env.import-local`,
    `.wp-env.override.json`, and `.wp-env-plugins/`. Add a committed
