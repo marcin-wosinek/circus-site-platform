@@ -221,6 +221,7 @@ The platform supports projects including:
 - [circus-it.eu](https://circus-it.eu/)
 - [fair-event-plugins.com](https://fair-event-plugins.com/)
 - [lamutable.es](https://lamutable.es/)
+- [sein-basel.ch](https://sein-basel.ch/)
 - [valencia.fusion-circus.com](https://valencia.fusion-circus.com/)
 
 ## Status

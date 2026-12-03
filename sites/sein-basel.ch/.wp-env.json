@@ -1,0 +1,19 @@
+{
+  "core": null,
+  "port": 9798,
+  "testsEnvironment": false,
+  "plugins": [
+    "https://downloads.wordpress.org/plugin/hostinger.zip"
+  ],
+  "themes": [
+    "https://downloads.wordpress.org/theme/twentytwentyfive.zip"
+  ],
+  "config": {
+    "WP_DEBUG": true,
+    "SCRIPT_DEBUG": true
+  },
+  "mappings": {
+    "wp-content/uploads": "./import/uploads",
+    "wp-content/import": "./import/db"
+  }
+}

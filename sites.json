@@ -45,6 +45,11 @@
       "folder": "sites/las-musas.es",
       "port": 9797,
       "productionUrl": "https://las-musas.es"
+    },
+    "sein-basel.ch": {
+      "folder": "sites/sein-basel.ch",
+      "port": 9798,
+      "productionUrl": "https://sein-basel.ch"
     }
   }
 }

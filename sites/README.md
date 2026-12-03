@@ -17,6 +17,7 @@ and history while the platform pins the version it uses.
 | `circus-it.eu` | `sites/circus-it.eu` | 9791 | This repository |
 | `fair-event-plugins.com` | `sites/fair-event-plugins.com` | 9792 | This repository |
 | `lamutable.es` | `sites/lamutable.es` | 9790 | [marcin-wosinek/lamutable.es](https://github.com/marcin-wosinek/lamutable.es) |
+| `sein-basel.ch` | `sites/sein-basel.ch` | 9798 | This repository |
 | `valencia.fusion-circus.com` | `sites/valencia.fusion-circus.com` | 9795 | This repository |
 
 Follow [Adding a managed website](../docs/adding-sites.md) when registering a
