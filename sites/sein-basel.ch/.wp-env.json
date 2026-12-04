@@ -3,15 +3,16 @@
   "port": 9798,
   "testsEnvironment": false,
   "plugins": [
-    "https://downloads.wordpress.org/plugin/hostinger-reach.zip",
     "https://downloads.wordpress.org/plugin/hostinger.zip"
   ],
   "themes": [
-    "https://downloads.wordpress.org/theme/twentytwentyfive.zip"
+    "https://downloads.wordpress.org/theme/twentytwentyfive.zip",
+    "./sein-basel"
   ],
   "config": {
     "WP_DEBUG": true,
-    "SCRIPT_DEBUG": true
+    "SCRIPT_DEBUG": true,
+    "WP_DEVELOPMENT_MODE": "theme"
   },
   "mappings": {
     "wp-content/uploads": "./import/uploads",

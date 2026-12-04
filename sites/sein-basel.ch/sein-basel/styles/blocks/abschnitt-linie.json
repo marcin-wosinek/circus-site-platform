@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "title": "Abschnitt mit Linie",
+  "slug": "abschnitt-linie",
+  "blockTypes": ["core/group"],
+  "styles": {
+    "border": {
+      "top": {
+        "color": "var:preset|color|accent-6",
+        "style": "solid",
+        "width": "1px"
+      }
+    },
+    "spacing": {
+      "padding": {
+        "top": "var:preset|spacing|80",
+        "bottom": "var:preset|spacing|80"
+      }
+    }
+  }
+}

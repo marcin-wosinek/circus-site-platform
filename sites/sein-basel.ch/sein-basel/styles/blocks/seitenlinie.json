@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "title": "Seitenlinie",
+  "slug": "seitenlinie",
+  "blockTypes": ["core/group", "core/column"],
+  "styles": {
+    "border": {
+      "left": {
+        "color": "var:preset|color|accent-6",
+        "style": "solid",
+        "width": "1px"
+      }
+    },
+    "spacing": {
+      "padding": {
+        "left": "var:preset|spacing|50"
+      }
+    }
+  }
+}

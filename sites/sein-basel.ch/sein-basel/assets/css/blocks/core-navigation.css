@@ -1,0 +1,5 @@
+/* Current page: underlined, matching the hover state. */
+.wp-block-navigation .current-menu-item > .wp-block-navigation-item__content,
+.wp-block-navigation [aria-current="page"] {
+	text-decoration: underline;
+}

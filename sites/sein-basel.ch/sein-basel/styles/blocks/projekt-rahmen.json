@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "title": "Projektkarte Rahmen",
+  "slug": "projekt-rahmen",
+  "blockTypes": ["core/group", "core/column"],
+  "styles": {
+    "border": {
+      "color": "var:preset|color|accent-2",
+      "style": "solid",
+      "width": "1px"
+    },
+    "elements": {
+      "h3": {
+        "color": { "text": "var:preset|color|accent-2" }
+      }
+    }
+  }
+}

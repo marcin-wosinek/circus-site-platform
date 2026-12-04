@@ -1,0 +1,36 @@
+/*
+Theme Name: Verein SEIN
+Theme URI: https://sein-basel.ch
+Description: Child theme of Twenty Twenty-Five for sein-basel.ch
+Template: twentytwentyfive
+Version: 0.2.0
+Requires at least: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: sein-basel
+*/
+
+/* Global rules theme.json cannot express. */
+a {
+	text-underline-offset: 0.2em;
+}
+
+:where(a, button, .wp-element-button):focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 5px;
+}
+
+h2 {
+	text-wrap: balance;
+}
+
+/* Headings follow the text color on colored bands, e.g. the teal contact band. */
+.has-background.has-text-color :is(h1, h2, h3, h4, h5, h6):not(.has-text-color) {
+	color: inherit;
+}
+
+/* The header rule spans the wide content width, as in the design. */
+header.wp-block-template-part .alignwide {
+	border-bottom: 1px solid var(--wp--preset--color--accent-6);
+}

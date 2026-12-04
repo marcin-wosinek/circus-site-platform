@@ -1,0 +1,4 @@
+/* Images cropped to an aspect ratio fill their container, as in the design. */
+.wp-block-image img[style*="object-fit"] {
+	width: 100%;
+}
