@@ -105,6 +105,11 @@ consuming the previous one's output. Do not rename the stable headings
 (`## Implementation plan`, `## Decisions`, `## Read first`): later skills find
 their input by them.
 
+Site themes are built with `create-theme`: a block child theme of the newest
+default WordPress theme, customized in order through `theme.json`, core block
+styling, and approved block style variations. Themes never add custom blocks,
+and page content never carries hardcoded CSS or HTML.
+
 ## Working in this repository
 
 Before changing code, inspect the repository for existing conventions and use
