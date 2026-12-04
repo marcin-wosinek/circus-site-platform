@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "homepage",
+  "type": "page",
+  "title": "Sein Basel",
+  "slug": "sein-basel",
+  "status": "publish",
+  "template": "page-no-title",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [
+    {
+      "path": "2026/12/foto-final.jpeg",
+      "file": "inline-image-1.jpeg",
+      "sha256": "0f96e3ca02251a6a7f1e9dec164f295a590f231df4c88bdf8ed524bf53288135"
+    },
+    {
+      "path": "2026/12/inicio.jpeg",
+      "file": "inline-image-2.jpeg",
+      "sha256": "28c92810b9e0ffbb8edcaa8235aff2b596458ce4e73d8b6803d1c63c72b12562"
+    },
+    {
+      "path": "2026/12/rhein.jpeg",
+      "file": "inline-image-3.jpeg",
+      "sha256": "786476f16bfceb0487c0b7a2b8db5ad7106c4513bd03b199783afce95396a67d"
+    }
+  ],
+  "metadata": {},
+  "baselineHash": "d0ca91153cc91d6c08b1ec6b79e5306885dc3b1b082fb19f3b3eb65b91dfdd25"
+}
