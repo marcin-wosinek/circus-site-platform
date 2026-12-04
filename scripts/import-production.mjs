@@ -116,11 +116,10 @@ await runCli(async () => {
 	const expectedSite = productionFingerprint(projectDir, sshArgs, remotePath);
 	const wpEnv = JSON.parse(readFileSync(wpEnvFile, 'utf8'));
 	const wpEnvThemes = wpEnv.themes;
-	if (!Array.isArray(wpEnvThemes) || wpEnvThemes.length !== 1 || typeof wpEnvThemes[0] !== 'string') {
-		throw new CliError(`Site "${siteId}" must define exactly one theme in .wp-env.json.`);
+	if (!Array.isArray(wpEnvThemes) || !wpEnvThemes.length || !wpEnvThemes.every((theme) => typeof theme === 'string')) {
+		throw new CliError(`Site "${siteId}" must define at least one theme source in .wp-env.json.`);
 	}
-	const themeSlug = themeSlugFromSource(wpEnvThemes[0]);
-	verifyConfiguredTheme(expectedSite, themeSlug, siteId);
+	const themeSlug = verifyConfiguredTheme(expectedSite, wpEnvThemes.map(themeSlugFromSource), siteId);
 
 	if (preflight) {
 		console.log(`Preflight complete. Production uses ${themeSlug} and has ${expectedSite.published_pages} published page(s).`);

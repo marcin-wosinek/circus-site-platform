@@ -78,8 +78,15 @@ test('theme slugs are derived from local folders and remote ZIP sources', () => 
 
 test('import verification rejects a configured theme that differs from production', () => {
 	assert.throws(
-		() => verifyConfiguredTheme({ stylesheet: 'blockbase' }, 'twentytwentyfive', 'example.test'),
+		() => verifyConfiguredTheme({ stylesheet: 'blockbase' }, ['twentytwentyfive'], 'example.test'),
 		/Production uses theme "blockbase"/,
+	);
+});
+
+test('import verification accepts production theme among several configured themes', () => {
+	assert.equal(
+		verifyConfiguredTheme({ stylesheet: 'twentytwentyfive' }, ['twentytwentyfive', 'sein-basel'], 'example.test'),
+		'twentytwentyfive',
 	);
 });
 

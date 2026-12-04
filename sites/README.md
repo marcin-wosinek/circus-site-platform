@@ -68,7 +68,9 @@ This prevents plugin migrations from running against an empty first-start
 database.
 
 For imports, the site's `.wp-env.json` must map `wp-content/uploads` and
-`wp-content/import` to local directories and define exactly one theme source.
+`wp-content/import` to local directories and define at least one theme source;
+one of them must be the theme active on production (for example a parent theme
+listed next to an undeployed child theme).
 The command reads the default production URL and local port from the registry.
 These can be overridden with `PRODUCTION_URL` and `LOCAL_URL` in
 `.env.import-local/<site-id>` at the platform root.
