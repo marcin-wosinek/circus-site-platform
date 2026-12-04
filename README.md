@@ -100,15 +100,13 @@ Add each static demo in its own folder under `demos/`, with an `index.html`
 and any CSS, JavaScript, and assets it needs. Use relative asset paths so the
 demo works under the GitHub Pages project URL.
 
-Merging changes to `demos/` into `main` deploys that folder to public GitHub
-Pages. For example, `demos/brussels-mobile-hero/index.html` would be available
-at <https://marcin-wosinek.github.io/circus-site-platform/brussels-mobile-hero/>.
+GitHub Pages publishes from the root of `main`. For example,
+`demos/brussels-mobile-hero/index.html` would be available
+at <https://marcin-wosinek.github.io/circus-site-platform/demos/brussels-mobile-hero/>.
 Include only files approved for public review. Record the live URL and a
 GitHub permalink to the approved revision in the implementation issue.
 
-The repository's **Settings → Pages → Source** must be set to **GitHub
-Actions**. Use **Actions → Publish demos → Run workflow** to redeploy from
-`main` manually.
+In **Settings → Pages**, use **Deploy from a branch** with `main` and `/(root)`.
 
 ## Theme artifacts
 

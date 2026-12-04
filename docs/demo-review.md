@@ -23,16 +23,14 @@ approved for public review.
 ## Publish and share
 
 1. Commit the demo folder and merge it into `main`.
-2. Check that the **Publish demos** workflow succeeded in the repository's
+2. Check that **pages build and deployment** succeeded in the repository's
    **Actions** tab.
 3. Open the public URL and check that the page and assets load before sharing
    it. The example folder above is served at
-   `https://marcin-wosinek.github.io/circus-site-platform/brussels-mobile-hero/`.
+   `https://marcin-wosinek.github.io/circus-site-platform/demos/brussels-mobile-hero/`.
    Substitute your folder name for `brussels-mobile-hero`.
 
-The workflow publishes the contents of `demos/`, so the public URL starts
-with the demo's folder name after `/circus-site-platform/`. To redeploy
-`main` manually, select **Actions → Publish demos → Run workflow**.
+GitHub Pages publishes from the root of `main`, so demo URLs include `/demos/`.
 
 ## Update and record approval
 
