@@ -10,6 +10,7 @@ on:
       - sites/acro-agenda.es/acro-agenda/**
       - sites/circus-it.eu/circus-it/**
       - sites/fusion-circus/fusion-circus/**
+      - sites/inercias.es/inercias/**
       - sites/lamutable.es/lamutable/**
       - sites/las-musas.es/las-musas/**
 
@@ -33,6 +34,7 @@ jobs:
             acro-agenda.es:acro-agenda:sites/acro-agenda.es/acro-agenda
             circus-it.eu:circus-it:sites/circus-it.eu/circus-it
             fusion-circus:fusion-circus:sites/fusion-circus/fusion-circus
+            inercias.es:inercias:sites/inercias.es/inercias
             lamutable.es:lamutable:sites/lamutable.es/lamutable
             las-musas.es:las-musas:sites/las-musas.es/las-musas
           )

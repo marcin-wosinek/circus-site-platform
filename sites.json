@@ -50,6 +50,11 @@
       "folder": "sites/sein-basel.ch",
       "port": 9798,
       "productionUrl": "https://sein-basel.ch"
+    },
+    "inercias.es": {
+      "folder": "sites/inercias.es",
+      "port": 9799,
+      "productionUrl": "https://inercias.es"
     }
   }
 }

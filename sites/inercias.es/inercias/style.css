@@ -1,0 +1,27 @@
+/*
+Theme Name: Inercias
+Theme URI: https://inercias.es
+Description: Child theme of Twenty Twenty-Five for inercias.es
+Template: twentytwentyfive
+Version: 0.1.0
+Requires at least: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: inercias
+*/
+
+/* Global rules theme.json cannot express. */
+a {
+	text-underline-offset: 0.2em;
+}
+
+:where(a, summary, button, .wp-element-button):focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 5px;
+}
+
+/* The header part sits over a full-width ink rule. */
+header.wp-block-template-part {
+	border-bottom: 1px solid var(--wp--preset--color--contrast);
+}

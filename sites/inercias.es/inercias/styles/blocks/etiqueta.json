@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "slug": "etiqueta",
+  "title": "Etiqueta",
+  "blockTypes": ["core/paragraph"],
+  "styles": {
+    "spacing": {
+      "padding": { "left": "var:preset|spacing|30" }
+    },
+    "css": "border-left:7px solid var(--wp--preset--color--accent-2);"
+  }
+}

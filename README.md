@@ -114,7 +114,7 @@ Actions**. Use **Actions → Publish demos → Run workflow** to redeploy from
 
 The root [theme packaging workflow](.github/workflows/build-themes.yml) builds
 the directly tracked `acro-agenda`, `circus-it`, `fusion-circus`,
-`lamutable`, and `las-musas` themes. The `themes` list in its packaging step is the
+`inercias`, `lamutable`, and `las-musas` themes. The `themes` list in its packaging step is the
 authoritative list of packaged themes; `sites.json` remains focused on site
 operations.
 
@@ -131,6 +131,7 @@ wordpress-themes.zip
 ├── acro-agenda.zip
 ├── circus-it.zip
 ├── fusion-circus.zip
+├── inercias.zip
 ├── lamutable.zip
 └── las-musas.zip
 ```
@@ -216,6 +217,7 @@ The platform supports projects including:
 - [acro-agenda.es](https://acro-agenda.es/)
 - [acroyoga-club.es](https://acroyoga-club.es/)
 - [ahoraquehacemos.com](https://ahoraquehacemos.com/)
+- [inercias.es](https://inercias.es/)
 - [las-musas.es](https://las-musas.es/)
 - [brussels.fusion-circus.com](https://brussels.fusion-circus.com/)
 - [circus-it.eu](https://circus-it.eu/)

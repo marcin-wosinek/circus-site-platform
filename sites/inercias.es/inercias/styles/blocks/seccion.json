@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "slug": "seccion",
+  "title": "Sección",
+  "blockTypes": ["core/group"],
+  "styles": {
+    "border": {
+      "top": { "color": "var:preset|color|contrast", "style": "solid", "width": "1px" }
+    },
+    "spacing": {
+      "padding": { "top": "var:preset|spacing|70", "bottom": "var:preset|spacing|70" }
+    }
+  }
+}

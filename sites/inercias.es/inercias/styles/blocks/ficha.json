@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "slug": "ficha",
+  "title": "Ficha",
+  "blockTypes": ["core/group"],
+  "styles": {
+    "color": {
+      "background": "var:preset|color|accent-5",
+      "text": "var:preset|color|contrast"
+    },
+    "border": {
+      "top": { "color": "var:preset|color|accent-2", "style": "solid", "width": "5px" }
+    },
+    "spacing": {
+      "padding": {
+        "top": "var:preset|spacing|40",
+        "right": "var:preset|spacing|40",
+        "bottom": "var:preset|spacing|40",
+        "left": "var:preset|spacing|40"
+      }
+    },
+    "elements": {
+      "h2": { "typography": { "fontSize": "var:preset|font-size|x-large" } }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+.wp-block-details summary {
+	cursor: pointer;
+	font-weight: 700;
+}
+
+.wp-block-details[open] > summary {
+	margin-bottom: var(--wp--preset--spacing--20);
+}
