@@ -8,7 +8,10 @@ import { shellQuote } from './shell.mjs';
 function runPhp(sshArgs, remotePath, php, payload) {
 	const command = `wp --path=${shellQuote(remotePath)} eval ${shellQuote(php)}`;
 	const result = spawnSync('ssh', [...sshArgs, command], { input: JSON.stringify(payload), encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
-	if (result.error || result.status !== 0) throw new CliError(`Production WordPress operation failed (${result.error?.message ?? result.status}).`);
+	if (result.error || result.status !== 0) {
+		const detail = result.stderr?.trim().split(/\r?\n/).slice(0, 2).join(' | ');
+		throw new CliError(`Production WordPress operation failed (${result.error?.message ?? result.status})${detail ? `: ${detail}` : ''}.`);
+	}
 	try { return JSON.parse(result.stdout.trim()); } catch { throw new CliError('Production WordPress operation returned invalid JSON.'); }
 }
 
@@ -106,8 +109,21 @@ try {
     }
     $dimensions = wp_getimagesize($source);
     if (!$dimensions || $dimensions['mime'] !== $data['mimeType']) throw new Exception('Inline image type does not match its path');
-    if (!$present && (!chmod($source, fileperms(dirname($path)) & 0666) || !link($source, $path))) {
-      throw new Exception('Could not place inline image without overwriting');
+    if (!$present) {
+      $mode = fileperms(dirname($path)) & 0666;
+      if (function_exists('link')) {
+        if (!chmod($source, $mode) || !link($source, $path)) throw new Exception('Could not place inline image without overwriting');
+      } else {
+        // Some hosts disable link(); exclusive create still never overwrites.
+        $handle = @fopen($path, 'xb');
+        if ($handle === false) throw new Exception('Could not place inline image without overwriting');
+        $written = fwrite($handle, $bytes);
+        $closed = fclose($handle);
+        if ($written !== strlen($bytes) || !$closed || !chmod($path, $mode) || hash_file('sha256', $path) !== $data['sha256']) {
+          unlink($path);
+          throw new Exception('Inline image upload failed');
+        }
+      }
     }
   } finally {
     if ($temporary) unlink($temporary);
