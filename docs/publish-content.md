@@ -213,6 +213,25 @@ overwrite different bytes or use an ambiguous attachment. A new attachment
 uses the packaged image as its full-size file, with its original dimensions
 and URL. Image blocks continue to use the URLs and IDs in the artifact.
 
+### Purge the CDN cache
+
+Apply writes only to WordPress. It does not purge an edge cache in front of
+the site. Hostinger's CDN, for example, can keep serving a page for up to
+seven days (`cache-control: public, max-age=604800`). After a successful apply
+on a site behind a CDN, purge its cache. On Hostinger, open hPanel →
+Websites → <site> → Performance → CDN → Flush cache. Purging is a manual
+production action, so do it only as part of an authorized deploy.
+
+Then check that the public page is fresh:
+
+```sh
+curl -sSI https://<site-id>/ | grep -iE '^(age|x-hcdn-cache-status):'
+```
+
+A high `age` or a `HIT` with stale content means the purge has not taken
+effect yet. A cache-busting query, such as `?nocache=<timestamp>`, bypasses
+the CDN and shows what WordPress currently renders.
+
 ### Recovery
 
 The journal at `.content-publish/journals/<site-id>/<plan-hash>.json` contains
