@@ -28,6 +28,9 @@ For HTTPS at `https://<site-id>.localhost`, set `LOCAL_HTTPS=1`; `start`
 then keeps a shared background Caddy proxy running. See
 [Local HTTPS](docs/local-https.md).
 
+Sites that set `FAIR_LOCAL_MOLLIE_CHECKOUT` open Mollie's sandbox checkout
+locally. See [Local Mollie checkout](docs/local-mollie-checkout.md).
+
 `pull` runs the complete production-to-local workflow for a registered site,
 whether the local environment is new or already exists. It preflights the
 production connection and theme, starts local WordPress without production
