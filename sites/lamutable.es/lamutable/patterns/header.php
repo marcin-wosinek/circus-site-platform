@@ -24,6 +24,7 @@
 		<div class="wp-block-group">
 			<!-- wp:navigation {"overlayMenu":"mobile","overlayBackgroundColor":"paper","overlayTextColor":"ink","style":{"spacing":{"blockGap":"var:preset|spacing|lg"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Quiénes somos', 'lamutable' ); ?>","url":"<?php echo esc_url( home_url( '/quienes-somos/' ) ); ?>"} /-->
+				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Equipo', 'lamutable' ); ?>","url":"<?php echo esc_url( home_url( '/equipo/' ) ); ?>"} /-->
 				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Proyectos', 'lamutable' ); ?>","url":"<?php echo esc_url( home_url( '/proyectos/' ) ); ?>"} /-->
 				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Eventos', 'lamutable' ); ?>","url":"<?php echo esc_url( home_url( '/eventos/' ) ); ?>"} /-->
 			<!-- /wp:navigation -->

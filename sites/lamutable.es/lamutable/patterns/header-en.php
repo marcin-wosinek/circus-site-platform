@@ -22,6 +22,7 @@
 		<div class="wp-block-group">
 			<!-- wp:navigation {"overlayMenu":"mobile","overlayBackgroundColor":"paper","overlayTextColor":"ink","style":{"spacing":{"blockGap":"var:preset|spacing|lg"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'About us', 'lamutable' ); ?>","url":"<?php echo esc_url( home_url( '/en/about-us/' ) ); ?>"} /-->
+				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Team', 'lamutable' ); ?>","url":"<?php echo esc_url( home_url( '/en/team/' ) ); ?>"} /-->
 				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Projects', 'lamutable' ); ?>","url":"<?php echo esc_url( home_url( '/en/projects/' ) ); ?>"} /-->
 				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Events', 'lamutable' ); ?>","url":"<?php echo esc_url( home_url( '/en/events/' ) ); ?>"} /-->
 			<!-- /wp:navigation -->
