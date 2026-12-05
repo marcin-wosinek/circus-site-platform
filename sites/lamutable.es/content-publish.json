@@ -173,7 +173,7 @@
       "type": "page",
       "selector": {
         "type": "page_path",
-        "path": "/arancha-2/"
+        "path": "/arancha-es/"
       },
       "artifactDir": "content/pages/arancha",
       "allowedStatuses": [
