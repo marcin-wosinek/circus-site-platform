@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "homepage",
+  "type": "page",
+  "title": "Inercias",
+  "slug": "inercias",
+  "status": "publish",
+  "template": "page-no-title",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [
+    {
+      "path": "2026/12/foto-1.jpg",
+      "file": "inline-image-1.jpg",
+      "sha256": "b6490b754af0d7f9e01f3de066f55d23bd61a0432d3e339c7fd001456429b865"
+    },
+    {
+      "path": "2026/12/foto-3.jpg",
+      "file": "inline-image-2.jpg",
+      "sha256": "8e0c6c04b31d5f494ec6cb2c7f49d31816b37a15cb7faa6207d573389e4ade41"
+    },
+    {
+      "path": "2026/12/foto-4.jpg",
+      "file": "inline-image-3.jpg",
+      "sha256": "989f52f80a599fde52273b3ed0915a5ee0cb05084ad923390878b5229ba31c5e"
+    }
+  ],
+  "metadata": {},
+  "baselineHash": "17c4adbcc59647bd6af8e7abfd9926bd1e62a3110fb005ffdeded9df081b3fc2"
+}
