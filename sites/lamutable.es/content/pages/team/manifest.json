@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "team",
+  "type": "page",
+  "title": "Team",
+  "slug": "team",
+  "status": "publish",
+  "template": "",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [
+    {
+      "path": "2026/04/Sayil-671x1024.jpg",
+      "file": "inline-image-1.jpg",
+      "sha256": "d74f19c0c2ffacf4b0acf81f67841cb5f8fc1c73164701abc23614e91db75f13"
+    },
+    {
+      "path": "2026/09/dsc01636-1024x819.jpg",
+      "file": "inline-image-2.jpg",
+      "sha256": "0ce5be8e843f0859e7207e2d981075544fc5de0f6453a5a43be1be7dde845ec9"
+    },
+    {
+      "path": "2026/11/Arancha-yoga-1024x970.jpg",
+      "file": "inline-image-3.jpg",
+      "sha256": "627779106eb93a338eb0b56a1e34b1bbc4d02a26280c2f58ffe2e329860e955f"
+    }
+  ],
+  "metadata": {},
+  "baselineHash": "2e63c5aafe5a8a3513da0555eaa1a13f2c5000d2f289cf950142787d522bf2e8"
+}
