@@ -41,7 +41,9 @@ Deferring plugin activation until after the database import avoids
 running production plugin migrations against an empty first-start database.
 Creating the credentials template is reported as an incomplete pull, not
 as success. Before changing the local environment, pull checks production
-access and confirms that the configured theme matches production. It finishes
+access and identifies the active production theme. The importer installs any
+missing WordPress.org theme dependencies locally and activates the production
+theme. It finishes
 by comparing key site identity, front-page, theme, and page-count values with
 production so a pristine or partial local install cannot be reported as done.
 Like `import`, it requires the explicit flag before replacing local data and

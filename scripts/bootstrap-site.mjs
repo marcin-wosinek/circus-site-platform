@@ -65,7 +65,7 @@ await runCli(async () => {
 		return;
 	}
 
-	// Validate credentials, remote WordPress, and the configured theme before
+	// Validate credentials, remote WordPress, and the production theme identity before
 	// starting or changing the local wp-env instance.
 	runNodeScript('scripts/import-production.mjs', [siteId, '--preflight']);
 

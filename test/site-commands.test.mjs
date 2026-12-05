@@ -12,7 +12,7 @@ import { createWpEnvOverride } from '../scripts/lib/wp-env-override.mjs';
 import { themeSlugFromSource } from '../scripts/lib/theme-source.mjs';
 import {
 	parseSiteFingerprint,
-	verifyConfiguredTheme,
+	productionThemeSlugs,
 	verifyImportedSite,
 } from '../scripts/lib/import-verification.mjs';
 
@@ -76,17 +76,18 @@ test('theme slugs are derived from local folders and remote ZIP sources', () => 
 	assert.throws(() => themeSlugFromSource('https://example.test/theme.tar.gz'), /Cannot derive a theme slug/);
 });
 
-test('import verification rejects a configured theme that differs from production', () => {
-	assert.throws(
-		() => verifyConfiguredTheme({ stylesheet: 'blockbase' }, ['twentytwentyfive'], 'example.test'),
-		/Production uses theme "blockbase"/,
+test('production theme selection lists the parent before the active child', () => {
+	assert.deepEqual(
+		productionThemeSlugs({ template: 'twentytwentyfive', stylesheet: 'twentytwentyfive' }, 'inercias.es'),
+		['twentytwentyfive'],
 	);
-});
-
-test('import verification accepts production theme among several configured themes', () => {
-	assert.equal(
-		verifyConfiguredTheme({ stylesheet: 'twentytwentyfive' }, ['twentytwentyfive', 'sein-basel'], 'example.test'),
-		'twentytwentyfive',
+	assert.deepEqual(
+		productionThemeSlugs({ template: 'twentytwentyfive', stylesheet: 'inercias' }, 'inercias.es'),
+		['twentytwentyfive', 'inercias'],
+	);
+	assert.throws(
+		() => productionThemeSlugs({ template: 'twentytwentyfive', stylesheet: '--force' }, 'inercias.es'),
+		/invalid theme slug/,
 	);
 });
 

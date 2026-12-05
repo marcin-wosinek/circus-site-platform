@@ -25,13 +25,12 @@ export function parseSiteFingerprint(output, source) {
 	throw new CliError(`${source} did not return a valid site fingerprint.`);
 }
 
-export function verifyConfiguredTheme(fingerprint, themeSlugs, siteId) {
-	if (!themeSlugs.includes(fingerprint.stylesheet)) {
-		throw new CliError(
-			`Production uses theme "${fingerprint.stylesheet}", but site "${siteId}" configures ${themeSlugs.map((slug) => `"${slug}"`).join(', ')} in .wp-env.json.`,
-		);
+export function productionThemeSlugs(fingerprint, siteId) {
+	const slugs = [fingerprint.template, fingerprint.stylesheet];
+	if (!slugs.every((slug) => typeof slug === 'string' && /^[a-z0-9]/i.test(slug) && !/[^a-z0-9_-]/i.test(slug))) {
+		throw new CliError(`Production returned an invalid theme slug for "${siteId}".`);
 	}
-	return fingerprint.stylesheet;
+	return [...new Set(slugs)];
 }
 
 export function verifyImportedSite(production, local, siteId) {

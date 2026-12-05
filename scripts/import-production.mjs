@@ -15,12 +15,11 @@ import { shellQuote } from './lib/shell.mjs';
 import { loadSiteRegistry, requireProjectDir, requireWpEnvJson, resolveRegisteredSite } from './lib/site-registry.mjs';
 import { writeJsonFile } from './lib/json-file.mjs';
 import { resolvePluginDownloads } from './lib/plugin-downloads.mjs';
-import { themeSlugFromSource } from './lib/theme-source.mjs';
 import { resolveLocalUrl } from './lib/local-url.mjs';
 import {
 	parseSiteFingerprint,
 	siteFingerprintPhp,
-	verifyConfiguredTheme,
+	productionThemeSlugs,
 	verifyImportedSite,
 } from './lib/import-verification.mjs';
 
@@ -114,12 +113,8 @@ await runCli(async () => {
 	console.log(`Checking production source: ${sshTarget}:${remotePath} (read-only)`);
 	runInherit('ssh', [...sshArgs, `wp --path=${shellQuote(remotePath)} core is-installed`], { cwd: projectDir });
 	const expectedSite = productionFingerprint(projectDir, sshArgs, remotePath);
-	const wpEnv = JSON.parse(readFileSync(wpEnvFile, 'utf8'));
-	const wpEnvThemes = wpEnv.themes;
-	if (!Array.isArray(wpEnvThemes) || !wpEnvThemes.length || !wpEnvThemes.every((theme) => typeof theme === 'string')) {
-		throw new CliError(`Site "${siteId}" must define at least one theme source in .wp-env.json.`);
-	}
-	const themeSlug = verifyConfiguredTheme(expectedSite, wpEnvThemes.map(themeSlugFromSource), siteId);
+	const themeSlugs = productionThemeSlugs(expectedSite, siteId);
+	const themeSlug = expectedSite.stylesheet;
 
 	if (preflight) {
 		console.log(`Preflight complete. Production uses ${themeSlug} and has ${expectedSite.published_pages} published page(s).`);
@@ -158,6 +153,13 @@ await runCli(async () => {
 
 	const provenance = await buildUploadProvenance(uploadsNext, { siteId, source: { productionUrl, sshTarget, sshPort: sshPort ?? null, remotePath } });
 
+	const installedThemes = runWpCliJson(projectDir, ['theme', 'list', '--fields=name', '--format=json', '--skip-plugins', '--skip-themes']);
+	for (const slug of themeSlugs) {
+		if (!installedThemes.some((theme) => theme.name === slug)) {
+			runWpCli(projectDir, ['theme', 'install', slug, '--skip-plugins', '--skip-themes']);
+		}
+	}
+
 	const localBackup = `wp-content/import/local-before-${timestamp}.sql`;
 	runWpCli(projectDir, ['db', 'export', localBackup, '--add-drop-table', '--quiet']);
 	runWpCli(projectDir, ['db', 'reset', '--yes']);
@@ -182,7 +184,7 @@ await runCli(async () => {
 	`, '--skip-plugins', '--skip-themes']);
 	await syncWpEnvPlugins(projectDir, wpEnvFile);
 
-	runWpCli(projectDir, ['theme', 'activate', themeSlug]);
+	runWpCli(projectDir, ['theme', 'activate', themeSlug, '--skip-plugins', '--skip-themes']);
 
 	const userCheck = spawnSync('npx', ['@wordpress/env', 'run', 'cli', 'wp', 'user', 'get', adminUser, '--field=ID'], {
 		cwd: projectDir,

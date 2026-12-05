@@ -85,14 +85,16 @@ downloads both production snapshots and validates the uploads archive. It then:
    files. `fair-*` plugins resolve to versioned ZIP assets from one coherent
    [`fair-event-plugins`](https://github.com/marcin-wosinek/fair-event-plugins)
    GitHub prerelease; other plugins resolve to WordPress.org.
-5. Activates the single theme configured by `.wp-env.json`.
+5. Activates the theme detected on production.
 6. Creates or resets the configured local administrator.
 
-Before replacing local data, the importer checks production access and rejects
-a configured theme that does not match the active production theme. After the
-import it compares the local site identity, active theme, front-page settings,
-front-page status, and published-page count with production. Bootstrap repeats
-this verification after its final wp-env update.
+Before replacing local data, the importer checks production access and ensures
+the active production theme and its parent are available locally. It installs
+missing themes from WordPress.org. For private themes, provide a local source
+in `.wp-env.json` before importing. After the import it compares the local site
+identity, active theme, front-page settings, front-page status, and
+published-page count with production. Bootstrap repeats this verification after
+its final wp-env update.
 
 Active plugins outside the `fair-*` suite must be published in the WordPress.org
 Plugin Directory under the same slug as their production plugin directory. The
