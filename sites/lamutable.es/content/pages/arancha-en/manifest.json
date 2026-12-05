@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "arancha-en",
+  "type": "page",
+  "title": "Arancha",
+  "slug": "arancha",
+  "status": "publish",
+  "template": "",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [
+    {
+      "path": "2026/11/Arancha-yoga.jpg",
+      "file": "inline-image-1.jpg",
+      "sha256": "6b643adb9974f7e9c77893d2b489cc83c639217cc688c38fd4530f4302dcdaf3"
+    }
+  ],
+  "metadata": {},
+  "baselineHash": "2fea6721565ebf61fcbca38ae0cd47b5b23ff2e17b7d67d99c60b70b4dac9d2c"
+}

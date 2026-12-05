@@ -168,6 +168,32 @@
         "publish"
       ],
       "metadata": []
+    },
+    "arancha": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/arancha-2/"
+      },
+      "artifactDir": "content/pages/arancha",
+      "allowedStatuses": [
+        "draft",
+        "publish"
+      ],
+      "metadata": []
+    },
+    "arancha-en": {
+      "type": "page",
+      "selector": {
+        "type": "post_path",
+        "path": "/en/arancha/"
+      },
+      "artifactDir": "content/pages/arancha-en",
+      "allowedStatuses": [
+        "draft",
+        "publish"
+      ],
+      "metadata": []
     }
   }
 }
