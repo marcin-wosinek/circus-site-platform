@@ -25,6 +25,11 @@
       "path": "2026/12/rhein.jpeg",
       "file": "inline-image-3.jpeg",
       "sha256": "786476f16bfceb0487c0b7a2b8db5ad7106c4513bd03b199783afce95396a67d"
+    },
+    {
+      "path": "2026/12/ubuntu-rosental.jpeg",
+      "file": "inline-image-4.jpeg",
+      "sha256": "13d3bd04cd5218d5f069e1a301165f3674217c961660e25c5cf0413d43e9b49a"
     }
   ],
   "metadata": {},
