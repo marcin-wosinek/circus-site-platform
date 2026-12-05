@@ -2,7 +2,9 @@
   "core": null,
   "port": 9799,
   "testsEnvironment": false,
-  "plugins": [],
+  "plugins": [
+    "https://downloads.wordpress.org/plugin/hostinger.zip"
+  ],
   "themes": [
     "./inercias"
   ],

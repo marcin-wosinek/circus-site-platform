@@ -1,6 +1,6 @@
 # Inercias
 
-Planned production URL: https://inercias.es/
+Production URL: https://inercias.es/
 
 Local WordPress: http://localhost:9799/ (admin: http://localhost:9799/wp-admin/).
 Default local credentials: `admin` / `password`.
@@ -19,13 +19,10 @@ npm run update -- inercias.es
 `start` creates the local installation on first use. Local uploads and import
 data are ignored.
 
-The shared `bootstrap` / `pull` commands import an existing production site;
-they are not needed for this fresh installation. The domain resolves, but the
-production hosting, WordPress path, and active theme have not been verified.
-Before enabling imports, follow
-[Adding a managed website](../../docs/adding-sites.md), verify the production
-theme matches the local configuration, and fill the ignored
-`.env.import-local/inercias.es` using the provided example.
+To import production, fill the ignored `.env.import-local/inercias.es` using
+the provided example and run `npm run pull -- inercias.es --apply` from the
+platform root. The pull activates the theme detected on production.
+The imported database and uploads replace the local copies.
 
 ## Theme
 
