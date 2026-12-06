@@ -1,0 +1,13 @@
+.lamutable-team.wp-block-columns { gap: var(--wp--preset--spacing--lg); }
+.lamutable-team .wp-block-image,
+.lamutable-team .wp-block-image > a { display: block; }
+.lamutable-team .wp-block-image img { display: block; width: 100%; }
+.lamutable-team > .wp-block-column:nth-child(1) img { object-position: 46% 50%; }
+.lamutable-team > .wp-block-column:nth-child(2) img { object-position: 55% 50%; }
+.lamutable-team > .wp-block-column:nth-child(3) img { object-position: 50% 40%; }
+.lamutable-team .wp-block-heading { margin-block-start: var(--wp--preset--spacing--xs); }
+.lamutable-team .lamutable-team-practice { margin-block-start: 0; font-weight: 600; }
+.lamutable-team .lamutable-team-practice + p { margin-block-start: var(--wp--preset--spacing--xs); }
+@media (max-width: 781px) {
+    .lamutable-team.wp-block-columns { row-gap: var(--wp--preset--spacing--xl); }
+}
