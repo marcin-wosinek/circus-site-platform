@@ -12,16 +12,16 @@
   "featuredImage": null,
   "inlineImages": [
     {
-      "path": "2026/06/DSC5132-Large-682x1024.jpeg",
-      "file": "inline-image-1.jpeg",
-      "sha256": "c6cf117faa8c1747fbf2227ca02920eb06ea3b3e7ff525b7f190ddaea0f605b5"
+      "path": "2026/11/Taller-Manu-y-Sayil-300x172.png",
+      "file": "inline-image-1.png",
+      "sha256": "0b60841a386b852fd16932463d05beb11b9f9a7568810eb82a8ff772003a82e9"
     },
     {
-      "path": "2026/08/theme-1024x576.jpg",
-      "file": "inline-image-2.jpg",
-      "sha256": "a449b2c23254bf54edbf39b30d677f2d0c6ffd1051326d5bfb7f369041c3fc48"
+      "path": "2026/12/WhatsApp-Image-2026-03-31-at-10.37.19-1-1024x768.jpeg",
+      "file": "inline-image-2.jpeg",
+      "sha256": "5b91102ed7c4414098809f186ded4167610a2482540440488808ad3eea92c3e1"
     }
   ],
   "metadata": {},
-  "baselineHash": "68605cba587935c23a92284de872af3d8725cd6ec7cbfc8f9c64e239eaa2926b"
+  "baselineHash": "55453b40759ed4e8add716c481d3da15711728a2f95bf1c7afa77b4257375884"
 }
