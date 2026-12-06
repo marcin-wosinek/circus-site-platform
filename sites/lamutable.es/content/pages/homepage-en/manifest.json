@@ -12,13 +12,18 @@
   "featuredImage": null,
   "inlineImages": [
     {
+      "path": "2026/06/IMG_3488-1024x768.jpeg",
+      "file": "inline-image-1.jpeg",
+      "sha256": "3c35187f7338e4e44a3fa4d0c2bf7fba77bfd23673ff222589d5cfb8587d426e"
+    },
+    {
       "path": "2026/11/Taller-Manu-y-Sayil-1024x586.png",
-      "file": "inline-image-1.png",
+      "file": "inline-image-2.png",
       "sha256": "3e827d11bb8de25cff6bf3eb5a7825b7d087394dedddc4d1cb11f701ea0456d6"
     },
     {
       "path": "2026/12/WhatsApp-Image-2026-03-31-at-10.37.19-1-1024x768.jpeg",
-      "file": "inline-image-2.jpeg",
+      "file": "inline-image-3.jpeg",
       "sha256": "5b91102ed7c4414098809f186ded4167610a2482540440488808ad3eea92c3e1"
     }
   ],

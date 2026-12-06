@@ -114,11 +114,22 @@ document only the design rationale here.
   (1px `rule` / `rule-2`). The 2px ink weight belongs to the chrome slabs
   exclusively.
 
-## Front page
-- Content is managed on the page assigned as the static homepage; there is no
-  theme-owned homepage pattern.
-- `lamutable/templates/front-page.html` provides the shared header and footer
-  and renders the page's post content inside `<main>`.
+## Front page (revised 2026-12-06)
+- Content is managed on the page assigned as the static homepage (and its
+  English translation) with the stock `page` / `page-en` templates; there is
+  no theme-owned homepage pattern or homepage-only CSS.
+- Composition (core blocks only, theme 0.1.4):
+  - Split hero · wide `core/columns` (40/60): the footer statement
+    ("Movimiento en común." / "Movement in common.") at `display` size, the
+    intro paragraph and the calendar button on the left; a large, lightly
+    cropped (5:4) candid Minifesti photo on the right, so no text sits over
+    faces or hands. Columns stack on mobile.
+  - Next events · wide `core/columns` (2:1): the lead event as a 16:9 photo
+    with a muted `sm` date and an `xl` ink title underneath; the secondary
+    event in an `event-tile` group (artwork when available).
+  - Past events · the `lamutable/past-events` display pattern, wide.
+- The page title remains the H1 above the hero; dropping it would need a
+  title-less template, which the theme does not provide.
 
 ## Fair event document (locked 2026-08-05)
 - Template · `single-fair_event.html`, selected by WordPress only for the
