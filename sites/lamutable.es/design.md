@@ -150,6 +150,18 @@ document only the design rationale here.
 - Files · `lamutable/patterns/past-events.php`, fallback in
   `lamutable/functions.php`, CSS in `lamutable/style.css` § Past events grid.
 
+## Event tile block style (locked 2026-12-06)
+- Definition · `lamutable/styles/event-tile.json`, a `core/group` block style
+  ("Tarjeta de evento") registered from theme.json partials; insert it with
+  the `lamutable/event-tile` / `lamutable/event-tile-en` patterns.
+- Tile · `paper-2` panel, 1px `rule` hairline, `lg` padding, `md` gap;
+  artwork (4:3 in the patterns) above an `xl` linked title. Without artwork
+  the panel and title alone still read as a tile.
+- Title link · ink, no underline at rest; accent underline on hover and
+  focus-visible only, matching the event-title voice elsewhere.
+- Custom `css` in the style must use one selector per rule: WordPress's
+  scoping breaks comma-separated selectors.
+
 ## Motion stance
 - None yet. Static block theme, no build step, no JS animation layer.
 - If motion is introduced later, keep it CSS-only (`transform`/`opacity`),

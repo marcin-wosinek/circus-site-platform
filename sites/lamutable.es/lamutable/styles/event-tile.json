@@ -1,0 +1,73 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+  "version": 3,
+  "title": "Tarjeta de evento",
+  "slug": "event-tile",
+  "blockTypes": ["core/group"],
+  "styles": {
+    "color": {
+      "background": "var:preset|color|paper-2"
+    },
+    "border": {
+      "color": "var:preset|color|rule",
+      "style": "solid",
+      "width": "1px"
+    },
+    "spacing": {
+      "padding": {
+        "top": "var:preset|spacing|lg",
+        "right": "var:preset|spacing|lg",
+        "bottom": "var:preset|spacing|lg",
+        "left": "var:preset|spacing|lg"
+      },
+      "blockGap": "var:preset|spacing|md"
+    },
+    "blocks": {
+      "core/image": {
+        "spacing": {
+          "margin": {
+            "top": "0",
+            "bottom": "0"
+          }
+        }
+      },
+      "core/heading": {
+        "typography": {
+          "fontSize": "var:preset|font-size|xl"
+        },
+        "spacing": {
+          "margin": {
+            "bottom": "0"
+          }
+        },
+        "elements": {
+          "link": {
+            "color": {
+              "text": "var:preset|color|ink"
+            },
+            "typography": {
+              "textDecoration": "none"
+            },
+            ":hover": {
+              "color": {
+                "text": "var:preset|color|ink"
+              },
+              "typography": {
+                "textDecoration": "underline"
+              }
+            },
+            ":focus-visible": {
+              "color": {
+                "text": "var:preset|color|ink"
+              },
+              "typography": {
+                "textDecoration": "underline"
+              }
+            }
+          }
+        }
+      }
+    },
+    "css": "& .wp-block-heading a:hover { text-decoration-color: var(--wp--preset--color--accent); text-decoration-thickness: 0.08em; text-underline-offset: 0.2em; } & .wp-block-heading a:focus-visible { text-decoration-color: var(--wp--preset--color--accent); text-decoration-thickness: 0.08em; text-underline-offset: 0.2em; }"
+  }
+}
