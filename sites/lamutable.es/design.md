@@ -132,23 +132,30 @@ document only the design rationale here.
 - Tokens · existing `paper` and spacing presets only; no new visual token or
   CSS rule was introduced.
 
-## Past events grid (locked 2026-10-25)
-- Source · `fair-events/events-list` block with `timeFilter: "past"` and
+## Past events list (locked 2026-10-25, compacted 2026-12-06)
+- Source · `fair-events/events-list` block with `timeFilter: "past"`,
   `displayPattern: "lamutable/past-events"`, placed on both homepages under
-  the "Eventos pasados" / "Past Events" heading. The list is dynamic; the
-  former hand-built cover grid (overlay titles on tinted photos) is retired.
-- Card · photo, title, muted date — no overlay, tint, border, or card chrome.
-  Photos are 16:9 so event banners with text on their edges stay legible;
-  they don't need to be square.
-- Title · `md`, weight 600 (lighter than the locked 700 heading voice so the
-  grid reads quietly), ink, accent underline on hover/focus only.
-- Layout · content width, aligned with the section heading; grid with a
-  16rem minimum column (two columns on desktop, one on mobile), 6 most recent.
+  the "Eventos pasados" / "Past Events" heading.
+  The list is dynamic; no overlay titles on tinted photos.
+- Row · small 4:3 thumbnail (6rem) beside a quiet title and muted date — no
+  overlay, tint, or card chrome. Events with no image at all collapse to a
+  title-and-date row separated by a `rule-2` hairline.
+- Title · `base`, weight 600 (lighter than the locked 700 heading voice so the
+  list reads quietly), ink, accent underline on hover/focus only.
+- Layout · two-column grid (`columnCount: 2`, 18rem minimum, one column on
+  mobile), `md` row gap, 6 most recent. Replaces the earlier 16:9 photo grid,
+  whose tall cards left large gaps between entries.
 - Image source · featured image; when an event has none, the first content
   image (`wp-image-<id>`) via a filter scoped to `past-events__image`, so the
   single event document is unaffected.
+- Pattern · `lamutable/past-events` ("La Mutable · Eventos pasados") is in
+  the `fair-events` pattern category; the events-list "Display Pattern"
+  picker lists only that category, so any other category shows it as
+  unavailable in the editor. `style.css` repeats the two-column grid rule
+  because the block's server-rendered editor preview omits WordPress's
+  generated layout CSS.
 - Files · `lamutable/patterns/past-events.php`, fallback in
-  `lamutable/functions.php`, CSS in `lamutable/style.css` § Past events grid.
+  `lamutable/functions.php`, CSS in `lamutable/style.css` § Past events.
 
 ## Event tile block style (locked 2026-12-06)
 - Definition · `lamutable/styles/event-tile.json`, a `core/group` block style
