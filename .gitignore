@@ -4,3 +4,4 @@
 .content-publish/
 .playwright-mcp
 .caddy/
+.env.wp-rest/
