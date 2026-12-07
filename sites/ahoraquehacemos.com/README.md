@@ -52,11 +52,19 @@ core blocks; stages 2 and 3 (encounters, activities) are not built yet.
   width. `style.css` only holds what theme.json cannot express.
 - Block style **Arco** (image) gives the arched hero photo; the round logo uses
   the core **Redondeado** image style.
+- Block style variations in `styles/blocks/`:
+  - **Sección con línea** (`section-rule`, group) — thin top rule, large
+    vertical padding, no outer margin.
+  - **Perfiles** (`profiles`, columns) — spacing for profile columns, with
+    rounded photo corners and spacing above the names inside it.
 - Patterns (category *Ahora que hacemos*), all built from core blocks:
   - `ahoraquehacemos/hero` — heading, introduction and button beside an
     arched photo with a caption.
   - `ahoraquehacemos/side-heading` — section under a thin rule with a large
     heading on the left and text on the right.
+  - `ahoraquehacemos/facilitators` — a **Sección con línea** group holding a
+    heading and **Perfiles** columns: three profiles with a 3:2 photo, the
+    name linked to the person's page, and short text; ships with placeholders.
   - `ahoraquehacemos/contact` — full-width sand band anchored at `#contacto`.
     It is rendered by the footer part, so it closes every page, as in the
     prototype.

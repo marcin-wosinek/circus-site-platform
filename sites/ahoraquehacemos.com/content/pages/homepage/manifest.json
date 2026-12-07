@@ -12,8 +12,23 @@
   "featuredImage": null,
   "inlineImages": [
     {
-      "path": "2026/12/movimiento-1024x683.jpg",
+      "path": "2026/12/alicia-0-768x512.jpg",
       "file": "inline-image-1.jpg",
+      "sha256": "25bf036a3ef0060769101800e0af2619cf715e404d9641ed0767cfd0e5ad60ff"
+    },
+    {
+      "path": "2026/12/eu-g-0-768x512.jpg",
+      "file": "inline-image-2.jpg",
+      "sha256": "d894a60cce3bcc85ec3c6b78f35da2d51c6bd2dedb97287e0f6b848aa85d36af"
+    },
+    {
+      "path": "2026/12/gloria-0-768x512.jpg",
+      "file": "inline-image-3.jpg",
+      "sha256": "a9b05c0e625a718728432d0ce15d261a2e559b380ec609234e5700da6a9f3968"
+    },
+    {
+      "path": "2026/12/movimiento-1024x683.jpg",
+      "file": "inline-image-4.jpg",
       "sha256": "77403b09cc15a330e38a589a62c15352e5b18388c92ff19bcca4040b9f9bc44a"
     }
   ],

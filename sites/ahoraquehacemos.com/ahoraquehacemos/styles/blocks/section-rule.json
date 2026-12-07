@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"slug": "section-rule",
+	"title": "Sección con línea",
+	"blockTypes": [ "core/group" ],
+	"styles": {
+		"border": {
+			"top": {
+				"color": "var(--wp--preset--color--line)",
+				"style": "solid",
+				"width": "1px"
+			}
+		},
+		"spacing": {
+			"margin": { "top": "0", "bottom": "0" },
+			"padding": {
+				"top": "var(--wp--preset--spacing--large)",
+				"bottom": "var(--wp--preset--spacing--large)"
+			}
+		}
+	}
+}
