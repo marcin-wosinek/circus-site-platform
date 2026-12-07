@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "gloria",
+  "type": "page",
+  "title": "Gloria",
+  "slug": "gloria",
+  "status": "publish",
+  "template": "",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": {
+    "file": "featured-image.jpg",
+    "sha256": "2c251568d130c26c83f41d792d27fcd8e5f8461e2fa115577566983650c99572",
+    "mimeType": "image/jpeg",
+    "basename": "gloria-0.jpg",
+    "alt": "Gloria",
+    "caption": "",
+    "title": "Gloria"
+  },
+  "inlineImages": [],
+  "metadata": {},
+  "baselineHash": "5dd4a6830352ef50e67dac3eae0af9794b030889c2191978b0b0a2013d2c12db"
+}

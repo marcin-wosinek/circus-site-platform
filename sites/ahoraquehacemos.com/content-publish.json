@@ -7,7 +7,49 @@
         "type": "page_on_front"
       },
       "artifactDir": "content/pages/homepage",
-      "allowedStatuses": ["draft", "publish"],
+      "allowedStatuses": [
+        "draft",
+        "publish"
+      ],
+      "metadata": []
+    },
+    "alicia": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/alicia/"
+      },
+      "artifactDir": "content/pages/alicia",
+      "allowedStatuses": [
+        "draft",
+        "publish"
+      ],
+      "metadata": []
+    },
+    "gloria": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/gloria/"
+      },
+      "artifactDir": "content/pages/gloria",
+      "allowedStatuses": [
+        "draft",
+        "publish"
+      ],
+      "metadata": []
+    },
+    "eu-g": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/eu-g/"
+      },
+      "artifactDir": "content/pages/eu-g",
+      "allowedStatuses": [
+        "draft",
+        "publish"
+      ],
       "metadata": []
     }
   }

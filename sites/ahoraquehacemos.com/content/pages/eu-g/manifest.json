@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "eu-g",
+  "type": "page",
+  "title": "Eu G",
+  "slug": "eu-g",
+  "status": "publish",
+  "template": "",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": {
+    "file": "featured-image.jpg",
+    "sha256": "c44b88b133729aca53ed91d6bfeec7d23b5e93308bd6b6e71c32998345cd56bd",
+    "mimeType": "image/jpeg",
+    "basename": "eu-g-0.jpg",
+    "alt": "Eu G",
+    "caption": "",
+    "title": "Eu G"
+  },
+  "inlineImages": [
+    {
+      "path": "2026/12/eu-g-1-768x1024.jpg",
+      "file": "inline-image-1.jpg",
+      "sha256": "716643db275add4cc3d2fdf2f3210ad2a460d6d966451987f39b246504eff314"
+    },
+    {
+      "path": "2026/12/eu-g-2-1024x768.jpg",
+      "file": "inline-image-2.jpg",
+      "sha256": "c750b64fdfc280b879c086c9eb3a2abbf79e379d153f9afabe894eb9a240f112"
+    }
+  ],
+  "metadata": {},
+  "baselineHash": "f1aec18bb1503483e96bab4665304efabf7730aa7f8c16c031606c92d22d2c34"
+}
