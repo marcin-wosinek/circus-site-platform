@@ -473,10 +473,9 @@ async function runPlan({ siteId, key }) {
 
 	loadEnvFile(resolveEnvFilePath(platformDir, projectDir, siteId));
 	const { sshTarget, sshPort, sshKey, remotePath } = loadProductionSshConfig();
-	// Must match export's tokenization source exactly (site.productionUrl,
-	// never an env override) so the production and artifact hashes are
-	// comparable.
-	const productionUrl = site.productionUrl;
+	// Artifacts hold only {{SITE_URL}}, so the destination may differ from
+	// the registry URL (for example a staging copy) without changing hashes.
+	const productionUrl = process.env.PRODUCTION_URL ?? site.productionUrl;
 	const localUrl = resolveLocalUrl(siteId, site);
 	validateUrl(productionUrl, 'productionUrl');
 	validateUrl(localUrl, 'localUrl');
@@ -527,7 +526,7 @@ async function runApply({ siteId, planPath }) {
 	const commit = getCurrentCommit(platformDir);
 	loadEnvFile(resolveEnvFilePath(platformDir, projectDir, siteId));
 	const { sshTarget, sshPort, sshKey, remotePath } = loadProductionSshConfig();
-	const productionUrl = site.productionUrl;
+	const productionUrl = process.env.PRODUCTION_URL ?? site.productionUrl;
 	validateUrl(productionUrl, 'productionUrl');
 	validatePlanRecord(record, { siteId, commit, contentKeys, destination: { productionUrl, sshTarget, sshPort: sshPort ?? null, remotePath } });
 	for (const { contentKey, item } of items) {

@@ -200,7 +200,11 @@ Immediately before the first mutation, apply streams a full database dump to
 marker, and records its SHA-256. Backups and journals are ignored by Git. The
 existing ignored `.env.import-local/<site-id>` provides `PRODUCTION_SSH`,
 `PRODUCTION_WP_PATH`, and optional `PRODUCTION_SSH_PORT` and
-`PRODUCTION_SSH_KEY`. Keep this file and backups private. A fresh backup is
+`PRODUCTION_SSH_KEY`. Optional `PRODUCTION_URL` overrides the `sites.json`
+production URL for plan and apply, so a staging copy on another domain gets
+its own URL in links and images; export is unaffected because artifacts store
+only `{{SITE_URL}}`. Set it to the destination's WordPress `siteurl`. Keep
+this file and backups private. A fresh backup is
 made on every retry that needs a write. Each page is read back and hashed after
 writing; a mismatch is a failed deployment even if WordPress accepted it.
 Apply places packaged inline photos at their exact upload paths and registers
