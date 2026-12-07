@@ -34,7 +34,9 @@ $bytes = base64_decode($data['bytes'], true);
 if ($bytes === false || hash('sha256', $bytes) !== $data['sha256']) { fwrite(STDERR, 'Invalid image bytes'); exit(2); }
 $upload = wp_upload_bits($data['basename'], null, $bytes);
 if ($upload['error']) { fwrite(STDERR, 'Image upload failed'); exit(2); }
-$id = wp_insert_attachment(['post_mime_type'=>$data['mimeType'],'post_title'=>$data['title'],'post_excerpt'=>$data['caption'],'post_status'=>'inherit'], $upload['file']);
+// Slug the attachment from its file, as a Media Library upload does, so a
+// title such as "Alicia" cannot claim the slug of the page it belongs to.
+$id = wp_insert_attachment(['post_mime_type'=>$data['mimeType'],'post_name'=>sanitize_title(pathinfo($upload['file'], PATHINFO_FILENAME)),'post_title'=>$data['title'],'post_excerpt'=>$data['caption'],'post_status'=>'inherit'], $upload['file']);
 if (is_wp_error($id) || !$id) { fwrite(STDERR, 'Attachment creation failed'); exit(2); }
 update_post_meta($id, '_wp_attachment_image_alt', $data['alt']);
 update_post_meta($id, '_circus_media_sha256', $data['sha256']);
