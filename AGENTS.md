@@ -73,6 +73,8 @@ preserve its Git history and verify the imported tree.
   existing campaign editions here. See `docs/brand-kits.md`,
   `docs/terminology.md`, `docs/campaign-text.md`, and `docs/media-formats.md`.
 
+- When adding images to a local WordPress site, register each image as a
+  WordPress attachment and verify that it appears in the Media Library.
 - Treat production systems as read-only unless a task explicitly authorizes a
   write operation.
 - Never commit credentials, application passwords, private keys, production
