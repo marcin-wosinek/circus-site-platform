@@ -62,7 +62,8 @@ core blocks; stages 2 and 3 (encounters, activities) are not built yet.
     prototype.
   - `ahoraquehacemos/header` (not in the inserter) — logo and navigation; used
     by the header part because the logo URL comes from the theme.
-- `assets/images/logo-lockup.jpg` is the kit's logo reference;
+- `assets/images/logo-horizontal.png` (header) and `assets/images/logo-symbol.png`
+  (contact band) are the logos from `event-content-studio`;
   `assets/images/movimiento.jpg` is a reduced copy of the prototype photo used
   as the hero pattern's default image.
 

@@ -9,8 +9,8 @@
  */
 ?>
 <!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"1.4rem","bottom":"1.4rem"}},"border":{"bottom":{"color":"var:preset|color|line","width":"1px"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group alignwide" style="border-bottom-color:var(--wp--preset--color--line);border-bottom-width:1px;padding-top:1.4rem;padding-bottom:1.4rem"><!-- wp:image {"width":"9.5rem","sizeSlug":"full","linkDestination":"custom","className":"site-logo"} -->
-<figure class="wp-block-image size-full is-resized site-logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-lockup.jpg' ) ); ?>" alt="Ahora que hacemos" style="width:9.5rem;height:auto"/></a></figure>
+<div class="wp-block-group alignwide" style="border-bottom-color:var(--wp--preset--color--line);border-bottom-width:1px;padding-top:1.4rem;padding-bottom:1.4rem"><!-- wp:image {"width":"24rem","sizeSlug":"full","linkDestination":"custom","className":"site-logo"} -->
+<figure class="wp-block-image size-full is-resized site-logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-horizontal.png' ) ); ?>" alt="Ahora que hacemos" style="width:24rem;height:auto"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:navigation {"overlayMenu":"never","layout":{"type":"flex","flexWrap":"wrap"},"style":{"spacing":{"blockGap":"1.15rem"}}} -->

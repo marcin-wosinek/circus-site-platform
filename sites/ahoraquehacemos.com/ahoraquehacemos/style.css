@@ -20,7 +20,7 @@ h1.wp-block-heading { text-wrap: balance; }
 .wp-block-post-content > .wp-block-columns:first-child { margin-block-start: 0; }
 
 /* Header logo scales with the viewport, like the prototype. */
-.site-logo img { width: clamp(6.5rem, 11vw, 9.5rem) !important; height: auto; }
+.site-logo img { width: clamp(16.5rem, 30vw, 24rem) !important; height: auto; }
 
 /* Image style "Arco": arched top, slightly rounded base. */
 .wp-block-image.is-style-arch img {

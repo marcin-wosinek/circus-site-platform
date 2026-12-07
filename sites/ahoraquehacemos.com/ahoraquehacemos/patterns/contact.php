@@ -25,7 +25,7 @@
 
 <!-- wp:column {"verticalAlignment":"center","width":"54.55%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:54.55%"><!-- wp:image {"width":"12rem","sizeSlug":"full","linkDestination":"none","align":"right","className":"is-style-rounded"} -->
-<figure class="wp-block-image alignright size-full is-resized is-style-rounded"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-lockup.jpg' ) ); ?>" alt="Ahora que hacemos, referencia provisional de identidad" style="width:12rem;height:auto"/></figure>
+<figure class="wp-block-image alignright size-full is-resized is-style-rounded"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-symbol.png' ) ); ?>" alt="Ahora que hacemos, referencia provisional de identidad" style="width:12rem;height:auto"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
