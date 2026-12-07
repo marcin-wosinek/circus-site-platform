@@ -116,8 +116,9 @@ In **Settings → Pages**, use **Deploy from a branch** with `main` and `/(root)
 ## Theme artifacts
 
 The root [theme packaging workflow](.github/workflows/build-themes.yml) builds
-the directly tracked `acro-agenda`, `circus-it`, `fusion-circus`,
-`inercias`, `lamutable`, and `las-musas` themes. The `themes` list in its packaging step is the
+the directly tracked `acro-agenda`, `ahoraquehacemos`, `circus-it`,
+`fusion-circus`, `inercias`, `lamutable`, `las-musas`, and `sein-basel`
+themes. The `themes` list in its packaging step is the
 authoritative list of packaged themes; `sites.json` remains focused on site
 operations.
 
@@ -132,11 +133,13 @@ Successful runs publish one GitHub Actions artifact named
 ```text
 wordpress-themes.zip
 ├── acro-agenda.zip
+├── ahoraquehacemos.zip
 ├── circus-it.zip
 ├── fusion-circus.zip
 ├── inercias.zip
 ├── lamutable.zip
-└── las-musas.zip
+├── las-musas.zip
+└── sein-basel.zip
 ```
 
 Each inner ZIP is independently installable in WordPress and contains exactly

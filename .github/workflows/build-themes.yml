@@ -8,6 +8,7 @@ on:
     paths:
       - .github/workflows/build-themes.yml
       - sites/acro-agenda.es/acro-agenda/**
+      - sites/ahoraquehacemos.com/ahoraquehacemos/**
       - sites/circus-it.eu/circus-it/**
       - sites/fusion-circus/fusion-circus/**
       - sites/inercias.es/inercias/**
@@ -33,6 +34,7 @@ jobs:
           # site:slug:path — the authoritative list of packaged themes.
           themes=(
             acro-agenda.es:acro-agenda:sites/acro-agenda.es/acro-agenda
+            ahoraquehacemos.com:ahoraquehacemos:sites/ahoraquehacemos.com/ahoraquehacemos
             circus-it.eu:circus-it:sites/circus-it.eu/circus-it
             fusion-circus:fusion-circus:sites/fusion-circus/fusion-circus
             inercias.es:inercias:sites/inercias.es/inercias
