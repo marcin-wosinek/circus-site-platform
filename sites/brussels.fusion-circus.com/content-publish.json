@@ -111,6 +111,19 @@
       ],
       "metadata": []
     },
+    "about-agnieszka": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/about-agnieszka/"
+      },
+      "artifactDir": "content/pages/about-agnieszka",
+      "allowedStatuses": [
+        "draft",
+        "publish"
+      ],
+      "metadata": []
+    },
     "personalised-bodywork-brussels-fr": {
       "type": "page",
       "selector": {

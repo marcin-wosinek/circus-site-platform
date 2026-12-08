@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "about-agnieszka",
+  "type": "page",
+  "title": "About Agnieszka",
+  "slug": "about-agnieszka",
+  "status": "publish",
+  "template": "",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [
+    {
+      "path": "2026/09/coy_muse-instagram-7411557_1920-1-150x150.png",
+      "file": "inline-image-1.png",
+      "sha256": "d060f7cf0d1900c1729e4f098527efb613e287bb5db26b414a496c4c79344313"
+    },
+    {
+      "path": "2026/09/me-for-the-web-854x1024.png",
+      "file": "inline-image-2.png",
+      "sha256": "8ea6804e33364ba1ab59a6c9e50bd04ad18b80bcc9f3d853b1fdb1b84b8f01ae"
+    }
+  ],
+  "metadata": {},
+  "baselineHash": "17145636a8bcaad84f0f2d860db01a8c053fe14944cf787ae973db6119dea1e2"
+}

@@ -147,8 +147,8 @@ npm run content:export -- brussels.fusion-circus.com --key personalised-bodywork
 npm run content:plan -- brussels.fusion-circus.com --key personalised-bodywork-brussels
 ```
 
-Use `thai-yoga-massage-brussels` and `kobido-massage-brussels` for the other
-pages. Keep their production attachment IDs and hero settings when exporting.
+Use `thai-yoga-massage-brussels`, `kobido-massage-brussels` and
+`about-agnieszka` (`/about-agnieszka/`) for the other pages. Keep their production attachment IDs and hero settings when exporting.
 Planning does not publish content.
 
 ## Workshops page
