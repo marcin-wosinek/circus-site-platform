@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "about-agnieszka-pl",
+  "type": "page",
+  "title": "O Agnieszce",
+  "slug": "o-agnieszce",
+  "status": "publish",
+  "template": "",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [],
+  "metadata": {},
+  "baselineHash": "8d2cde2efcfec3e957a232f745d2be632731337e9d8eb82af7266d039fe425a9"
+}

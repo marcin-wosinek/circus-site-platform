@@ -201,6 +201,84 @@
         "publish"
       ],
       "metadata": []
+    },
+    "about-agnieszka-pl": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/pl/o-agnieszce/",
+        "language": "pl"
+      },
+      "artifactDir": "content/pages/about-agnieszka-pl",
+      "allowedStatuses": [
+        "publish"
+      ],
+      "metadata": []
+    },
+    "massage-gift-vouchers-pl": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/pl/bony-prezentowe/",
+        "language": "pl"
+      },
+      "artifactDir": "content/pages/massage-gift-vouchers-pl",
+      "allowedStatuses": [
+        "publish"
+      ],
+      "metadata": []
+    },
+    "kobido-massage-brussels-pl": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/pl/masaz-kobido/",
+        "language": "pl"
+      },
+      "artifactDir": "content/pages/kobido-massage-brussels-pl",
+      "allowedStatuses": [
+        "publish"
+      ],
+      "metadata": []
+    },
+    "thai-yoga-massage-brussels-pl": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/pl/masaz-thai-yoga/",
+        "language": "pl"
+      },
+      "artifactDir": "content/pages/thai-yoga-massage-brussels-pl",
+      "allowedStatuses": [
+        "publish"
+      ],
+      "metadata": []
+    },
+    "personalised-bodywork-brussels-pl": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/pl/body-work/",
+        "language": "pl"
+      },
+      "artifactDir": "content/pages/personalised-bodywork-brussels-pl",
+      "allowedStatuses": [
+        "publish"
+      ],
+      "metadata": []
+    },
+    "relax-together-pl": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/pl/relaks/",
+        "language": "pl"
+      },
+      "artifactDir": "content/pages/relax-together-pl",
+      "allowedStatuses": [
+        "publish"
+      ],
+      "metadata": []
     }
   }
 }

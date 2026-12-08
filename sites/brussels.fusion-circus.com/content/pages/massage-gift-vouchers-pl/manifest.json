@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "massage-gift-vouchers-pl",
+  "type": "page",
+  "title": "Bony prezentowe",
+  "slug": "bony-prezentowe",
+  "status": "publish",
+  "template": "page-no-title",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [],
+  "metadata": {},
+  "baselineHash": "ac080da83f41419ea72e3435a5fe5e91d9b22b697cbf4f9e7eb2884edaaa2c29"
+}

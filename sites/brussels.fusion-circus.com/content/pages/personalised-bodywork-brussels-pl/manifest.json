@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "personalised-bodywork-brussels-pl",
+  "type": "page",
+  "title": "Body work",
+  "slug": "body-work",
+  "status": "publish",
+  "template": "page-no-title",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [],
+  "metadata": {},
+  "baselineHash": "d1f50e7820cec5aa960f28a473f96ea876cd67250cb3548135bf5a9cc0f34067"
+}

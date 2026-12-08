@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "relax-together-pl",
+  "type": "page",
+  "title": "Relaks",
+  "slug": "relaks",
+  "status": "publish",
+  "template": "page-no-title",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [],
+  "metadata": {},
+  "baselineHash": "85382baaac80aa190aa7837f28081fb1d873a4a7ac678652d3b2bffa1c130bf5"
+}

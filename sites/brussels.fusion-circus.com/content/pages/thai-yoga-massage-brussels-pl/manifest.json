@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "thai-yoga-massage-brussels-pl",
+  "type": "page",
+  "title": "Masaż Thai Yoga",
+  "slug": "masaz-thai-yoga",
+  "status": "publish",
+  "template": "page-no-title",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [],
+  "metadata": {},
+  "baselineHash": "9239d8c68bbad1c292bf49bb934d334df497dbc196d2b456a1bb461bae0a1363"
+}
