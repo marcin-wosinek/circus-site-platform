@@ -112,6 +112,11 @@ default WordPress theme, customized in order through `theme.json`, core block
 styling, and approved block style variations. Themes never add custom blocks,
 and page content never carries hardcoded CSS or HTML.
 
+Whenever you add a theme, including when you split one from an existing theme,
+register it in [the theme build workflow](.github/workflows/build-themes.yml).
+Add its directory to `on.push.paths` and add a matching `site:slug:path` entry
+to the packaging list.
+
 ## Working in this repository
 
 Before changing code, inspect the repository for existing conventions and use

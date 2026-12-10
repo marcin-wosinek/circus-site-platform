@@ -86,6 +86,11 @@ Add `templates/`, `parts/`, `patterns/`, `styles/`, and `assets/` only as the
 layers below require them. Point `.wp-env.json` `themes` at the folder and
 activate it locally.
 
+Register every new theme, including one split from an existing theme, in
+`.github/workflows/build-themes.yml`. Add the theme directory with a `/**`
+suffix to `on.push.paths` and add its `site:slug:path` entry to the packaging
+list. Verify that the workflow produces a ZIP named after the theme slug.
+
 ## Layer 1 — theme.json
 
 Express the design system here before touching any block.

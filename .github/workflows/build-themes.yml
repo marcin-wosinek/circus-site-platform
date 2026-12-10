@@ -9,12 +9,14 @@ on:
       - .github/workflows/build-themes.yml
       - sites/acro-agenda.es/acro-agenda/**
       - sites/ahoraquehacemos.com/ahoraquehacemos/**
+      - sites/brussels.fusion-circus.com/fusion-circus-brussels/**
       - sites/circus-it.eu/circus-it/**
       - sites/fusion-circus/fusion-circus/**
       - sites/inercias.es/inercias/**
       - sites/lamutable.es/lamutable/**
       - sites/las-musas.es/las-musas/**
       - sites/sein-basel.ch/sein-basel/**
+      - sites/valencia.fusion-circus.com/fusion-circus-valencia/**
 
 permissions:
   contents: read
@@ -35,12 +37,14 @@ jobs:
           themes=(
             acro-agenda.es:acro-agenda:sites/acro-agenda.es/acro-agenda
             ahoraquehacemos.com:ahoraquehacemos:sites/ahoraquehacemos.com/ahoraquehacemos
+            brussels.fusion-circus.com:fusion-circus-brussels:sites/brussels.fusion-circus.com/fusion-circus-brussels
             circus-it.eu:circus-it:sites/circus-it.eu/circus-it
             fusion-circus:fusion-circus:sites/fusion-circus/fusion-circus
             inercias.es:inercias:sites/inercias.es/inercias
             lamutable.es:lamutable:sites/lamutable.es/lamutable
             las-musas.es:las-musas:sites/las-musas.es/las-musas
             sein-basel.ch:sein-basel:sites/sein-basel.ch/sein-basel
+            valencia.fusion-circus.com:fusion-circus-valencia:sites/valencia.fusion-circus.com/fusion-circus-valencia
           )
 
           sites_root="$(realpath sites)"
