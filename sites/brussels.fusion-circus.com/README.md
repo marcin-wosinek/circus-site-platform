@@ -121,8 +121,11 @@ for the translated versions. Each language's Header template part uses its
 matching pair. Workshops and Past events currently link to the English pages
 in all three menus. The translated massage links use their linked Polylang pages.
 
-The theme files provide the templates and header parts. The configured
-menus, header customizations and page template assignments live in WordPress.
+The theme files provide the templates, header parts and default navigation
+patterns. The defaults follow the English site's menu structure and resolve
+linked Polylang pages for the selected header language. They use the Floral
+Emblem when it is present in the Media Library.
+The named menus, header customizations and page template assignments live in WordPress.
 Recreate or migrate those settings when deploying to another database.
 The managed page export does not carry the menus.
 
