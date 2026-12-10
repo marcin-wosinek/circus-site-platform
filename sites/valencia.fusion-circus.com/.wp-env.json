@@ -3,7 +3,8 @@
   "port": 9795,
   "testsEnvironment": false,
   "themes": [
-    "../fusion-circus/fusion-circus"
+    "../fusion-circus/fusion-circus",
+    "./fusion-circus-valencia"
   ],
   "config": {
     "WP_DEBUG": true,

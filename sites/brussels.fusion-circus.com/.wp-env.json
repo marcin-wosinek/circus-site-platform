@@ -3,7 +3,8 @@
   "port": 9794,
   "testsEnvironment": false,
   "themes": [
-    "../fusion-circus/fusion-circus"
+    "../fusion-circus/fusion-circus",
+    "./fusion-circus-brussels"
   ],
   "config": {
     "WP_DEBUG": true,

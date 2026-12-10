@@ -3,8 +3,8 @@
 Production: <https://brussels.fusion-circus.com/>
 
 This website is tracked directly in the platform repository. Local WordPress
-runs at <http://localhost:9794> and mounts the shared Fusion Circus theme
-from `sites/fusion-circus`, which is tracked in this repository. Start with:
+runs at <http://localhost:9794> and mounts both the dedicated Fusion Circus Brussels
+theme and the legacy shared Fusion Circus theme.
 
 ```sh
 npm run bootstrap -- brussels.fusion-circus.com --apply
@@ -26,7 +26,16 @@ npm run update -- brussels.fusion-circus.com
 ```
 
 The production theme was confirmed as `fusion-circus` on 2026-09-23. Theme
-changes in the shared theme affect every local site using that source.
+development for this site uses [Fusion Circus Brussels](fusion-circus-brussels/style.css),
+a Twenty Twenty-Five child theme based on the existing local site design. It
+ships the existing styles, patterns, and block compatibility code. The city
+homepage template is registered in the dedicated theme.
+
+The shared theme remains mounted because imports restore the production theme
+and its settings. Deploying the dedicated theme requires installing it and
+migrating theme-scoped Site Editor styles and template parts before reassigning
+the homepage templates.
+
 See [production imports](../../docs/import-production.md) for prerequisites
 and recovery, and [adding sites](../../docs/adding-sites.md) for setup guidance.
 

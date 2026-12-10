@@ -1,18 +1,6 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/theme.json",
 	"version": 3,
-	"customTemplates": [
-		{
-			"name": "fusion-circus-valencia",
-			"title": "Fusion Circus Valencia",
-			"postTypes": ["page"]
-		},
-		{
-			"name": "fusion-circus-brussels",
-			"title": "Fusion Circus Brussels",
-			"postTypes": ["page"]
-		}
-	],
 	"settings": {
 		"appearanceTools": true,
 		"color": {

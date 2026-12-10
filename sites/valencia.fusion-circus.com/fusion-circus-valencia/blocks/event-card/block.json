@@ -1,0 +1,14 @@
+{
+  "apiVersion": 3,
+  "name": "fusion-circus/event-card",
+  "title": "Fusion Circus Event Card",
+  "category": "widgets",
+  "description": "An event card for a Fair Events Query Loop: next occurrence, or latest past one.",
+  "usesContext": ["postId", "postType"],
+  "attributes": {
+    "layout": {"type": "string", "enum": ["card", "row"], "default": "card"}
+  },
+  "supports": {"html": false, "inserter": false},
+  "editorScript": "fusion-circus-event-card-editor",
+  "render": "file:./render.php"
+}

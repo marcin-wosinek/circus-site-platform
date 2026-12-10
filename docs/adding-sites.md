@@ -21,8 +21,9 @@ an explicit starter theme and document it as a local choice. Do not run
    list --status=active --skip-plugins --skip-themes` on the production host.
 3. Add `sites/<site-id>/.wp-env.json` with `core: null`, the registered `port`,
    `testsEnvironment: false`, and exactly one confirmed theme source. Local
-   theme paths are relative to the site folder. Brussels and Valencia use
-   `../fusion-circus/fusion-circus`, tracked in this repository.
+   theme paths are relative to the site folder. When developing a replacement
+   theme, mount it alongside the production theme so imports can still
+   restore and verify the production configuration.
    Include these import mappings:
 
    ```json
