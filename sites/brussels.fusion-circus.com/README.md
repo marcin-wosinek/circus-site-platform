@@ -107,6 +107,25 @@ LOCAL_HTTPS=1 npm run content:plan -- brussels.fusion-circus.com --key homepage-
 Keep the recorded baseline hashes and follow the
 [guarded apply workflow](../../docs/publish-content.md) after reviewing the plans.
 
+## Header menus by language
+
+The `fusion-circus-brussels` theme provides **Brussels Full Width (EN)**,
+**Brussels Full Width (FR)**, and **Brussels Full Width (PL)** for pages with
+their own hero or title. Use the default Page template for standard English
+pages and **Brussels Page (FR)** or **Brussels Page (PL)** for standard translated
+pages. Select the template in the page editor when adding a translation.
+
+In **Appearance → Editor → Navigation**, the local menus are named
+**Top Menu Left** and **Top Menu Right**, with **(FR)** and **(PL)** suffixes
+for the translated versions. Each language's Header template part uses its
+matching pair. Workshops and Past events currently link to the English pages
+in all three menus. The translated massage links use their linked Polylang pages.
+
+The theme files provide the templates and header parts. The configured
+menus, header customizations and page template assignments live in WordPress.
+Recreate or migrate those settings when deploying to another database.
+The managed page export does not carry the menus.
+
 ## Photo hero sections
 
 The first, photographic Cover on the homepage and the service pages uses the

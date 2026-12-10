@@ -4,10 +4,50 @@
 	"customTemplates": [
 		{
 			"name": "fusion-circus-brussels",
-			"title": "Fusion Circus Brussels",
+			"title": "Brussels Full Width (EN)",
 			"postTypes": [
 				"page"
 			]
+		},
+		{
+			"name": "fusion-circus-brussels-fr",
+			"title": "Brussels Full Width (FR)",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "page-fr",
+			"title": "Brussels Page (FR)",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "fusion-circus-brussels-pl",
+			"title": "Brussels Full Width (PL)",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "page-pl",
+			"title": "Brussels Page (PL)",
+			"postTypes": [
+				"page"
+			]
+		}
+	],
+	"templateParts": [
+		{
+			"name": "header-fr",
+			"title": "Header (FR)",
+			"area": "header"
+		},
+		{
+			"name": "header-pl",
+			"title": "Header (PL)",
+			"area": "header"
 		}
 	],
 	"settings": {
