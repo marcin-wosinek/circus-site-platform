@@ -324,12 +324,13 @@
 					"fontFamily": "var:preset|font-family|body",
 					"fontStyle": "normal",
 					"fontWeight": "600",
+					"letterSpacing": "-0.1px",
 					"lineHeight": "1.15"
 				}
 			},
 			"h1": {
 				"typography": {
-					"fontFamily": "var:preset|font-family|display",
+					"fontFamily": "var:preset|font-family|body",
 					"fontSize": "var(--wp--preset--font-size--5-xl)"
 				}
 			},
