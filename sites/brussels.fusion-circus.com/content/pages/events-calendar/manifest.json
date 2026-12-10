@@ -5,7 +5,7 @@
   "title": "Workshops",
   "slug": "events-calendar",
   "status": "publish",
-  "template": "",
+  "template": "fusion-circus-brussels",
   "content": {
     "file": "content.html"
   },

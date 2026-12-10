@@ -5,7 +5,7 @@
   "title": "O Agnieszce",
   "slug": "o-agnieszce",
   "status": "publish",
-  "template": "",
+  "template": "page-pl",
   "content": {
     "file": "content.html"
   },

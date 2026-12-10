@@ -5,7 +5,7 @@
   "title": "Massage Kobido",
   "slug": "massage-kobido",
   "status": "publish",
-  "template": "page-no-title",
+  "template": "fusion-circus-brussels-fr",
   "content": {
     "file": "content.html"
   },

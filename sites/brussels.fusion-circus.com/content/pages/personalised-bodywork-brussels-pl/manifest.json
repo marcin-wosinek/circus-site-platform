@@ -5,7 +5,7 @@
   "title": "Body work",
   "slug": "body-work",
   "status": "publish",
-  "template": "page-no-title",
+  "template": "fusion-circus-brussels-pl",
   "content": {
     "file": "content.html"
   },

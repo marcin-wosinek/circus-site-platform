@@ -5,7 +5,7 @@
   "title": "À propos d'Agnieszka",
   "slug": "a-propos-dagnieszka",
   "status": "publish",
-  "template": "",
+  "template": "page-fr",
   "content": {
     "file": "content.html"
   },

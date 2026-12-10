@@ -5,7 +5,7 @@
   "title": "Gift Vouchers",
   "slug": "massage-gift-vouchers",
   "status": "publish",
-  "template": "page-no-title",
+  "template": "fusion-circus-brussels",
   "content": {
     "file": "content.html"
   },
