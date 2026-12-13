@@ -55,7 +55,7 @@
       },
       "artifactDir": "content/pages/events-calendar-fr",
       "allowedStatuses": ["publish"],
-      "metadata": []
+      "metadata": ["_genesis_title","_genesis_description"]
     },
     "events-calendar-pl": {
       "type": "page",
@@ -66,7 +66,7 @@
       },
       "artifactDir": "content/pages/events-calendar-pl",
       "allowedStatuses": ["publish"],
-      "metadata": []
+      "metadata": ["_genesis_title","_genesis_description"]
     },
     "past-events-fr": {
       "type": "page",

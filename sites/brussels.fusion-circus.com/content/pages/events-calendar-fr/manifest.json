@@ -17,6 +17,9 @@
       "sha256": "41bce49bbfe210cde5358cf1a7972cabf53ff204dc40479653fedb3fbfedbf44"
     }
   ],
-  "metadata": {},
-  "baselineHash": "a5b265293146dec2671cd63ed811d4f6265a1d5daec40c6ce0114bc998944afc"
+  "metadata": {
+    "_genesis_title": "Improvisation dansée et mouvement somatique à Bruxelles",
+    "_genesis_description": "Explorez l’improvisation dansée, le mouvement somatique et l’expression créative à Bruxelles. Bougez, découvrez de nouvelles possibilités et rencontrez d’autres personnes. Les débutants sont les bienvenus."
+  },
+  "baselineHash": "c99e90f8d305c13a1d63c7ec2f96367a182de297c7e20249c961c02d8cc35d8e"
 }

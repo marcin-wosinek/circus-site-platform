@@ -17,6 +17,9 @@
       "sha256": "41bce49bbfe210cde5358cf1a7972cabf53ff204dc40479653fedb3fbfedbf44"
     }
   ],
-  "metadata": {},
-  "baselineHash": "537a8efa631393dc367d666f87107551e3c69a9ce02183830a1aa082739d1aa4"
+  "metadata": {
+    "_genesis_title": "Improwizacja taneczna i ruch somatyczny w Brukseli",
+    "_genesis_description": "Poznaj improwizację taneczną i ruch somatyczny w Brukseli. Odkrywaj nowe sposoby poruszania się. Wyrażaj siebie poprzez taniec i poznawaj innych. Możesz dołączyć bez doświadczenia."
+  },
+  "baselineHash": "e331d3faa7016de4662bc030e57198f224412b51617cd054f90d8e83c3b72928"
 }
