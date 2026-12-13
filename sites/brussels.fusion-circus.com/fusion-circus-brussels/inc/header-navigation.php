@@ -42,6 +42,9 @@ $link = static function ( $label, $path ) use ( $language, $home_url ) {
 			<!-- wp:navigation-link <?php echo serialize_block_attributes( $link( $label, $path ) ); ?> /-->
 		<?php endforeach; ?>
 		<!-- /wp:navigation-submenu -->
+		<?php if ( WP_Block_Type_Registry::get_instance()->is_registered( 'polylang/navigation-language-switcher' ) ) : ?>
+			<!-- wp:polylang/navigation-language-switcher {"layout":"dropdown"} /-->
+		<?php endif; ?>
 	<!-- /wp:navigation -->
 
 </div>
