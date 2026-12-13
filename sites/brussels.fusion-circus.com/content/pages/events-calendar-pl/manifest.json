@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "events-calendar-pl",
+  "type": "page",
+  "title": "Warsztaty",
+  "slug": "wydarzenia",
+  "status": "publish",
+  "template": "fusion-circus-brussels-pl",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [
+    {
+      "path": "2026/09/ChatGPT-Image-Sep-18-2026-02_15_29-AM.png",
+      "file": "inline-image-1.png",
+      "sha256": "41bce49bbfe210cde5358cf1a7972cabf53ff204dc40479653fedb3fbfedbf44"
+    }
+  ],
+  "metadata": {},
+  "baselineHash": "537a8efa631393dc367d666f87107551e3c69a9ce02183830a1aa082739d1aa4"
+}

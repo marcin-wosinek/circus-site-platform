@@ -118,8 +118,8 @@ pages. Select the template in the page editor when adding a translation.
 In **Appearance → Editor → Navigation**, the local menus are named
 **Top Menu Left** and **Top Menu Right**, with **(FR)** and **(PL)** suffixes
 for the translated versions. Each language's Header template part uses its
-matching pair. Workshops and Past events currently link to the English pages
-in all three menus. The translated massage links use their linked Polylang pages.
+matching pair. The theme header patterns use the linked Polylang pages for
+Workshops, Past events and the translated massage pages.
 
 The theme files provide the templates, header parts and default navigation
 patterns. The defaults follow the English site's menu structure and resolve
@@ -197,3 +197,23 @@ otherwise the list reports that the display pattern is unavailable.
 npm run content:export -- brussels.fusion-circus.com --key events-calendar
 npm run content:plan -- brussels.fusion-circus.com --key events-calendar
 ```
+
+## French and Polish event pages
+
+The managed translations use the existing Polylang URLs. The theme headers
+link to the translated pages and Brussels theme 0.1.6 localizes the event-row
+buttons. French uses the site's `fr_BE` locale.
+
+| Key | Localized path |
+| --- | --- |
+| `events-calendar-fr` | `/fr/evenements/` |
+| `events-calendar-pl` | `/pl/wydarzenia/` |
+| `past-events-fr` | `/fr/evenements-passes/` |
+| `past-events-pl` | `/pl/minione-wydarzenia/` |
+
+For rollout, install Brussels theme 0.1.6 and confirm that all four
+production pages exist at these paths and are linked to their English pages
+in Polylang. Plan each key with `npm run content:plan -- brussels.fusion-circus.com --key <key>`,
+then follow the [guarded apply workflow](../../docs/publish-content.md).
+If production uses saved French or Polish headers, also update their menu
+labels and destinations in the Site Editor to match the theme patterns.

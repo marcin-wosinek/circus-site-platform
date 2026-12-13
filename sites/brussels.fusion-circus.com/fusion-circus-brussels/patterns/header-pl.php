@@ -9,8 +9,8 @@
 $language = 'pl';
 $left_links = array(
 	'Strona główna' => 'home-page',
-	'Workshops' => 'events-calendar',
-	'Past events' => 'past-events',
+	'Warsztaty' => 'events-calendar',
+	'Minione wydarzenia' => 'past-events',
 );
 $submenu_label = 'Body work';
 $massage_links = array(

@@ -1,6 +1,7 @@
 <?php
 
 add_action( 'after_setup_theme', function () {
+	load_theme_textdomain( 'fusion-circus-brussels', get_stylesheet_directory() . '/languages' );
 	add_editor_style( 'style.css' );
 } );
 

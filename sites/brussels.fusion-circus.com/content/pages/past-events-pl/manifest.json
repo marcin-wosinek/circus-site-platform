@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "past-events-pl",
+  "type": "page",
+  "title": "Minione wydarzenia",
+  "slug": "minione-wydarzenia",
+  "status": "publish",
+  "template": "page-pl",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [],
+  "metadata": {},
+  "baselineHash": "a31d1a40d93958bbbef76cc82858dbde024bee43fb4263f340abff348536bdc5"
+}

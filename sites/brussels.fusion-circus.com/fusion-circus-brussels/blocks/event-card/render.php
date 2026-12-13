@@ -52,18 +52,18 @@ $timing = $event['timing'] ?? array(
 $stamp = ! empty( $timing['start_date'] ) ? strtotime( $timing['start_date'] . ' 12:00:00 UTC' ) : false;
 $time = '';
 if ( ! empty( $event['all_day'] ) ) {
-	$time = __( 'All day', 'fusion-circus' );
+	$time = __( 'All day', 'fusion-circus-brussels' );
 } else {
 	foreach ( array( 'start_time', 'end_time' ) as $key ) {
 		if ( ! empty( $timing[ $key ] ) ) {
-			$time .= ( $time ? ' – ' : ( 'end_time' === $key ? __( 'Ends ', 'fusion-circus' ) : '' ) ) . substr( $timing[ $key ], 0, 5 );
+			$time .= ( $time ? ' – ' : ( 'end_time' === $key ? __( 'Ends ', 'fusion-circus-brussels' ) : '' ) ) . substr( $timing[ $key ], 0, 5 );
 		}
 	}
 }
 $location = $event['location'] ?? array();
 $location_text = is_array( $location ) ? implode( ', ', array_filter( array( $location['name'] ?? '', $location['address'] ?? '' ) ) ) : (string) $location;
 if ( ! $location_text && is_array( $location ) && 'online' === ( $location['mode'] ?? '' ) ) {
-	$location_text = __( 'Online', 'fusion-circus' );
+	$location_text = __( 'Online', 'fusion-circus-brussels' );
 }
 $url = get_permalink( $post_id );
 if ( 'row' === ( $attributes['layout'] ?? 'card' ) ) :
@@ -80,7 +80,7 @@ if ( 'row' === ( $attributes['layout'] ?? 'card' ) ) :
 		<h3><?php echo esc_html( get_the_title( $post_id ) ); ?></h3>
 		<?php if ( $meta ) : ?><p><?php echo esc_html( $meta ); ?></p><?php endif; ?>
 	</div>
-	<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'View event: %s', 'fusion-circus' ), get_the_title( $post_id ) ) ); ?>"><?php esc_html_e( 'View event', 'fusion-circus' ); ?></a></div>
+	<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'View event: %s', 'fusion-circus-brussels' ), get_the_title( $post_id ) ) ); ?>"><?php esc_html_e( 'View event', 'fusion-circus-brussels' ); ?></a></div>
 </article>
 	<?php
 	return;

@@ -46,6 +46,50 @@
       ],
       "metadata": []
     },
+    "events-calendar-fr": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/fr/evenements/",
+        "language": "fr"
+      },
+      "artifactDir": "content/pages/events-calendar-fr",
+      "allowedStatuses": ["publish"],
+      "metadata": []
+    },
+    "events-calendar-pl": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/pl/wydarzenia/",
+        "language": "pl"
+      },
+      "artifactDir": "content/pages/events-calendar-pl",
+      "allowedStatuses": ["publish"],
+      "metadata": []
+    },
+    "past-events-fr": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/fr/evenements-passes/",
+        "language": "fr"
+      },
+      "artifactDir": "content/pages/past-events-fr",
+      "allowedStatuses": ["publish"],
+      "metadata": []
+    },
+    "past-events-pl": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/pl/minione-wydarzenia/",
+        "language": "pl"
+      },
+      "artifactDir": "content/pages/past-events-pl",
+      "allowedStatuses": ["publish"],
+      "metadata": []
+    },
     "massage-gift-vouchers": {
       "type": "page",
       "selector": {

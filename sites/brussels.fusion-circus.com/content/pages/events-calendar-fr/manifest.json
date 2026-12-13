@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "events-calendar-fr",
+  "type": "page",
+  "title": "Ateliers",
+  "slug": "evenements",
+  "status": "publish",
+  "template": "fusion-circus-brussels-fr",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [
+    {
+      "path": "2026/09/ChatGPT-Image-Sep-18-2026-02_15_29-AM.png",
+      "file": "inline-image-1.png",
+      "sha256": "41bce49bbfe210cde5358cf1a7972cabf53ff204dc40479653fedb3fbfedbf44"
+    }
+  ],
+  "metadata": {},
+  "baselineHash": "a5b265293146dec2671cd63ed811d4f6265a1d5daec40c6ce0114bc998944afc"
+}

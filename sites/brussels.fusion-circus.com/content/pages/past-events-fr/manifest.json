@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "past-events-fr",
+  "type": "page",
+  "title": "Événements passés",
+  "slug": "evenements-passes",
+  "status": "publish",
+  "template": "page-fr",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [],
+  "metadata": {},
+  "baselineHash": "2a85c439143495e2cd4b80dd53ba3c88ec944f205dbe8dabfd54d692d1510983"
+}

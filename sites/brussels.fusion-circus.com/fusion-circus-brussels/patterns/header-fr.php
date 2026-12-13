@@ -9,8 +9,8 @@
 $language = 'fr';
 $left_links = array(
 	'Accueil' => 'home-page',
-	'Workshops' => 'events-calendar',
-	'Past events' => 'past-events',
+	'Ateliers' => 'events-calendar',
+	'Événements passés' => 'past-events',
 );
 $submenu_label = 'Massages et soins corporels personnalisés à Bruxelles';
 $massage_links = array(
