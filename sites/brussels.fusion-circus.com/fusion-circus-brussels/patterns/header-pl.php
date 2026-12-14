@@ -12,7 +12,7 @@ $left_links = array(
 	'Warsztaty' => 'events-calendar',
 	'Minione wydarzenia' => 'past-events',
 );
-$submenu_label = 'Body work';
+$submenu_label = 'Masaż';
 $massage_links = array(
 	'Masaż Kobido' => 'kobido-massage-brussels',
 	'Masaż Thai Yoga' => 'thai-yoga-massage-brussels',
