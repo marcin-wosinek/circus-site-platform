@@ -12,7 +12,7 @@ $left_links = array(
 	'Ateliers' => 'events-calendar',
 	'Événements passés' => 'past-events',
 );
-$submenu_label = 'Massages et soins corporels personnalisés à Bruxelles';
+$submenu_label = 'Massage et bodywork';
 $massage_links = array(
 	'Massage Kobido' => 'kobido-massage-brussels',
 	'Massage thaï yoga contemporain à Bruxelles' => 'thai-yoga-massage-brussels',
