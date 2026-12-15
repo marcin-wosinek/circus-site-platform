@@ -13,10 +13,16 @@
 <div class="wp-block-group alignfull site-header" style="padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30)">
 	<!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
 	<div class="wp-block-group alignwide">
-		<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+		<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"left"}} -->
 		<div class="wp-block-group">
-			<!-- wp:site-logo {"width":56} /-->
-			<!-- wp:site-title {"level":0} /-->
+			<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+			<div class="wp-block-group">
+				<!-- wp:site-logo {"width":56} /-->
+				<!-- wp:site-title {"level":0} /-->
+			</div>
+			<!-- /wp:group -->
+
+			<!-- wp:site-tagline {"fontSize":"small"} /-->
 		</div>
 		<!-- /wp:group -->
 

@@ -3,7 +3,10 @@
   "port": 9797,
   "testsEnvironment": false,
   "plugins": [
-    "https://downloads.wordpress.org/plugin/hostinger.zip"
+    "https://downloads.wordpress.org/plugin/contact-form-7.zip",
+    "https://downloads.wordpress.org/plugin/hostinger.zip",
+    "https://downloads.wordpress.org/plugin/plausible-analytics.zip",
+    "https://downloads.wordpress.org/plugin/wp-mail-logging.zip"
   ],
   "themes": [
     "./las-musas"
