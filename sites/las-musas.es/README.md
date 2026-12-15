@@ -28,16 +28,12 @@ the importer leaves them out of the local environment.
 `content-publish.json` tracks two pages. Export them with
 `npm run content:export -- las-musas.es [--key <key>]`:
 
-- `homepage`: the `/las-musas/` page. Production does not have a static
-  front page yet (Settings → Reading shows latest posts), so the page is
-  matched by its path rather than `page_on_front`.
+- `homepage`: the static front page selected by `page_on_front` at `/`.
 - `quien-soy`: the `/quien-soy/` about page.
 
 ## Theme
 
-Production still runs Twenty Twenty-Five. The import preflight requires the
-production theme to match `.wp-env.json`, so `pull`/`import` refuse to run
-until the `las-musas` theme is installed and activated on production. Theme
+Production uses the Las Musas child theme of Twenty Twenty-Five. Theme
 files are mounted live; if the theme is not active locally, run:
 
 ```sh

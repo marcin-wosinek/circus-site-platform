@@ -4,8 +4,7 @@
     "homepage": {
       "type": "page",
       "selector": {
-        "type": "page_path",
-        "path": "/las-musas/"
+        "type": "page_on_front"
       },
       "artifactDir": "content/pages/homepage",
       "allowedStatuses": [
