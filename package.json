@@ -19,9 +19,13 @@
     "terminology:show": "node scripts/terminology.mjs show",
     "terminology:check": "node scripts/terminology.mjs check",
     "campaign:text:show": "node scripts/campaign-text.mjs show",
-    "campaign:text:doc": "node scripts/campaign-text.mjs doc"
+    "campaign:text:doc": "node scripts/campaign-text.mjs doc",
+    "photo": "node scripts/photo.mjs"
   },
   "devDependencies": {
     "playwright": "^1.62.1"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
   }
 }

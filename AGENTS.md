@@ -141,6 +141,9 @@ For each change:
 The repository-wide shared-tooling tests run with `npm test`. Shared site
 screenshots run from the root with `npm run screenshot -- <url>`. See
 [Page screenshots](README.md#page-screenshots) for setup and output paths.
+Prepare photos with `npm run photo -- <input> <output>`. See
+[Photo optimization](README.md#photo-optimization) for options and the
+reusable Node.js processor.
 Shared site operations run from the repository root with `npm run start -- <site-id>`,
 `npm run stop -- <site-id>`, `npm run update -- <site-id>`, and
 `npm run pull -- <site-id> --apply`. Pull runs the production preflight, local

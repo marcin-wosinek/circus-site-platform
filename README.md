@@ -79,6 +79,41 @@ in the ignored `.env.import-local/<site-id>` file; a site-local
 [`docs/import-production.md`](docs/import-production.md) for prerequisites,
 configuration, safeguards, and recovery details.
 
+## Photo optimization
+
+Sharp requires Node.js 20.9 or later. Run `npm ci` to install dependencies,
+then run:
+
+```sh
+npm run photo -- original.jpg optimized.webp --width 1200 --quality 78
+```
+
+The command reads one photo and creates a new file in an existing directory.
+The output extension selects AVIF, JPEG, PNG, or WebP. Photos are oriented
+using their EXIF tag, resized proportionally within the supplied bounds,
+and never enlarged. With neither bound supplied, both default to 1600 px.
+Quality defaults to 80 for AVIF, JPEG, and WebP. PNG uses lossless encoding.
+Output metadata is stripped by Sharp, and existing files are protected.
+Use `npm run photo -- --help` for the available flags.
+
+For batch jobs, run the command for each input with a distinct output path.
+For use in an API handler, import the same processor and pass it the image
+bytes as a Node.js Buffer:
+
+```js
+import { manipulatePhoto } from './scripts/lib/photo.mjs';
+
+const { data, info } = await manipulatePhoto(inputBuffer, {
+	width: 1200,
+	format: 'webp',
+	quality: 78,
+});
+```
+
+`data` is the encoded Buffer. `info` contains Sharp's output metadata,
+including dimensions and byte size. The function defaults to WebP and
+rejects invalid options or unreadable image data.
+
 ## Page screenshots
 
 Install the root dependencies and Playwright's Chromium browser once with
