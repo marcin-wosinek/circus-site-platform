@@ -323,6 +323,45 @@
         "publish"
       ],
       "metadata": []
+    },
+    "movement-research": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/movement-research/"
+      },
+      "artifactDir": "content/pages/movement-research",
+      "allowedStatuses": [
+        "draft",
+        "publish"
+      ],
+      "metadata": []
+    },
+    "movement-research-fr": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/fr/recherche-mouvement/",
+        "language": "fr"
+      },
+      "artifactDir": "content/pages/movement-research-fr",
+      "allowedStatuses": [
+        "publish"
+      ],
+      "metadata": []
+    },
+    "movement-research-pl": {
+      "type": "page",
+      "selector": {
+        "type": "page_path",
+        "path": "/pl/poszukiwania-ruchowe/",
+        "language": "pl"
+      },
+      "artifactDir": "content/pages/movement-research-pl",
+      "allowedStatuses": [
+        "publish"
+      ],
+      "metadata": []
     }
   }
 }

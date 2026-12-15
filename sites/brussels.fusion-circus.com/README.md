@@ -217,3 +217,17 @@ in Polylang. Plan each key with `npm run content:plan -- brussels.fusion-circus.
 then follow the [guarded apply workflow](../../docs/publish-content.md).
 If production uses saved French or Polish headers, also update their menu
 labels and destinations in the Site Editor to match the theme patterns.
+
+## Movement Research pages
+
+`/movement-research/` is managed under `movement-research`, with linked
+translations `movement-research-fr` (`/fr/recherche-mouvement/`) and
+`movement-research-pl` (`/pl/poszukiwania-ruchowe/`). The About Agnieszka pages
+link to the page in each language.
+
+The English page was created on production by duplicating About Agnieszka, which
+copied its Polylang group: About's French and Polish pages were linked to
+Movement Research instead. Before planning the translations, relink in
+Polylang on production: About Agnieszka with `/fr/a-propos-dagnieszka/` and
+`/pl/o-agnieszce/`, and create the French and Polish Movement Research pages at
+the paths above, linked to `/movement-research/`.

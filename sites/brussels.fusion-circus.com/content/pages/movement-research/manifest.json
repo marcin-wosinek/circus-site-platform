@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "movement-research",
+  "type": "page",
+  "title": "Movement Research &amp; Practice",
+  "slug": "movement-research",
+  "status": "publish",
+  "template": "",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [
+    {
+      "path": "2026/09/WhatsApp-Image-2026-09-01-at-22.52.49-edited-969x1024.jpeg",
+      "file": "inline-image-1.jpeg",
+      "sha256": "cd56dfc60eed93fa1e27130e8a9214bbedd67b418112aa532f78ab45bdd6227e"
+    },
+    {
+      "path": "2026/09/coy_muse-instagram-7411557_1920-1-150x150.png",
+      "file": "inline-image-2.png",
+      "sha256": "d060f7cf0d1900c1729e4f098527efb613e287bb5db26b414a496c4c79344313"
+    },
+    {
+      "path": "2026/12/DSC02318-683x1024-1.jpg",
+      "file": "inline-image-3.jpg",
+      "sha256": "3b5f89c88d5c6c1ad969ec4b0072296aebeeb6851feeb8d8120fdad6b15c9faf"
+    },
+    {
+      "path": "2026/12/DSC02319-683x1024-1.jpg",
+      "file": "inline-image-4.jpg",
+      "sha256": "92c817d8956056c282aa85fa236e260d793f3290158b3706a8e08ef25e2a1129"
+    }
+  ],
+  "metadata": {},
+  "baselineHash": "89d9bb12262fd9b8fbb7d282d76f7c6782a002af39f02af637ffeaf13a01cfb2"
+}
