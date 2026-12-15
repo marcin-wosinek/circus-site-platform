@@ -225,9 +225,8 @@ translations `movement-research-fr` (`/fr/recherche-mouvement/`) and
 `movement-research-pl` (`/pl/poszukiwania-ruchowe/`). The About Agnieszka pages
 link to the page in each language.
 
-The English page was created on production by duplicating About Agnieszka, which
-copied its Polylang group: About's French and Polish pages were linked to
-Movement Research instead. Before planning the translations, relink in
-Polylang on production: About Agnieszka with `/fr/a-propos-dagnieszka/` and
-`/pl/o-agnieszce/`, and create the French and Polish Movement Research pages at
-the paths above, linked to `/movement-research/`.
+The English page was created on production by duplicating About Agnieszka,
+which copied its Polylang group onto it. On 2026-12-15 production was relinked:
+About Agnieszka with `/fr/a-propos-dagnieszka/` and `/pl/o-agnieszce/`, and
+Movement Research with its new French and Polish pages. When duplicating a page,
+check its Polylang translations before saving.
