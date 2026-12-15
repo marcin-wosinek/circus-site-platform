@@ -5,12 +5,38 @@
   "title": "Las Musas",
   "slug": "las-musas",
   "status": "publish",
-  "template": "",
+  "template": "page-no-title",
   "content": {
     "file": "content.html"
   },
   "featuredImage": null,
-  "inlineImages": [],
+  "inlineImages": [
+    {
+      "path": "2026/12/las-musas-classroom.png",
+      "file": "inline-image-1.png",
+      "sha256": "c60a94247b372cfe289653c219affd882a8736ac20423b5e5ef74c1612116d94"
+    },
+    {
+      "path": "2026/12/las-musas-muse.png",
+      "file": "inline-image-2.png",
+      "sha256": "ae2aab7878b6bcfee4afd32fec84016d921fe8c6546de9e65793a81801f550ac"
+    },
+    {
+      "path": "2026/12/las-musas-museum.png",
+      "file": "inline-image-3.png",
+      "sha256": "77361521cad2beb3ce46f39af6f6d47f721ab7ff22d9f5401a5995f12e4f3b2c"
+    },
+    {
+      "path": "2026/12/las-musas-online.png",
+      "file": "inline-image-4.png",
+      "sha256": "5d35dd558f4b40c36bf7733f19416668d16e7b62e193046cb08f15172f57ca6f"
+    },
+    {
+      "path": "2026/12/las-musas-workshop.png",
+      "file": "inline-image-5.png",
+      "sha256": "906de4ecc7939cf1175c24126bf00517f7fea2b3600f9b49f7e0f603af418f34"
+    }
+  ],
   "metadata": {},
   "baselineHash": "7e4e8da09aa72360c6c7f213d7af294f1f322f867ed7cf5cf4dbd1771e099821"
 }

@@ -9,4 +9,88 @@ Requires PHP: 7.4
 Text Domain: las-musas
 */
 
-/* Visual direction is pending; site styles inherit Twenty Twenty-Five. */
+/* The homepage uses the tagline as its main heading. */
+.home .site-header .wp-block-site-tagline {
+	display: none;
+}
+
+.wp-block-group.las-musas-hero {
+	display: grid;
+	grid-template-columns: minmax(0, 570px) minmax(0, 310px);
+	gap: 5vw;
+	align-items: center;
+	justify-content: center;
+	padding: 54px 7%;
+	font-size: clamp(17px, 1.5vw, 20px);
+	line-height: 1.48;
+}
+
+.las-musas-hero h1 {
+	font-size: clamp(34px, 3.8vw, 54px);
+	line-height: 1.07;
+	letter-spacing: -0.035em;
+	text-wrap: balance;
+}
+
+.las-musas-hero p {
+	margin-block-start: 1em;
+	text-wrap: pretty;
+}
+
+.wp-block-group.las-musas-activities {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 32px 60px;
+	width: min(100%, 1010px);
+	margin-block: 64px 90px;
+	font-size: 18px;
+}
+
+.las-musas-activities > .wp-block-group {
+	display: grid;
+	grid-template-columns: 74px 1fr;
+	align-items: start;
+	gap: 22px;
+}
+
+.las-musas-activities strong {
+	color: var(--wp--preset--color--ultramarine);
+}
+
+.las-musas-hero > *,
+.wp-block-group.las-musas-activities > .wp-block-group,
+.las-musas-activities > .wp-block-group > * {
+	margin-block: 0;
+}
+
+@media (max-width: 1050px) {
+	.wp-block-group.las-musas-activities {
+		grid-template-columns: 1fr;
+		width: min(100%, 650px);
+	}
+}
+
+@media (max-width: 760px) {
+	.wp-block-group.las-musas-hero {
+		grid-template-columns: 1fr;
+		padding-block: 32px;
+		gap: 18px;
+	}
+
+	.las-musas-hero > .wp-block-image {
+		grid-row: 1;
+		width: min(47%, 174px);
+		justify-self: center;
+	}
+
+	.wp-block-group.las-musas-activities {
+		margin-block: 38px 50px;
+		font-size: 16px;
+		gap: 28px;
+	}
+
+	.las-musas-activities > .wp-block-group {
+		grid-template-columns: 48px 1fr;
+		gap: 14px;
+	}
+}

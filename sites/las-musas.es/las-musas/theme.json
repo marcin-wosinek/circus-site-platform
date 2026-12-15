@@ -13,6 +13,8 @@
         { "name": "Deep Teal Focus", "slug": "accent-4", "color": "#126963" },
         { "name": "Warm Paper Field", "slug": "accent-5", "color": "#F5EFE5" },
         { "name": "Subtle Rule", "slug": "accent-6", "color": "color-mix(in srgb, currentColor 20%, transparent)" },
+        { "name": "Ultramarine", "slug": "ultramarine", "color": "#264596" },
+        { "name": "Ochre", "slug": "ochre", "color": "#EDB654" },
         { "name": "Vermilion", "slug": "vermilion", "color": "#C52A23" }
       ]
     },
