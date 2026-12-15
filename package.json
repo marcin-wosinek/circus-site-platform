@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "screenshot": "node scripts/screenshot.mjs",
     "test": "node --test",
     "start": "node scripts/site-command.mjs start",
     "stop": "node scripts/site-command.mjs stop",
@@ -19,5 +20,8 @@
     "terminology:check": "node scripts/terminology.mjs check",
     "campaign:text:show": "node scripts/campaign-text.mjs show",
     "campaign:text:doc": "node scripts/campaign-text.mjs doc"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1"
   }
 }

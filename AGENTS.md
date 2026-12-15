@@ -139,7 +139,9 @@ For each change:
    operational risks.
 
 The repository-wide shared-tooling tests run with `npm test`. Shared site
-operations run from the repository root with `npm run start -- <site-id>`,
+screenshots run from the root with `npm run screenshot -- <url>`. See
+[Page screenshots](README.md#page-screenshots) for setup and output paths.
+Shared site operations run from the repository root with `npm run start -- <site-id>`,
 `npm run stop -- <site-id>`, `npm run update -- <site-id>`, and
 `npm run pull -- <site-id> --apply`. Pull runs the production preflight, local
 start, import, plugin update, and final verification; `bootstrap` is an alias.

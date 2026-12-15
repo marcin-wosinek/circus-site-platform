@@ -5,3 +5,5 @@
 .playwright-mcp
 .caddy/
 .env.wp-rest/
+/artifacts/screenshots/
+/node_modules/

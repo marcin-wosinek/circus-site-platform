@@ -79,6 +79,21 @@ in the ignored `.env.import-local/<site-id>` file; a site-local
 [`docs/import-production.md`](docs/import-production.md) for prerequisites,
 configuration, safeguards, and recovery details.
 
+## Page screenshots
+
+Install the root dependencies and Playwright's Chromium browser once with
+`npm ci` and `npx playwright install chromium`. From the repository root, run:
+
+```sh
+npm run screenshot -- https://las-musas.es/
+```
+
+The command saves full-page `desktop.png` and `mobile.png` in
+`artifacts/screenshots/las-musas.es/`, using 1440 × 1000 and 390 × 844
+viewports. Pass any HTTP or HTTPS page URL, including a running local site.
+An optional second argument changes the output directory under which the
+page-specific folder is created. Rerunning the command replaces that page's PNGs.
+
 ## Content publishing
 
 For sites with a `content-publish.json` configuration, export the configured
