@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contentKey": "valencia-fusion-exchange-2027-2",
+  "type": "fair_event",
+  "title": "Valencia Fusion Exchange 2027",
+  "slug": "valencia-fusion-exchange-2027-2",
+  "status": "publish",
+  "template": "",
+  "content": {
+    "file": "content.html"
+  },
+  "featuredImage": null,
+  "inlineImages": [],
+  "metadata": {},
+  "baselineHash": "0fa5819ea3cb6eebe61019a2352b88aa48086e8b62860cd0985d331db8e4cecd"
+}

@@ -26,6 +26,18 @@
         "publish"
       ],
       "metadata": []
+    },
+    "valencia-fusion-exchange-2027-2": {
+      "type": "fair_event",
+      "selector": {
+        "type": "post_path",
+        "path": "/en/fair-events/valencia-fusion-exchange-2027-2/"
+      },
+      "artifactDir": "content/fair-events/valencia-fusion-exchange-2027-2",
+      "allowedStatuses": [
+        "publish"
+      ],
+      "metadata": []
     }
   }
 }
