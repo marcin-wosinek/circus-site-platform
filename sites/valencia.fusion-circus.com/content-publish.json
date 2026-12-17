@@ -1,6 +1,18 @@
 {
   "$schema": "../../schemas/content-publish.schema.json",
   "items": {
+    "homepage-en": {
+      "type": "page",
+      "selector": {
+        "type": "page_on_front",
+        "language": "en"
+      },
+      "artifactDir": "content/pages/homepage-en",
+      "allowedStatuses": [
+        "publish"
+      ],
+      "metadata": []
+    },
     "halloween-fusion-valencia-2026": {
       "type": "fair_event",
       "selector": {
