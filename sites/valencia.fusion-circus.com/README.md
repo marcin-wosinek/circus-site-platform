@@ -36,6 +36,11 @@ and its settings. Deploying the dedicated theme requires installing it and
 migrating theme-scoped Site Editor styles and template parts before reassigning
 the homepage templates.
 
+The Valencia theme's header pattern adds the Polylang language dropdown as the
+last item in the right-hand navigation. For a header already customized in
+the Site Editor, open that saved header and append the Polylang Language
+Switcher in dropdown mode as the last item in the right-hand Navigation block.
+
 See [production imports](../../docs/import-production.md) for prerequisites
 and recovery, and [adding sites](../../docs/adding-sites.md) for setup guidance.
 

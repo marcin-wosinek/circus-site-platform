@@ -22,6 +22,9 @@
 
 	<!-- wp:navigation {"overlayMenu":"never","textColor":"accent-ink","fontFamily":"body","fontSize":"md","className":"fc-header__nav fc-header__nav--right","ariaLabel":"<?php esc_attr_e( 'Secondary', 'fusion-circus' ); ?>","style":{"spacing":{"blockGap":"var:preset|spacing|sm"}},"layout":{"type":"flex","justifyContent":"left","flexWrap":"wrap"}} -->
 		<!-- wp:navigation-link {"label":"<?php esc_html_e( 'Collaborations', 'fusion-circus' ); ?>","url":"<?php echo esc_url( home_url( '/collaborations/' ) ); ?>"} /-->
+		<?php if ( WP_Block_Type_Registry::get_instance()->is_registered( 'polylang/navigation-language-switcher' ) ) : ?>
+			<!-- wp:polylang/navigation-language-switcher {"layout":"dropdown"} /-->
+		<?php endif; ?>
 	<!-- /wp:navigation -->
 
 </div>
