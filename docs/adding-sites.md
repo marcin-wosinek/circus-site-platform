@@ -19,7 +19,7 @@ an explicit starter theme and document it as a local choice. Do not run
    SSH/WP-CLI. Do not infer the theme from the domain or assume subdomains use
    the same hosting directory layout. For example, run `wp --path=<path> theme
    list --status=active --skip-plugins --skip-themes` on the production host.
-3. Add `sites/<site-id>/.wp-env.json` with `core: null`, the registered `port`,
+3. Create the ignored local `sites/<site-id>/.wp-env.json` with `core: null`, the registered `port`,
    `testsEnvironment: false`, and exactly one confirmed theme source. Local
    theme paths are relative to the site folder. When developing a replacement
    theme, mount it alongside the production theme so imports can still

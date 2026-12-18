@@ -57,8 +57,10 @@ or updating a site, the shared command generates an ignored
 `.wp-env.override.json` that maps versioned Fair plugin releases to the local,
 ignored `.wp-env-plugins/` cache. The override also mounts a platform-owned
 must-use plugin that prevents every managed local WordPress environment from
-sending email through `wp_mail()`. The tracked `.wp-env.json` remains the
-canonical environment configuration, and production is unaffected. Because
+sending email through `wp_mail()`. Each site's ignored `.wp-env.json` remains
+the canonical local environment configuration. Create it using
+[Adding a managed website](docs/adding-sites.md) when setting up a fresh checkout.
+Because
 the safeguard is mounted from the filesystem rather than stored in WordPress's
 database, importing production data cannot disable it.
 

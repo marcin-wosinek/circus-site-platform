@@ -1,5 +1,6 @@
 .env.import-local/
 .wp-env-plugins/
+.wp-env.json
 .wp-env.override.json
 .content-publish/
 .playwright-mcp
