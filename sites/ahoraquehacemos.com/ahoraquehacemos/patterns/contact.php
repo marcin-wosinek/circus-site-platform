@@ -19,7 +19,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"typography":{"fontWeight":"650"}}} -->
-<p style="font-weight:650">Correo de contacto pendiente de confirmar</p>
+<p style="font-weight:650"><a href="mailto:info@ahoraquehacemos.com">info@ahoraquehacemos.com</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

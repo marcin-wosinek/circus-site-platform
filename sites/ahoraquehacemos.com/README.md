@@ -40,7 +40,7 @@ theme matches the local configuration, and fill the ignored
 
 ## Theme
 
-The `ahoraquehacemos/` theme (0.4.1) requires WordPress 6.7+ and PHP 7.4+ and
+The `ahoraquehacemos/` theme (0.4.2) requires WordPress 6.7+ and PHP 7.4+ and
 has no build step, external fonts, JavaScript, or plugin dependencies. It
 reproduces the "1 · Presentación" stage of the client review prototype in
 [`demos/ahoraquehacemos-website/`](../../demos/ahoraquehacemos-website/) using
@@ -83,9 +83,8 @@ the export. The site runs locally over HTTPS, so export with
 `LOCAL_HTTPS=1 npm run content:export -- ahoraquehacemos.com --key homepage`;
 without it the `{{SITE_URL}}` substitution and image packaging fail.
 
-All copy comes from the prototype. "Correo de contacto pendiente de confirmar"
-is the prototype's placeholder, and the hero caption marks the photo as
-illustrative; replace both when the client supplies the address and photos.
+The contact band links to `info@ahoraquehacemos.com`. The hero caption marks
+the photo as illustrative; replace it when the client supplies the photos.
 
 After starting the environment, activate the theme locally if needed:
 
