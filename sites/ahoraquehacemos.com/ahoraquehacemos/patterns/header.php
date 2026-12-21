@@ -16,5 +16,8 @@
 <!-- wp:navigation {"overlayMenu":"never","layout":{"type":"flex","flexWrap":"wrap"},"style":{"spacing":{"blockGap":"1.15rem"}}} -->
 <!-- wp:navigation-link {"label":"Sobre nosotros","url":"/#nosotros","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Contacto","url":"/#contacto","kind":"custom"} /-->
+<!-- wp:social-links {"iconColor":"olive","iconColorValue":"#4A5034","className":"is-style-logos-only"} -->
+<ul class="wp-block-social-links has-icon-color is-style-logos-only"><!-- wp:social-link {"url":"https://www.instagram.com/ahora_que_hacemos_eventos/","service":"instagram"} /--></ul>
+<!-- /wp:social-links -->
 <!-- /wp:navigation --></div>
 <!-- /wp:group -->

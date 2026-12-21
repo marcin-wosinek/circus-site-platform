@@ -40,7 +40,7 @@ theme matches the local configuration, and fill the ignored
 
 ## Theme
 
-The `ahoraquehacemos/` theme (0.3.0) requires WordPress 6.7+ and PHP 7.4+ and
+The `ahoraquehacemos/` theme (0.4.1) requires WordPress 6.7+ and PHP 7.4+ and
 has no build step, external fonts, JavaScript, or plugin dependencies. It
 reproduces the "1 · Presentación" stage of the client review prototype in
 [`demos/ahoraquehacemos-website/`](../../demos/ahoraquehacemos-website/) using
@@ -68,7 +68,7 @@ core blocks; stages 2 and 3 (encounters, activities) are not built yet.
   - `ahoraquehacemos/contact` — full-width sand band anchored at `#contacto`.
     It is rendered by the footer part, so it closes every page, as in the
     prototype.
-  - `ahoraquehacemos/header` (not in the inserter) — logo and navigation; used
+  - `ahoraquehacemos/header` (not in the inserter) — logo, navigation and Instagram link; used
     by the header part because the logo URL comes from the theme.
 - `assets/images/logo-horizontal.png` (header) and `assets/images/logo-symbol.png`
   (contact band) are the logos from `event-content-studio`;
