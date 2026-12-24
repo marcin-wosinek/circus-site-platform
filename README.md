@@ -142,13 +142,16 @@ state (read-only):
 npm run content:export -- <site-id> [--key <content-key>]
 npm run content:plan -- <site-id> [--key <content-key>]
 npm run content:apply -- <site-id> --plan .content-publish/plans/<site-id>/plan.json --confirm-production=<site-id>
+npm run content:backups -- <site-id> [--apply | --hold <attempt-id> | --release <attempt-id>]
 ```
 
 This is distinct from production import: import copies an entire site
 one-way from production into local `wp-env`, while content publishing manages
 one explicitly configured item at a time, with the committed artifact as its
 source of truth. Apply writes only a reviewed saved plan after verifying the
-destination, current production state, and a fresh full database backup. See
+destination, current production state, and a fresh full database backup. `content:backups`
+previews those local backups and, with `--apply`, irreversibly deletes the ones
+whose apply completed at least seven days ago. See
 [`docs/publish-content.md`](docs/publish-content.md).
 
 ## Client review demos

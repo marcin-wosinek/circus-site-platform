@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { CliError } from './cli-error.mjs';
 import { shellQuote } from './shell.mjs';
+import { backupFileName } from './content-backup-retention.mjs';
 
 export function remoteDatabaseExportCommand(wordpressPath) {
 	const wp = `wp --path=${shellQuote(wordpressPath)}`;
@@ -29,10 +30,10 @@ export function validateSqlDump(bytes) {
 	return createHash('sha256').update(bytes).digest('hex');
 }
 
-export function createProductionBackup({ platformDir, siteId, sshArgs, remotePath }) {
+export function createProductionBackup({ platformDir, siteId, attemptId, sshArgs, remotePath }) {
 	const dir = resolve(platformDir, '.content-publish', 'backups', siteId);
 	mkdirSync(dir, { recursive: true, mode: 0o700 });
-	const path = resolve(dir, `production-${new Date().toISOString().replaceAll(/[:.]/g, '-')}-${process.pid}.sql`);
+	const path = resolve(dir, backupFileName(attemptId));
 	let fd;
 	try {
 		fd = openSync(path, 'wx', 0o600);
@@ -41,7 +42,8 @@ export function createProductionBackup({ platformDir, siteId, sshArgs, remotePat
 		if (!statSync(path).size) throw new CliError('Production database backup is empty.');
 		return { path, sha256: validateSqlDump(readFileSync(path)) };
 	} catch (error) {
-		rmSync(path, { force: true });
+		// Without a descriptor the path was never ours, so leave it alone.
+		if (fd !== undefined) rmSync(path, { force: true });
 		throw error;
 	} finally { if (fd !== undefined) closeSync(fd); }
 }

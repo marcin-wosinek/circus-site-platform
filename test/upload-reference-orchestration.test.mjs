@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync, chmodSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync, rmSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { canonicalizePageState, hashPageState } from '../scripts/lib/page-normalization.mjs';
@@ -81,7 +81,8 @@ function fixture(t, { inline = false, alreadyDone = false, orphanImage = false }
   if(operation==='apply')args.push('--plan',join(dir,'.content-publish/plans/example.test/plan.json'),'--confirm-production=example.test');
   return spawnSync(process.execPath,args,{cwd:dir,encoding:'utf8',env:{...process.env,PATH:join(dir,'bin')+':'+process.env.PATH,STUB_STATE:statePath},maxBuffer:2*1024*1024});
  }
- return {run,state:()=>JSON.parse(readFileSync(statePath)),mode:(mode)=>{const s=JSON.parse(readFileSync(statePath));s.mode=mode;writeFileSync(statePath,JSON.stringify(s));}};
+ const journals=()=>{const root=join(dir,'.content-publish/journals/example.test');return readdirSync(root).sort().map(name=>{assert.equal(statSync(join(root,name)).mode&0o777,0o600);return {name,...JSON.parse(readFileSync(join(root,name)))};});};
+ return {run,journals,state:()=>JSON.parse(readFileSync(statePath)),mode:(mode)=>{const s=JSON.parse(readFileSync(statePath));s.mode=mode;writeFileSync(statePath,JSON.stringify(s));}};
 }
 
 for(const mode of ['missing','mismatch'])test(`plan reports every selected item with ${mode} references, including unchanged pages`,t=>{
@@ -136,4 +137,39 @@ test('reference change after page write fails final verification', t => {
  const result = f.run('apply');
  assert.equal(result.status, 1);
  assert.match(result.stderr, /Post-write readback.*2026\/file.pdf/);
+});
+
+test('each apply of one plan keeps its own journal, and a no-op retry never completes a failed attempt', t => {
+ const f = fixture(t);
+ assert.equal(f.run('plan').status, 0);
+ f.mode('write-change');
+ assert.equal(f.run('apply').status, 1);
+ const [failed] = f.journals();
+ assert.equal(failed.name, `${failed.attemptId}.json`);
+ assert.equal(failed.result, 'failed');
+ assert.equal(failed.completedAt, null);
+ assert.ok(failed.backup.path.endsWith(`production-${failed.attemptId}.sql`));
+ f.mode('matching');
+ assert.equal(f.run('apply').status, 0);
+ const [first, retry] = f.journals();
+ assert.deepEqual(first, failed);
+ assert.equal(retry.planHash, failed.planHash);
+ assert.notEqual(retry.attemptId, failed.attemptId);
+ assert.equal(retry.result, 'complete');
+ assert.equal(retry.backup, null);
+});
+test('a verified apply records its completion time, and a later retry leaves that record alone', t => {
+ const f = fixture(t);
+ assert.equal(f.run('plan').status, 0);
+ assert.equal(f.run('apply').status, 0);
+ const [completed] = f.journals();
+ assert.equal(completed.result, 'complete');
+ assert.equal(new Date(completed.completedAt).toISOString(), completed.completedAt);
+ assert.ok(completed.completedAt >= completed.startedAt);
+ assert.ok(completed.backup.path.endsWith(`production-${completed.attemptId}.sql`));
+ assert.equal(f.run('apply').status, 0);
+ const journals = f.journals();
+ assert.equal(journals.length, 2);
+ assert.deepEqual(journals[0], completed);
+ assert.equal(f.state().backups, 1);
 });

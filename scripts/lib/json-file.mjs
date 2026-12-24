@@ -5,8 +5,8 @@ export function writeJsonFile(path, value) {
 }
 
 // Writes atomically, so a crash mid-write cannot leave a half-written file.
-export function writeJsonFileAtomic(path, value) {
+export function writeJsonFileAtomic(path, value, { mode } = {}) {
 	const temporaryPath = `${path}.tmp-${process.pid}`;
-	writeFileSync(temporaryPath, `${JSON.stringify(value, null, 2)}\n`);
+	writeFileSync(temporaryPath, `${JSON.stringify(value, null, 2)}\n`, { mode });
 	renameSync(temporaryPath, path);
 }

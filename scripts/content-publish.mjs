@@ -4,7 +4,7 @@ import { resolveTranslatedFrontPage } from './lib/content-front-page.mjs';
 import { postLanguage } from './lib/content-translated-page.mjs';
 import { productionPermalinkPath } from './lib/content-production-path.mjs';
 
-import { existsSync, mkdirSync, readFileSync, chmodSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, extname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CliError } from './lib/cli-error.mjs';
@@ -31,6 +31,7 @@ import { classifyByHash, computePlanHash, resolveProductionMatch, validatePlanRe
 import { writeJsonFileAtomic } from './lib/json-file.mjs';
 import { parseJsonNoDuplicateKeys } from './lib/strict-json.mjs';
 import { createProductionBackup } from './lib/content-production-backup.mjs';
+import { createAttemptId, JOURNAL_SCHEMA_VERSION } from './lib/content-backup-retention.mjs';
 import { ensureProductionMedia, writeProductionPost } from './lib/content-production-write.mjs';
 import { verifiedUploadReferences } from './lib/upload-provenance.mjs';
 import { resolveLocalUrl } from './lib/local-url.mjs';
@@ -553,9 +554,12 @@ async function runApply({ siteId, planPath }) {
 	}
 	const journalDir = resolve(platformDir, '.content-publish', 'journals', siteId);
 	mkdirSync(journalDir, { recursive: true, mode: 0o700 });
-	const journalPath = resolve(journalDir, `${record.planHash}.json`);
-	const journal = { siteId, planHash: record.planHash, destination: record.destination, commit, backup: null, items: {}, result: 'running' };
-	const save = () => { writeJsonFileAtomic(journalPath, journal); chmodSync(journalPath, 0o600); };
+	const attemptId = createAttemptId();
+	const journalPath = resolve(journalDir, `${attemptId}.json`);
+	const journal = { schemaVersion: JOURNAL_SCHEMA_VERSION, siteId, attemptId, planHash: record.planHash, destination: record.destination, commit, startedAt: new Date().toISOString(), completedAt: null, backup: null, items: {}, result: 'running' };
+	const save = () => writeJsonFileAtomic(journalPath, journal, { mode: 0o600 });
+	save();
+	console.log(`Apply attempt: ${attemptId} (journal: ${journalPath})`);
 	let backup;
 	try {
 		for (const { contentKey, item } of items) {
@@ -574,7 +578,7 @@ async function runApply({ siteId, planPath }) {
 			const atTarget = current.postId !== null && current.productionHash === saved.artifact.targetHash && (!saved.production.postId || current.postId === saved.production.postId);
 			if (current.classification === 'conflict' || (!atStart && !atTarget)) throw new CliError(`Production changed since planning for ${contentKey}; apply stopped. ${current.reason ?? ''}`);
 			if (!backup) {
-				backup = createProductionBackup({ platformDir, siteId, sshArgs, remotePath });
+				backup = createProductionBackup({ platformDir, siteId, attemptId, sshArgs, remotePath });
 				journal.backup = backup; save();
 				console.log(`Verified backup: ${backup.path} (${backup.sha256})`);
 			}
@@ -606,10 +610,10 @@ async function runApply({ siteId, planPath }) {
 			journal.items[contentKey] = { phase: 'verified', action: saved.classification, postId: after.postId, hash: after.productionHash, mediaId: thumbnailId }; save();
 			console.log(`${contentKey}: ${saved.classification} (ID ${after.postId}, ${after.productionHash})`);
 		}
-		journal.result = 'complete'; save();
+		journal.completedAt = new Date().toISOString(); journal.result = 'complete'; save();
 		console.log(`Apply complete. Commit ${commit}; plan ${record.planHash}; backup ${backup?.path ?? 'not needed'}; SHA-256 ${backup?.sha256 ?? 'n/a'}. Recovery: docs/publish-content.md#recovery`);
 	} catch (error) {
-		journal.result = 'failed'; journal.error = error instanceof CliError ? error.message : 'Unexpected local error'; save();
+		journal.completedAt = null; journal.result = 'failed'; journal.error = error instanceof CliError ? error.message : 'Unexpected local error'; save();
 		throw error;
 	}
 }

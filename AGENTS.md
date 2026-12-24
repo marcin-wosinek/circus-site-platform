@@ -169,6 +169,11 @@ for the guarded apply workflow. Apply requires an explicit saved plan path and
 `--confirm-production=<site-id>`, verifies a full database backup before any
 write, and leaves recovery as a manual operator action.
 
+`npm run content:backups -- <site-id>` previews which local apply backups are
+eligible for cleanup, seven days after a verified successful apply. `--apply`
+irreversibly deletes the eligible ones, so run it only when asked. Use
+`--hold <attempt-id>` before a recovery and `--release <attempt-id>` after it.
+
 Reference-only PDF/video exports require ignored upload provenance from a
 successful production import. Preserve local edits before re-importing; never
 synthesize provenance from current uploads. Plan/apply must recheck reference

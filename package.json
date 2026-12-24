@@ -16,6 +16,7 @@
     "content:export": "node scripts/content-publish.mjs export",
     "content:plan": "node scripts/content-publish.mjs plan",
     "content:apply": "node scripts/content-publish.mjs apply",
+    "content:backups": "node scripts/content-backups.mjs",
     "terminology:show": "node scripts/terminology.mjs show",
     "terminology:check": "node scripts/terminology.mjs check",
     "campaign:text:show": "node scripts/campaign-text.mjs show",
