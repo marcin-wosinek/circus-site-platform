@@ -238,8 +238,15 @@ the CDN and shows what WordPress currently renders.
 
 ### Recovery
 
-The journal at `.content-publish/journals/<site-id>/<plan-hash>.json` contains
-the backup path and SHA-256, item IDs, and phase. Inspect the failure and the
+Each apply prints an attempt ID and writes its own journal at
+`.content-publish/journals/<site-id>/<attempt-id>.json`. The journal contains
+the plan hash, backup path and SHA-256, item IDs, and phase. Its backup is
+`production-<attempt-id>.sql`. Retrying a plan starts a new attempt and never
+changes an earlier journal. Journals written before this scheme are named
+`<plan-hash>.json`.
+
+Before starting a recovery, [hold the backup](#hold-a-backup-during-recovery)
+so that cleanup cannot delete it. Inspect the failure and the
 current production state first. If a database restore is needed, have an
 operator with production access verify the backup checksum, transfer the file
 securely, and restore it with WP-CLI from the WordPress installation:
@@ -254,6 +261,64 @@ explicit operator action and replaces the production database state. A newly
 uploaded but unreferenced image file may remain after restoring the database;
 apply never deletes existing uploads. Re-read production and plan again before
 the next deployment.
+
+## Cleaning up backups
+
+A backup is kept for seven full days (168 hours) after its apply attempt
+completes successfully. The window starts at the `completedAt` time recorded
+in the journal once every item is verified, not when the dump was created.
+Nothing is deleted automatically. Preview a site's backups, then delete the
+eligible ones:
+
+```sh
+npm run content:backups -- <site-id>
+npm run content:backups -- <site-id> --apply
+```
+
+Preview is read-only. Deletion is irreversible. Both work only on local files
+under `.content-publish/` and need no production access or credentials.
+
+Each backup is reported with a status and reason, followed by totals:
+
+- `eligible`: the window has passed and the checksum matches (preview only).
+- `removed`: deleted by this run. The journal stays and records the removal.
+- `skipped`: preserved because it is inside the window, held, from a failed or
+  interrupted attempt, or lacks a verifiable completion time.
+- `missing`: the dump is already gone, so there is nothing to do.
+- `untracked`: no journal references the file. Review it manually.
+- `failed`: the evidence is unsafe or contradictory, such as a checksum
+  mismatch, an unreadable journal, a symlink, or a path outside the site's
+  backup directory, or the deletion failed. The other backups are still
+  processed, and the command exits `1`.
+
+A successful retry does not make the backup of an earlier failed attempt
+eligible. Backups from before completion times were recorded are never
+eligible either. Review those files and delete them by hand when they are no
+longer needed.
+
+### Hold a backup during recovery
+
+Use the attempt ID from the apply output, the journal name, or the preview:
+
+```sh
+npm run content:backups -- <site-id> --hold <attempt-id>
+npm run content:backups -- <site-id> --release <attempt-id>
+```
+
+A hold lasts until it is released. Releasing keeps the original completion
+time, so an older backup can become eligible immediately. Holds are stored in
+`.content-publish/holds/<site-id>/`.
+
+### Interrupted cleanup
+
+After an interruption, run the preview and then `--apply` again. Dumps that
+are already gone are reported as `missing`, and the rest are processed.
+
+`--apply`, `--hold`, and `--release` take a per-site lock at
+`.content-publish/locks/<site-id>.lock`. An interrupted command can leave it
+behind, and later commands then refuse to run. The file records the owner's
+`pid` and start time. Check that process with `ps -p <pid>`. Delete the lock
+file only if the process is no longer running the backup command.
 
 ## Site configuration reference
 
