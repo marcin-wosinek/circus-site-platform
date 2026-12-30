@@ -6,38 +6,8 @@ if ( ! class_exists( '\FairEvents\Services\EventFeedProvider' ) ) {
 	return;
 }
 $post_id = (int) ( $block->context['postId'] ?? get_the_ID() );
-// Resolve once per request, using the same upcoming/series rules as Events List.
-static $upcoming_cards = null;
-if ( null === $upcoming_cards ) {
-	$now = current_time( 'mysql' );
-	$rows = ( new \FairEvents\Services\EventFeedProvider() )->get_occurrences( $now, null );
-	$rows = \FairEvents\Helpers\EventsListSeries::upcoming( $rows, $now );
-	$upcoming_cards = array();
-	foreach ( $rows as $row ) {
-		$id = (int) ( $row['event_id'] ?? 0 );
-		if ( $id && ! isset( $upcoming_cards[ $id ] ) ) {
-			$upcoming_cards[ $id ] = $row;
-		}
-	}
-}
-$event = $upcoming_cards[ $post_id ] ?? null;
-// Past-event lists reuse this card: fall back to each event's latest
-// occurrence that has already started. Resolved lazily, once per request.
-static $past_cards = null;
-if ( ! $event ) {
-	if ( null === $past_cards ) {
-		$past_cards = array();
-		$rows = ( new \FairEvents\Services\EventFeedProvider() )->get_occurrences( null, current_time( 'mysql' ) );
-		foreach ( $rows as $row ) {
-			$id = (int) ( $row['event_id'] ?? 0 );
-			if ( $id ) {
-				// Rows are sorted by start ASC, so the last one wins.
-				$past_cards[ $id ] = $row;
-			}
-		}
-	}
-	$event = $past_cards[ $post_id ] ?? null;
-}
+require_once __DIR__ . '/occurrences.php';
+$event = fusion_circus_event_card_occurrence( $post_id );
 if ( ! $event ) {
 	return;
 }
