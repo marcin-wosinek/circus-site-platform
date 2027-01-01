@@ -107,6 +107,10 @@ consuming the previous one's output. Do not rename the stable headings
 (`## Implementation plan`, `## Decisions`, `## Read first`): later skills find
 their input by them.
 
+Pages are checked with `audit-page`: a read-only audit of the contact, Instagram,
+and mobile layout problems that clients have reported. Add newly reported kinds
+of problems to its checks.
+
 Site themes are built with `create-theme`: a block child theme of the newest
 default WordPress theme, customized in order through `theme.json`, core block
 styling, and approved block style variations. Themes never add custom blocks,
