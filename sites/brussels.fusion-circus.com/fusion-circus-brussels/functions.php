@@ -82,3 +82,19 @@ add_filter( 'render_block_core/cover', function ( $content, $block ) {
 	}
 	return $tags->get_updated_html();
 }, 10, 2 );
+
+/*
+ * Mobile header language dropdown. Core wires up submenu buttons only when a
+ * Navigation block directly contains a core submenu, and misses Polylang's
+ * switcher when it is the only item, leaving its button dead. Apply core's own
+ * directives to that block; skipped once core or Polylang adds them.
+ */
+add_filter( 'render_block_core/navigation', function ( $content, $block ) {
+	if ( ! preg_match( '/(^|\s)fc-header__mobile--language(\s|$)/', $block['attrs']['className'] ?? '' )
+		|| str_contains( $content, 'actions.toggleMenuOnClick' )
+		|| ! function_exists( 'block_core_navigation_add_directives_to_submenu' ) ) {
+		return $content;
+	}
+	wp_enqueue_script_module( '@wordpress/block-library/navigation/view' );
+	return block_core_navigation_add_directives_to_submenu( new WP_HTML_Tag_Processor( $content ), $block['attrs'] );
+}, 10, 2 );
