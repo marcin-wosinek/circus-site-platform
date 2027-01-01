@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "screenshot": "node scripts/screenshot.mjs",
+    "screenshot:pr": "node scripts/pr-screenshots.mjs",
     "test": "node --test",
     "start": "node scripts/site-command.mjs start",
     "stop": "node scripts/site-command.mjs stop",

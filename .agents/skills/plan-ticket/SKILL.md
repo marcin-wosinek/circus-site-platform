@@ -60,6 +60,8 @@ Structure the plan in implementation order and implementable layers such as acce
 
 Use file paths and implementation identifiers here: code grounding is the purpose of the plan. Make each step specific enough that a later `$make-pr` session can implement it without rediscovering the intended design.
 
+For `ui-mobile` or `ui-desktop`, include affected local URLs and reproducible states in Verification. Schedule baseline capture before edits and matching after screenshots in the PR for each labeled layout.
+
 ## Confirm before posting
 
 Open the chat presentation with the issue number and link, title, and its Summary section or a one-to-two-sentence restatement when it has none. Keep this context header out of the posted comment. Show the complete draft and ask the user to decide every remaining fork. Do not post or modify the issue until the user explicitly approves the full plan. Incorporate feedback and present the complete revised plan again whenever it changes.

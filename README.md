@@ -131,6 +131,28 @@ viewports. Pass any HTTP or HTTPS page URL, including a running local site.
 An optional second argument changes the output directory under which the
 page-specific folder is created. Rerunning the command replaces that page's PNGs.
 
+### PR screenshots
+
+Use an authenticated GitHub CLI supporting `gh issue edit --attach`. From the
+platform root, repeat this sequence for each affected local page, using the
+owning repository, issue number and implementation PR number:
+
+```sh
+npm run screenshot:pr -- before owner/repo 42 http://localhost:8080/events/
+# Implement the change, then capture the same page.
+npm run screenshot:pr -- after owner/repo 42 http://localhost:8080/events/
+# Inspect both images and open the PR before attaching.
+npm run screenshot:pr -- attach owner/repo 42 http://localhost:8080/events/ 57
+```
+
+Each command reads issue labels. `ui-mobile` selects 390 × 844,
+`ui-desktop` selects 1440 × 1000, both select both and neither skips capture
+and upload. Keep the URL identical. Captures replace the same phase under
+`artifacts/screenshots/pr/<owner>/<repo>/<issue>/<url-hash>/`. Check for
+private data before sharing. Attach edits the PR description, checks GitHub
+links and retries only unresolved placeholders on rerun. To refresh completed
+comparisons, remove that page's generated table including its marker first.
+
 ## Content publishing
 
 For sites with a `content-publish.json` configuration, export the configured

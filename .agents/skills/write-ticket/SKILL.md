@@ -67,6 +67,8 @@ Inspect labels with `gh label list --repo <owner>/<repo> --limit 100`.
 Follow “Title and labels” in `TICKETS.md` for every affected site and layout.
 Flag missing labels in the draft and propose creating them before filing.
 
+For each applicable `ui-mobile` or `ui-desktop` label, identify the affected pages and observable state for before/after PR screenshots.
+
 ## Require confirmation
 
 Present the target repository, complete title, body, and proposed labels in

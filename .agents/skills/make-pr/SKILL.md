@@ -33,6 +33,16 @@ Follow project status transitions only when the owning repository documents them
 
 Inspect the worktree before changing branches and preserve unrelated user work. Never implement on `main`. When safe, update local `main` from `origin` with a fast-forward-only pull, then create a short descriptive branch named `<slug>-<issue-number>`. If local changes or branch divergence make that unsafe, stop and explain the conflict instead of stashing, resetting, or overwriting work.
 
+## Capture the baseline
+
+Before editing code or content, check the current issue labels above. For
+`ui-mobile` or `ui-desktop`, start the local site and follow
+[Page screenshots](../../../README.md#page-screenshots) from the platform root.
+Run `npm run screenshot:pr -- before <owner/repo> <issue> <local-url>` for
+each affected page. Both labels require both layouts. Skip when neither applies.
+Inspect the PNGs for correct content and private data. Preserve them on resume,
+using a clean base checkout with matching data if a baseline needs recovery.
+
 ## Implement
 
 Read the root `AGENTS.md` and the nearest site-level `AGENTS.md` before editing. Inspect current documentation and sibling implementations, including a site's own repository instructions when working inside a submodule.
@@ -55,6 +65,7 @@ Use the repository's documented commands and report every result honestly:
 - Exercise WordPress behavior in the affected local environment using the root `npm run start -- <site-id>` workflow when practical.
 - Check user-facing changes at representative desktop and mobile sizes, including keyboard and visible-focus behavior for interactive UI.
 - Test validation failures, interruption, and safe reruns for operational workflows when relevant.
+- For each baseline run `npm run screenshot:pr -- after <owner/repo> <issue> <local-url>` with identical URL and data. Inspect each pair for regressions and sensitive content.
 - Recheck the issue's acceptance criteria and identified risks.
 
 Do not write to production as verification unless the issue and user explicitly authorize it.
@@ -73,6 +84,8 @@ Push the topic branch and open the PR with `gh pr create`. Write the PR body to 
 - Each acceptance criterion and how it is met, or why it is explicitly deferred.
 - Risks, limitations, and screenshots when applicable.
 - A post-merge deployment order when production steps are needed, stating that no production writes were made.
+
+After creation run `npm run screenshot:pr -- attach <owner/repo> <issue> <local-url> <pr-number>` for each captured page from the platform root. Check the rendered comparisons in the PR description. Retry incomplete uploads and report blocked captures or attachments.
 
 Verify the resulting PR. Then post a testing handoff as a comment on the source issue, using a temporary body file: the PR URL, what was verified, what remains unverified with its reason and owner, and any post-merge deployment or acceptance steps. Keep the handoff out of the PR description and PR comments.
 

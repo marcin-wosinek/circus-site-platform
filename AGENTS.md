@@ -95,6 +95,11 @@ preserve its Git history and verify the imported tree.
 - Update the README and this file when architectural decisions or standard
   developer commands are introduced.
 
+For issues labeled `ui-mobile` or `ui-desktop`, follow [PR screenshots](README.md#pr-screenshots).
+Run `npm run screenshot:pr -- before <owner/repo> <issue> <url>` before edits,
+repeat with `after` during verification, then use `attach` with the PR number
+appended to publish reviewed pairs in the PR description.
+
 ## Agent workflows
 
 Workflows live in `.agents/skills/<name>/SKILL.md`, which Codex reads
