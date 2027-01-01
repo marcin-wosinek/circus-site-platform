@@ -277,6 +277,8 @@
 			},
 			"size": {
 				"badge": "clamp(4.5rem, 9vw, 6.5rem)",
+				"badgeMobile": "3.25rem",
+				"headerMobile": "4.75rem",
 				"tap": "2.75rem"
 			},
 			"focus": {

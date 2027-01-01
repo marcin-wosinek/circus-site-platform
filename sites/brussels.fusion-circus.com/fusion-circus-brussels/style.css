@@ -3,7 +3,7 @@ Theme Name: Fusion Circus Brussels
 Theme URI: https://brussels.fusion-circus.com
 Description: Child theme of Twenty Twenty-Five for brussels.fusion-circus.com
 Template: twentytwentyfive
-Version: 0.1.9
+Version: 0.1.10
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: fusion-circus
@@ -160,27 +160,58 @@ Text Domain: fusion-circus
 }
 
 /* Desktop: equal-flex nav halves keep the badge dead-centre even though the
- * left cluster has 3 links and the right has 2. */
+ * left cluster has 3 links and the right has 2. The mobile blocks are hidden,
+ * except a menu left open while the viewport grows: it holds the page's scroll
+ * lock, so it must stay visible until it is closed. */
 @media (min-width: 782px) {
 	.fc-header .fc-header__nav {
 		flex: 1 1 0;
 	}
+
+	.fc-header nav.fc-header__mobile:not(:has(.is-menu-open)) {
+		display: none;
+	}
 }
 
-/* Mobile: badge on top, link clusters centred beneath it. */
+/* Mobile: one row — badge left, then language dropdown and menu button. */
 @media (max-width: 781.98px) {
 	.fc-header {
-		flex-direction: column;
+		box-sizing: border-box;
+		min-height: var(--wp--custom--size--header-mobile);
+		flex-wrap: nowrap;
 		gap: var(--wp--preset--spacing--xs);
 	}
 
-	.fc-header .fc-header__badge {
-		order: -1;
+	.fc-header .fc-header__nav {
+		display: none;
 	}
 
-	.fc-header .fc-header__nav .wp-block-navigation__container {
-		justify-content: center;
+	.fc-header .fc-header__badge {
+		margin-right: auto;
 	}
+
+	.fc-header .fc-header__badge img {
+		width: auto;
+		height: var(--wp--custom--size--badge-mobile);
+	}
+}
+
+.fc-header__mobile :is(.wp-block-navigation__responsive-container-open, .wp-block-navigation__responsive-container-close, .wp-block-navigation-submenu__toggle) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: var(--wp--custom--size--tap);
+	min-height: var(--wp--custom--size--tap);
+}
+
+.fc-header__mobile button:focus-visible {
+	outline: var(--wp--custom--focus--width) solid currentColor;
+	outline-offset: calc(-1 * var(--wp--custom--focus--offset));
+}
+
+/* The open menu sits on card ground, where the white link ring would vanish. */
+.fc-header__mobile .is-menu-open a:focus-visible {
+	outline-color: var(--wp--preset--color--accent);
 }
 
 /* Upcoming events: four cards, then two and one as space permits. */
@@ -231,6 +262,12 @@ Text Domain: fusion-circus
  * From 782px the Cover renders exactly as a plain Cover. The mobile crop
  * follows the "Mobile focal point" (assets/js/photo-hero-editor.js), falling
  * back to the Cover's native focal point when none is set.
+ *
+ * Exception (issue #40): the homepages in every language start their copy
+ * higher, over a shallower crop, so both actions fit the first mobile screen.
+ * The scope is WordPress's body.home class because inner pages share the
+ * homepage templates. The editor canvas has no such class and shows the
+ * shared mobile composition.
  * ------------------------------------------------------------------------- */
 
 @media (max-width: 781.98px) {
@@ -240,6 +277,11 @@ Text Domain: fusion-circus
 		aspect-ratio: auto !important;
 		padding: var(--wp--custom--photo-hero--text-start) var(--wp--preset--spacing--md) var(--wp--preset--spacing--lg) !important;
 		background: var(--wp--preset--color--paper);
+	}
+
+	.home .wp-block-post-content > .wp-block-cover.is-style-photo-hero:first-child {
+		--wp--custom--photo-hero--image-height: 62vw;
+		--wp--custom--photo-hero--text-start: 51vw;
 	}
 
 	.wp-block-cover.is-style-photo-hero > .wp-block-cover__image-background,
