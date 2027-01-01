@@ -17,6 +17,8 @@ For a whole issue, use the latest discussion comment whose first line is `## Imp
 
 Confirm that the issue belongs to the code being changed. Read `TICKETS.md`, `sites.json`, and `.gitmodules` as relevant: shared capabilities and directly tracked sites belong to this repository, while a submodule normally has its own issue tracker and pull request. Stop and ask if ownership is inconsistent or ambiguous.
 
+Check current issue labels with `gh issue view <number> --repo <owner>/<repo> --json labels` against the confirmed scope using “Title and labels” in `TICKETS.md`. Report missing or stale labels in the PR summary. Preserve unrelated labels and edit issue labels only with explicit authorization.
+
 If the specification leaves a material scope, ownership, safety, or design decision unresolved, stop and ask the user. After they decide, preserve the decision and timestamp in a new issue comment. Write the Markdown to a uniquely named temporary file and post it with:
 
 ```sh

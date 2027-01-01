@@ -63,10 +63,9 @@ safeguards, Open questions, Acceptance criteria, Dependencies.
 - List only genuine open forks, each with a recommendation, its rationale, and
   the viable alternative. Omit the section when nothing remains open.
 
-Inspect labels in the target repository with
-`gh label list --repo <owner>/<repo>`. Propose a label only when it genuinely
-fits; leaving the ticket unlabeled is better than forcing one. Do not copy
-label, project, iteration, or milestone conventions from another repository.
+Inspect labels with `gh label list --repo <owner>/<repo> --limit 100`.
+Follow “Title and labels” in `TICKETS.md` for every affected site and layout.
+Flag missing labels in the draft and propose creating them before filing.
 
 ## Require confirmation
 

@@ -15,6 +15,8 @@ Read the issue body and all discussion with `gh issue view <number> --repo <owne
 
 Confirm the owning repository before planning. Inspect `sites.json`, `.gitmodules`, and relevant site documentation: shared capabilities and directly tracked sites belong to this repository, while a submodule normally has its own repository, instructions, issue tracker, and pull request. Stop and ask if the issue and code ownership do not match or remain ambiguous.
 
+Check current issue labels with `gh issue view <number> --repo <owner>/<repo> --json labels` against the confirmed scope using “Title and labels” in `TICKETS.md`. Include proposed label corrections in the plan review. Preserve unrelated labels and edit issue labels only with explicit authorization.
+
 Planning is read-only apart from the final approved issue comment and any explicitly documented project status transition. Never write to production or change implementation files while planning.
 
 ## Ground the plan

@@ -75,8 +75,14 @@ then.
   context when it prevents ambiguity, for example: `Make production imports
   resumable for registered sites` or `Improve the circus-it.eu mobile header`.
 - Inspect the labels in the **target repository** before proposing them. Apply
-  only labels that genuinely fit; leaving a ticket unlabeled is better than
-  forcing a misleading category.
+  the following conventions in `marcin-wosinek/circus-site-platform`:
+  - Use the exact ID from `sites.json` for each site in scope. Omit site
+    labels for platform-wide work without specific target sites.
+  - For visible page changes, use `ui-mobile` for mobile and `ui-desktop`
+    for desktop. Apply both when both layouts change. Testing a layout
+    alone does not qualify. Skip UI labels for nonvisual work.
+  - For example, a mobile-only Brussels header change gets
+    `brussels.fusion-circus.com` and `ui-mobile`.
 - Do not copy label, project, iteration, or milestone conventions from another
   repository. Independent site repositories may use different workflows.
 
